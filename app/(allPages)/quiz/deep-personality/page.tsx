@@ -329,15 +329,6 @@ export default function DeepPersonalityQuizPage() {
     <main className="relative min-h-screen overflow-hidden px-4 py-10 text-white">
       <Background />
 
-      <div className="absolute z-10 top-2.5 left-2.5 w-full mr-2.5 text-center border border-gray-700 rounded-md p-2 bg-black pointer-events-auto ">
-        <Link
-          href={"/quiz"}
-          className="inline-flex items-center gap-2 text-sm text-gray-400"
-        >
-          ← Back
-        </Link>
-      </div>
-
       <section className="relative z-10 mx-auto max-w-3xl mt-10 lg:mt-0">
         <div className="mb-8">
           <div className="mb-2 flex justify-between text-sm font-semibold text-white/80">
