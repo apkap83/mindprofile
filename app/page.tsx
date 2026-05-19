@@ -3,7 +3,6 @@ import Link from "next/link";
 export default function Home() {
   return (
     <main className="relative min-h-screen flex items-center justify-center text-white">
-      {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
@@ -11,10 +10,8 @@ export default function Home() {
         }}
       />
 
-      {/* Optional light overlay (keep it subtle) */}
       <div className="absolute inset-0 bg-black/20" />
 
-      {/* Glass Card */}
       <div className="relative z-10 px-4">
         <div className="backdrop-blur-xs bg-white/5 border border-white/20 rounded-2xl px-8 py-10 text-center max-w-2xl mx-auto shadow-2xl">
           <h1 className="text-4xl md:text-6xl font-bold mb-4">

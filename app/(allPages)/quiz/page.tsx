@@ -104,10 +104,9 @@ export default function QuizHubPage() {
           backgroundImage: "url('/img/landing-background-image.webp')",
         }}
       />
-
       <div className="absolute inset-0 bg-black/75" />
 
-      <section className="relative z-10 mx-auto max-w-6xl">
+      <section className="relative z-10 mx-auto max-w-6xl mt-15">
         <div className="mb-12 text-center">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.35em] text-purple-300">
             MindProfile Assessments
