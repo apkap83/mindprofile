@@ -45,17 +45,20 @@ export default function RootLayout({
         />
       </head>
 
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col text-white">
         <Navbar />
 
         <div
-          className="absolute inset-0 bg-cover bg-center"
+          className="fixed inset-0 bg-cover bg-center"
           style={{
             backgroundImage: "url('/img/landing-background-image.webp')",
           }}
         />
+
         <BackgroundOverlay />
-        {children}
+
+        <main className="relative z-10 pt-15">{children}</main>
+
         <Analytics />
       </body>
     </html>

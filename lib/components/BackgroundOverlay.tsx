@@ -10,5 +10,5 @@ export default function BackgroundOverlay() {
     return null;
   }
 
-  return <div className="absolute inset-0 bg-black/75" />;
+  return <div className="fixed inset-0 bg-black/75" />;
 }
