@@ -47,6 +47,7 @@ export default function Navbar() {
             })}
         </div>
       </nav>
+      <div className="mb-10"></div>
     </header>
   );
 }

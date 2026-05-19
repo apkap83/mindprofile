@@ -97,15 +97,7 @@ const quizCategories = [
 
 export default function QuizHubPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden px-4 py-10 text-white">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/img/landing-background-image.webp')",
-        }}
-      />
-      <div className="absolute inset-0 bg-black/75" />
-
+    <main className="relative min-h-screen overflow-hidden px-4 text-white">
       <section className="relative z-10 mx-auto max-w-6xl mt-15">
         <div className="mb-12 text-center">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.35em] text-purple-300">

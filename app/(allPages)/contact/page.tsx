@@ -2,13 +2,6 @@ import config from "@/lib/config";
 export default function ContactPage() {
   return (
     <main className="relative min-h-screen overflow-hidden px-6 py-20 text-white">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/img/landing-background-image.webp')",
-        }}
-      />
-
       <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px]" />
 
       <section className="relative z-10 mx-auto max-w-4xl rounded-3xl border border-white/20 bg-white/10 p-10 shadow-2xl backdrop-blur-xl">

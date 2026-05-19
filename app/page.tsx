@@ -3,13 +3,6 @@ import Link from "next/link";
 export default function Home() {
   return (
     <main className="relative min-h-screen flex items-center justify-center text-white">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/img/landing-background-image.webp')",
-        }}
-      />
-
       <div className="absolute inset-0 bg-black/20" />
 
       <div className="relative z-10 px-4">

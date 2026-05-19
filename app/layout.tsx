@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import Navbar from "@/lib/components/Navbar";
+import BackgroundOverlay from "@/lib/components/BackgroundOverlay";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -46,6 +47,14 @@ export default function RootLayout({
 
       <body className="min-h-full flex flex-col">
         <Navbar />
+
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: "url('/img/landing-background-image.webp')",
+          }}
+        />
+        <BackgroundOverlay />
         {children}
         <Analytics />
       </body>

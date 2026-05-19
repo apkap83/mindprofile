@@ -128,24 +128,9 @@ export default function QuizPage() {
     setIsFinished(false);
   };
 
-  // 🔥 Shared background wrapper
-  const Background = () => (
-    <>
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/img/landing-background-image.webp')",
-        }}
-      />
-      <div className="absolute inset-0 bg-black/70" />
-    </>
-  );
-
   if (isFinished) {
     return (
       <main className="relative min-h-screen overflow-hidden px-4 py-10 text-white">
-        <Background />
-
         <section className="relative z-10 mx-auto flex min-h-[80vh] max-w-2xl flex-col items-center justify-center text-center backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 shadow-2xl">
           <p className="mb-3 text-sm uppercase tracking-[0.3em] text-purple-300">
             Your MindProfile result

@@ -194,20 +194,6 @@ function getResultDescription(dimension: Dimension) {
   return descriptions[dimension];
 }
 
-function Background() {
-  return (
-    <>
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/img/landing-background-image.webp')",
-        }}
-      />
-      <div className="absolute inset-0 bg-black/65 backdrop-blur-[2px]" />
-    </>
-  );
-}
-
 export default function DeepPersonalityQuizPage() {
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
@@ -279,8 +265,6 @@ export default function DeepPersonalityQuizPage() {
   if (isFinished) {
     return (
       <main className="relative min-h-screen overflow-hidden px-4 py-10 text-white">
-        <Background />
-
         <section className="relative z-10 mx-auto flex min-h-[80vh] max-w-3xl flex-col items-center justify-center rounded-2xl border border-white/20 bg-white/10 p-8 text-center shadow-2xl backdrop-blur-xl">
           <p className="mb-3 text-sm uppercase tracking-[0.3em] text-purple-300">
             Your dominant pattern
@@ -327,8 +311,6 @@ export default function DeepPersonalityQuizPage() {
 
   return (
     <main className="relative min-h-screen overflow-hidden px-4 py-10 text-white">
-      <Background />
-
       <section className="relative z-10 mx-auto max-w-3xl mt-10 lg:mt-0">
         <div className="mb-8">
           <div className="mb-2 flex justify-between text-sm font-semibold text-white/80">

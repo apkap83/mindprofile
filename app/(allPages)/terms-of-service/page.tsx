@@ -3,14 +3,6 @@ import Navbar from "@/lib/components/Navbar";
 export default function TermsOfServicePage() {
   return (
     <main className="relative min-h-screen overflow-hidden px-4 py-24 text-white">
-      {/* Background */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/img/landing-background-image.webp')",
-        }}
-      />
-
       <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px]" />
 
       <Navbar />
