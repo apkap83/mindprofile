@@ -5,8 +5,6 @@ export default function TermsOfServicePage() {
     <main className="relative min-h-screen overflow-hidden px-4 py-24 text-white">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px]" />
 
-      <Navbar />
-
       <section className="relative z-10 mx-auto max-w-4xl rounded-3xl border border-white/20 bg-white/10 p-8 shadow-2xl backdrop-blur-xl md:p-12">
         <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-purple-300">
           Legal

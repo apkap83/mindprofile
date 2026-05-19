@@ -62,22 +62,6 @@ export default function AboutPage() {
             relationships, careers, and personal growth.
           </p>
         </div>
-
-        <div className="mt-12 flex flex-wrap gap-4">
-          <a
-            href="/quiz"
-            className="rounded-xl bg-white px-6 py-3 font-semibold text-black transition hover:scale-105 hover:bg-purple-100"
-          >
-            Explore Quizzes
-          </a>
-
-          <a
-            href="/contact"
-            className="rounded-xl border border-white/20 bg-white/10 px-6 py-3 font-semibold text-white transition hover:bg-white/20"
-          >
-            Contact Us
-          </a>
-        </div>
       </section>
     </main>
   );

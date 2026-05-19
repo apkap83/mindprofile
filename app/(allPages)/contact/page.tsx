@@ -66,22 +66,6 @@ export default function ContactPage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-12 flex flex-wrap gap-4">
-          <a
-            href="/"
-            className="rounded-xl bg-white px-6 py-3 font-semibold text-black transition hover:scale-105 hover:bg-purple-100"
-          >
-            Back to Home
-          </a>
-
-          <a
-            href="/about"
-            className="rounded-xl border border-white/20 bg-white/10 px-6 py-3 font-semibold text-white transition hover:bg-white/20"
-          >
-            Learn More About Us
-          </a>
-        </div>
       </section>
     </main>
   );
