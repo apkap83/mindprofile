@@ -10,9 +10,9 @@ export default function Home() {
       {/* Content */}
       <div className="relative z-10 w-full max-w-3xl ml-6 md:ml-20">
         <div className="max-w-2xl">
-          <p className="mb-4 text-sm uppercase tracking-[0.35em] text-purple-300 font-semibold">
+          {/* <p className="mb-4 text-sm uppercase tracking-[0.35em] text-amber-100 font-semibold">
             MindProfile Assessments
-          </p>
+          </p> */}
 
           <h1 className="text-5xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-6">
             The patterns behind your personality.
