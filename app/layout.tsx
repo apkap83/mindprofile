@@ -57,7 +57,7 @@ export default function RootLayout({
 
         <BackgroundOverlay />
 
-        <main className="relative z-10 pt-15">{children}</main>
+        <main className="relative z-10 pt-5">{children}</main>
 
         <Analytics />
       </body>
