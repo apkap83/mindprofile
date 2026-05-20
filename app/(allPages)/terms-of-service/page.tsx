@@ -1,5 +1,3 @@
-import Navbar from "@/lib/components/Navbar";
-
 export default function TermsOfServicePage() {
   return (
     <main className="relative min-h-screen overflow-hidden px-4 py-24 text-white">

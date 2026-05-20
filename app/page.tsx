@@ -4,8 +4,11 @@ import Link from "next/link";
 export default function Home() {
   return (
     <main className="relative min-h-screen flex items-center px-6 text-white">
-      <div className="w-full max-w-3xl ml-6 md:ml-20">
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/35 to-transparent z-0" />
+
+      {/* Content */}
+      <div className="relative z-10 w-full max-w-3xl ml-6 md:ml-20">
         <div className="max-w-2xl">
           <p className="mb-4 text-sm uppercase tracking-[0.35em] text-purple-300 font-semibold">
             MindProfile Assessments
