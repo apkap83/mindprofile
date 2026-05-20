@@ -1,26 +1,31 @@
+import BackgroundOverlay from "@/lib/components/BackgroundOverlay";
 import Link from "next/link";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen flex items-center justify-center text-white">
-      <div className="absolute inset-0 bg-black/20" />
+    <main className="relative min-h-screen flex items-center px-6 text-white">
+      <div className="w-full max-w-3xl ml-6 md:ml-20">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
+        <div className="max-w-2xl">
+          <p className="mb-4 text-sm uppercase tracking-[0.35em] text-purple-300 font-semibold">
+            MindProfile Assessments
+          </p>
 
-      <div className="relative z-10 px-4">
-        <div className="backdrop-blur-xs bg-white/5 border border-white/20 rounded-2xl px-8 py-10 text-center max-w-2xl mx-auto shadow-2xl">
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">
-            Discover Who You Really Are
+          <h1 className="text-5xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-6">
+            The patterns behind your personality.
           </h1>
 
-          <p className="text-lg md:text-xl text-gray-200 mb-8">
-            Take carefully designed, psychology-inspired quizzes that reveal
-            deeper patterns in your personality, thinking, and behavior.
+          <p className="max-w-xl text-lg md:text-xl leading-8 text-gray-200 mb-10">
+            Discover how you think, react, connect, and grow through
+            psychology-inspired assessments designed for deep
+            self-understanding.
           </p>
 
           <Link
             href="/quiz"
-            className="bg-white text-black px-6 py-3 rounded-xl text-lg font-semibold hover:scale-115 transition-all shadow-lg"
+            className="inline-flex items-center rounded-xl bg-white px-7 py-4 text-lg font-semibold text-black transition hover:scale-105"
           >
-            Start Your First Quiz 🚀
+            Explore Quizzes
           </Link>
         </div>
       </div>

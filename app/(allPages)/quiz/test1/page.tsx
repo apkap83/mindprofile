@@ -157,8 +157,6 @@ export default function QuizPage() {
 
   return (
     <main className="relative min-h-screen overflow-hidden px-4 py-10 text-white">
-      <Background />
-
       <section className="relative z-10 mx-auto flex min-h-[80vh] max-w-2xl flex-col justify-center backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 shadow-2xl">
         {/* Progress */}
         <div className="mb-8">
