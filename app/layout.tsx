@@ -72,6 +72,10 @@ export default function RootLayout({
 
         <Analytics />
         <GoogleAnalytics gaId="G-CQHQEWRYQW" />
+        <Script
+          src="https://app.secureprivacy.ai/script/6a0f27606a5afce30b671bd5.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
