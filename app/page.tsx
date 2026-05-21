@@ -1,6 +1,9 @@
 import BackgroundOverlay from "@/lib/components/BackgroundOverlay";
 import Link from "next/link";
-
+import { Brain } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Compass } from "lucide-react";
+import { Sparkles } from "lucide-react";
 export default function Home() {
   return (
     <main className="relative min-h-screen flex items-center px-6 text-white">
@@ -26,8 +29,23 @@ export default function Home() {
 
           <Link
             href="/quiz"
-            className="inline-flex items-center rounded-xl bg-white px-7 py-4 text-lg font-semibold text-black transition hover:scale-105"
+            className="
+                      inline-flex items-center gap-3
+                      px-8 py-4
+                      rounded-2xl
+                      bg-white/10
+                      backdrop-blur-md
+                      border border-white/20
+                      text-white
+                      font-semibold
+                      hover:bg-white/15
+                      hover:border-white/30
+                      hover:scale-105
+                      transition-all duration-200
+                      shadow-2xl
+            "
           >
+            <Sparkles className="w-5 h-5" />
             Explore Quizzes
           </Link>
         </div>
