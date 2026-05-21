@@ -1,9 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { Check } from "lucide-react";
-type Dimension = "O" | "C" | "E" | "A" | "N";
+
+type Dimension =
+  | "FAST_REACTOR"
+  | "EMOTIONAL_ABSORBER"
+  | "CALM_REGULATOR"
+  | "REFLECTIVE_RESPONDER";
 
 type Question = {
   question: string;
@@ -16,105 +20,215 @@ type Scores = Record<Dimension, number>;
 const QUESTIONS_PER_STEP = 5;
 
 const questions: Question[] = [
+  // FAST_REACTOR
   {
-    question: "I feel energized when I am around other people.",
-    dimension: "E",
+    question: "My emotions can rise very quickly when something upsets me.",
+    dimension: "FAST_REACTOR",
     reverse: false,
   },
   {
-    question: "I prefer quiet environments over social gatherings.",
-    dimension: "E",
-    reverse: true,
-  },
-  {
-    question: "I try to avoid conflicts whenever possible.",
-    dimension: "A",
+    question: "I often react before I have fully processed what happened.",
+    dimension: "FAST_REACTOR",
     reverse: false,
   },
   {
-    question: "I am often skeptical of others' intentions.",
-    dimension: "A",
-    reverse: true,
-  },
-  {
-    question: "I like to have a clear plan before taking action.",
-    dimension: "C",
+    question: "A small comment can affect my mood strongly.",
+    dimension: "FAST_REACTOR",
     reverse: false,
   },
   {
-    question: "I often act without thinking things through.",
-    dimension: "C",
-    reverse: true,
-  },
-  {
-    question: "I frequently feel anxious or worried.",
-    dimension: "N",
+    question: "I sometimes say things emotionally and regret them later.",
+    dimension: "FAST_REACTOR",
     reverse: false,
   },
   {
-    question: "I remain calm even under pressure.",
-    dimension: "N",
-    reverse: true,
-  },
-  {
-    question: "I enjoy exploring new ideas and concepts.",
-    dimension: "O",
+    question: "When I feel hurt, it is difficult for me to hide it.",
+    dimension: "FAST_REACTOR",
     reverse: false,
   },
   {
-    question: "I prefer routine over novelty.",
-    dimension: "O",
-    reverse: true,
-  },
-  {
-    question: "I find it easy to start conversations with strangers.",
-    dimension: "E",
+    question: "I can become defensive quickly when I feel criticized.",
+    dimension: "FAST_REACTOR",
     reverse: false,
   },
   {
-    question: "I tend to keep my thoughts to myself.",
-    dimension: "E",
-    reverse: true,
-  },
-  {
-    question: "I am considerate of other people's feelings.",
-    dimension: "A",
+    question: "My first emotional reaction is often intense.",
+    dimension: "FAST_REACTOR",
     reverse: false,
   },
   {
-    question: "I can be blunt, even if it hurts others.",
-    dimension: "A",
-    reverse: true,
-  },
-  {
-    question: "I complete tasks efficiently.",
-    dimension: "C",
+    question: "I feel emotions in my body almost immediately.",
+    dimension: "FAST_REACTOR",
     reverse: false,
   },
   {
-    question: "I struggle to stay organized.",
-    dimension: "C",
-    reverse: true,
-  },
-  {
-    question: "I get stressed easily.",
-    dimension: "N",
+    question: "I sometimes respond too quickly during conflict.",
+    dimension: "FAST_REACTOR",
     reverse: false,
   },
   {
-    question: "I rarely feel emotionally overwhelmed.",
-    dimension: "N",
-    reverse: true,
+    question: "When something feels unfair, I react strongly.",
+    dimension: "FAST_REACTOR",
+    reverse: false,
   },
+
+  // EMOTIONAL_ABSORBER
   {
-    question: "I enjoy artistic or creative activities.",
-    dimension: "O",
+    question: "I easily absorb the mood of people around me.",
+    dimension: "EMOTIONAL_ABSORBER",
     reverse: false,
   },
   {
-    question: "I find abstract ideas confusing.",
-    dimension: "O",
-    reverse: true,
+    question: "Other people's emotions can affect my own emotional state.",
+    dimension: "EMOTIONAL_ABSORBER",
+    reverse: false,
+  },
+  {
+    question: "I notice emotional tension even when nobody says anything.",
+    dimension: "EMOTIONAL_ABSORBER",
+    reverse: false,
+  },
+  {
+    question: "I often carry emotional weight from conversations.",
+    dimension: "EMOTIONAL_ABSORBER",
+    reverse: false,
+  },
+  {
+    question: "I feel drained after being around intense emotions.",
+    dimension: "EMOTIONAL_ABSORBER",
+    reverse: false,
+  },
+  {
+    question: "I can sense when someone is disappointed or upset with me.",
+    dimension: "EMOTIONAL_ABSORBER",
+    reverse: false,
+  },
+  {
+    question: "I replay emotional interactions in my mind.",
+    dimension: "EMOTIONAL_ABSORBER",
+    reverse: false,
+  },
+  {
+    question: "I am strongly affected by conflict between other people.",
+    dimension: "EMOTIONAL_ABSORBER",
+    reverse: false,
+  },
+  {
+    question: "I often try to fix the emotional atmosphere around me.",
+    dimension: "EMOTIONAL_ABSORBER",
+    reverse: false,
+  },
+  {
+    question: "I feel responsible for keeping emotional peace.",
+    dimension: "EMOTIONAL_ABSORBER",
+    reverse: false,
+  },
+
+  // CALM_REGULATOR
+  {
+    question: "I can usually stay calm even when emotions are high.",
+    dimension: "CALM_REGULATOR",
+    reverse: false,
+  },
+  {
+    question: "I pause before responding when I feel triggered.",
+    dimension: "CALM_REGULATOR",
+    reverse: false,
+  },
+  {
+    question: "I can separate my feelings from my actions.",
+    dimension: "CALM_REGULATOR",
+    reverse: false,
+  },
+  {
+    question: "I usually think before expressing strong emotions.",
+    dimension: "CALM_REGULATOR",
+    reverse: false,
+  },
+  {
+    question: "I recover emotionally without needing much time.",
+    dimension: "CALM_REGULATOR",
+    reverse: false,
+  },
+  {
+    question: "I can calm myself down when I notice I am becoming upset.",
+    dimension: "CALM_REGULATOR",
+    reverse: false,
+  },
+  {
+    question: "I avoid escalating arguments even when I feel hurt.",
+    dimension: "CALM_REGULATOR",
+    reverse: false,
+  },
+  {
+    question: "I usually choose my words carefully during emotional moments.",
+    dimension: "CALM_REGULATOR",
+    reverse: false,
+  },
+  {
+    question:
+      "I can listen during conflict without immediately defending myself.",
+    dimension: "CALM_REGULATOR",
+    reverse: false,
+  },
+  {
+    question: "I handle emotional pressure with self-control.",
+    dimension: "CALM_REGULATOR",
+    reverse: false,
+  },
+
+  // REFLECTIVE_RESPONDER
+  {
+    question: "I need time to understand what I really feel.",
+    dimension: "REFLECTIVE_RESPONDER",
+    reverse: false,
+  },
+  {
+    question: "I process emotions better after thinking about them privately.",
+    dimension: "REFLECTIVE_RESPONDER",
+    reverse: false,
+  },
+  {
+    question: "I prefer to reflect before discussing emotional issues.",
+    dimension: "REFLECTIVE_RESPONDER",
+    reverse: false,
+  },
+  {
+    question:
+      "I often understand my emotional reaction later, not immediately.",
+    dimension: "REFLECTIVE_RESPONDER",
+    reverse: false,
+  },
+  {
+    question: "I like to understand the deeper reason behind my feelings.",
+    dimension: "REFLECTIVE_RESPONDER",
+    reverse: false,
+  },
+  {
+    question: "I usually respond better after I have had time to think.",
+    dimension: "REFLECTIVE_RESPONDER",
+    reverse: false,
+  },
+  {
+    question: "I try to learn from emotional situations.",
+    dimension: "REFLECTIVE_RESPONDER",
+    reverse: false,
+  },
+  {
+    question: "I often analyze why something affected me emotionally.",
+    dimension: "REFLECTIVE_RESPONDER",
+    reverse: false,
+  },
+  {
+    question:
+      "I prefer meaningful emotional conversations over impulsive reactions.",
+    dimension: "REFLECTIVE_RESPONDER",
+    reverse: false,
+  },
+  {
+    question: "I can turn emotional discomfort into self-understanding.",
+    dimension: "REFLECTIVE_RESPONDER",
+    reverse: false,
   },
 ];
 
@@ -152,15 +266,19 @@ const answerOptions = [
 ];
 
 const dimensionLabels: Record<Dimension, string> = {
-  O: "Openness",
-  C: "Conscientiousness",
-  E: "Extraversion",
-  A: "Agreeableness",
-  N: "Emotional Sensitivity",
+  FAST_REACTOR: "The Fast Reactor",
+  EMOTIONAL_ABSORBER: "The Emotional Absorber",
+  CALM_REGULATOR: "The Calm Regulator",
+  REFLECTIVE_RESPONDER: "The Reflective Responder",
 };
 
 function calculateScores(answers: number[]): Scores {
-  const scores: Scores = { O: 0, C: 0, E: 0, A: 0, N: 0 };
+  const scores: Scores = {
+    FAST_REACTOR: 0,
+    EMOTIONAL_ABSORBER: 0,
+    CALM_REGULATOR: 0,
+    REFLECTIVE_RESPONDER: 0,
+  };
 
   answers.forEach((value, index) => {
     const question = questions[index];
@@ -184,17 +302,20 @@ function getDominantTrait(scores: Scores) {
 
 function getResultDescription(dimension: Dimension) {
   const descriptions: Record<Dimension, string> = {
-    O: "You are naturally drawn to ideas, imagination, creativity, and deeper meaning. You tend to question the obvious and search for hidden patterns.",
-    C: "You are driven by structure, responsibility, and self-improvement. You feel best when life has direction, progress, and clear priorities.",
-    E: "You gain energy from expression, interaction, and external stimulation. You are likely to process life by engaging with people and the world around you.",
-    A: "You are highly tuned to harmony, trust, and other people’s emotions. You naturally consider how your actions affect those around you.",
-    N: "You experience emotions deeply and notice internal shifts quickly. This can make you sensitive, reflective, and highly aware of stress or uncertainty.",
+    FAST_REACTOR:
+      "Your emotions rise quickly and strongly. You are highly responsive to emotional triggers, especially criticism, unfairness, tension, or conflict.",
+    EMOTIONAL_ABSORBER:
+      "You easily pick up emotional signals from others. You notice tension, mood shifts, and unspoken feelings, but you may also absorb more than you realize.",
+    CALM_REGULATOR:
+      "You have strong emotional self-control. Even when something affects you, you can pause, regulate, and respond with intention instead of reacting immediately.",
+    REFLECTIVE_RESPONDER:
+      "You process emotions through reflection. You may not always understand your feelings immediately, but you often turn emotional moments into deeper self-awareness.",
   };
 
   return descriptions[dimension];
 }
 
-export default function DeepPersonalityQuizPage() {
+export default function EmotionallyReactiveQuizPage() {
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isFinished, setIsFinished] = useState(false);
@@ -244,7 +365,7 @@ export default function DeepPersonalityQuizPage() {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        quizSlug: "deep-personality",
+        quizSlug: "are-you-emotionally-reactive",
         score: Object.values(finalScores).reduce((sum, item) => sum + item, 0),
         result: finalTrait.label,
         answers: {
@@ -267,7 +388,7 @@ export default function DeepPersonalityQuizPage() {
       <main className="relative min-h-screen overflow-hidden px-4 py-10 text-white">
         <section className="relative z-10 mx-auto flex min-h-[80vh] max-w-3xl flex-col items-center justify-center rounded-2xl border border-white/20 bg-white/10 p-8 text-center shadow-2xl backdrop-blur-xl">
           <p className="mb-3 text-sm uppercase tracking-[0.3em] text-purple-300">
-            Your dominant pattern
+            Your emotional reaction pattern
           </p>
 
           <h1 className="mb-5 text-4xl font-bold md:text-6xl">
@@ -284,13 +405,13 @@ export default function DeepPersonalityQuizPage() {
                 <div key={dimension}>
                   <div className="mb-1 flex justify-between text-sm text-slate-300">
                     <span>{dimensionLabels[dimension]}</span>
-                    <span>{score}/20</span>
+                    <span>{score}/50</span>
                   </div>
 
                   <div className="h-2 overflow-hidden rounded-full bg-white/20">
                     <div
                       className="h-full rounded-full bg-purple-300"
-                      style={{ width: `${(score / 20) * 100}%` }}
+                      style={{ width: `${(score / 50) * 100}%` }}
                     />
                   </div>
                 </div>
@@ -310,8 +431,8 @@ export default function DeepPersonalityQuizPage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden px-4 py-10 text-white">
-      <section className="relative z-10 mx-auto max-w-3xl mt-10 lg:mt-0">
+    <main className="relative min-h-screen overflow-hidden px-4 pt-20 pb-20 text-white">
+      <section className="relative z-10 mx-auto mt-10 max-w-3xl lg:mt-0">
         <div className="mb-8">
           <div className="mb-2 flex justify-between text-sm font-semibold text-white/80">
             <span>{Math.round(progress)}%</span>
@@ -330,8 +451,13 @@ export default function DeepPersonalityQuizPage() {
 
         <div className="mb-8 rounded-2xl border border-white/20 bg-white/10 p-6 text-center shadow-2xl backdrop-blur-xl">
           <h1 className="text-2xl font-bold md:text-3xl">
-            Choose how accurately each statement reflects you.
+            Are you emotionally reactive?
           </h1>
+
+          <p className="mt-3 text-sm leading-6 text-white/70 md:text-base">
+            Choose how accurately each statement reflects how quickly emotions
+            influence your thoughts, decisions, and relationships.
+          </p>
         </div>
 
         <div className="mb-8 grid grid-cols-5 gap-2 rounded-2xl border border-white/20 bg-white/10 p-4 text-center text-xs font-semibold text-white/80 shadow-xl backdrop-blur-xl md:text-sm">

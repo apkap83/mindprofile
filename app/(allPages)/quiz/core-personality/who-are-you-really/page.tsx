@@ -48,6 +48,150 @@ const questions = [
       { text: "I want more excitement and freedom.", score: 1 },
     ],
   },
+  {
+    question: "When starting something new, what is your natural approach?",
+    answers: [
+      { text: "I jump in and figure it out as I go.", score: 1 },
+      { text: "I create a plan before I begin.", score: 4 },
+      { text: "I research deeply first.", score: 3 },
+      { text: "I wait until I feel emotionally ready.", score: 2 },
+    ],
+  },
+  {
+    question: "What kind of compliment means the most to you?",
+    answers: [
+      { text: "You are disciplined and reliable.", score: 4 },
+      { text: "You understand people deeply.", score: 2 },
+      { text: "You think in a very unique way.", score: 3 },
+      { text: "You make life feel exciting.", score: 1 },
+    ],
+  },
+  {
+    question: "How do you react when plans suddenly change?",
+    answers: [
+      { text: "I adapt quickly and enjoy the surprise.", score: 1 },
+      { text: "I feel unsettled but try to stay calm.", score: 2 },
+      { text: "I immediately create a new plan.", score: 4 },
+      { text: "I think about what the change means.", score: 3 },
+    ],
+  },
+  {
+    question: "What do you usually do when you are alone?",
+    answers: [
+      { text: "Think about life, meaning, and patterns.", score: 3 },
+      { text: "Work on goals or self-improvement.", score: 4 },
+      { text: "Rest, feel, and process emotions.", score: 2 },
+      { text: "Look for something fun or spontaneous.", score: 1 },
+    ],
+  },
+  {
+    question: "Which fear feels most familiar?",
+    answers: [
+      { text: "Being trapped in a boring life.", score: 1 },
+      { text: "Not becoming who I could become.", score: 4 },
+      { text: "Being misunderstood emotionally.", score: 2 },
+      { text: "Living without deeper meaning.", score: 3 },
+    ],
+  },
+  {
+    question: "How do you handle personal goals?",
+    answers: [
+      { text: "I set clear goals and track progress.", score: 4 },
+      { text: "I follow inspiration when it appears.", score: 1 },
+      { text: "I think deeply before committing.", score: 3 },
+      { text: "I need emotional motivation to continue.", score: 2 },
+    ],
+  },
+  {
+    question: "In a group, what role do you naturally take?",
+    answers: [
+      { text: "The planner who organizes things.", score: 4 },
+      { text: "The listener who understands everyone.", score: 2 },
+      { text: "The observer who notices hidden patterns.", score: 3 },
+      { text: "The spontaneous one who brings energy.", score: 1 },
+    ],
+  },
+  {
+    question: "What kind of life feels most attractive to you?",
+    answers: [
+      { text: "A free life full of variety and movement.", score: 1 },
+      { text: "A meaningful life full of reflection.", score: 3 },
+      { text: "A peaceful life with emotional balance.", score: 2 },
+      { text: "A successful life built through discipline.", score: 4 },
+    ],
+  },
+  {
+    question: "When something goes wrong, what do you focus on first?",
+    answers: [
+      { text: "How to fix it practically.", score: 4 },
+      { text: "How it made me or others feel.", score: 2 },
+      { text: "Why it happened.", score: 3 },
+      { text: "How to move on quickly.", score: 1 },
+    ],
+  },
+  {
+    question: "What do people often misunderstand about you?",
+    answers: [
+      {
+        text: "They think I am too serious, but I just care about progress.",
+        score: 4,
+      },
+      {
+        text: "They think I am distant, but I am just thinking deeply.",
+        score: 3,
+      },
+      {
+        text: "They think I am too sensitive, but I notice things deeply.",
+        score: 2,
+      },
+      { text: "They think I am careless, but I just need freedom.", score: 1 },
+    ],
+  },
+  {
+    question: "What gives you the strongest sense of satisfaction?",
+    answers: [
+      { text: "Completing something difficult.", score: 4 },
+      { text: "Understanding something about myself.", score: 3 },
+      { text: "Feeling emotionally connected.", score: 2 },
+      { text: "Experiencing something new.", score: 1 },
+    ],
+  },
+  {
+    question: "How do you usually make sense of your past?",
+    answers: [
+      { text: "I look for lessons and patterns.", score: 3 },
+      { text: "I focus on how it shaped my emotions.", score: 2 },
+      { text: "I use it as motivation to grow.", score: 4 },
+      { text: "I prefer not to overthink it.", score: 1 },
+    ],
+  },
+  {
+    question: "Which environment helps you thrive?",
+    answers: [
+      { text: "A flexible environment with freedom.", score: 1 },
+      { text: "A calm and emotionally safe environment.", score: 2 },
+      { text: "A focused environment with clear goals.", score: 4 },
+      { text: "A thoughtful environment with deep conversations.", score: 3 },
+    ],
+  },
+  {
+    question: "What is your biggest inner strength?",
+    answers: [
+      { text: "My independence.", score: 1 },
+      { text: "My emotional awareness.", score: 2 },
+      { text: "My depth of thought.", score: 3 },
+      { text: "My determination.", score: 4 },
+    ],
+  },
+  {
+    question: "Which statement feels closest to your mindset?",
+    answers: [
+      { text: "Life should be experienced, not controlled.", score: 1 },
+      { text: "Understanding myself helps me understand life.", score: 3 },
+      { text: "Emotional balance matters more than winning.", score: 2 },
+      { text: "Growth requires effort and discipline.", score: 4 },
+    ],
+  },
 ];
 
 function getResult(score: number) {
@@ -145,10 +289,10 @@ export default function QuizPage() {
           </p>
 
           <button
-            onClick={restartQuiz}
+            onClick={() => (window.location.href = "/quiz")}
             className="rounded-full bg-white px-7 py-3 font-semibold text-black transition hover:scale-105"
           >
-            Take the quiz again
+            Explore more quizzes
           </button>
         </section>
       </main>
