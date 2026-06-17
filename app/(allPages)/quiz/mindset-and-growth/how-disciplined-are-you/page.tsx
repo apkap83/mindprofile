@@ -12,7 +12,7 @@ export default function HowDisciplinedAreYouPage() {
     <main className="relative min-h-screen px-6 py-20 text-white">
       <div className="mx-auto max-w-5xl">
         <div className="mb-8">
-          <span className="rounded-full border border-purple-400/30 bg-purple-500/10 px-4 py-2 text-sm font-medium text-purple-300">
+          <span className="rounded-full border border-sky-400/30 bg-sky-500/10 px-4 py-2 text-sm font-medium text-sky-300">
             Mindset & Growth
           </span>
         </div>
@@ -23,7 +23,7 @@ export default function HowDisciplinedAreYouPage() {
 
         <div className="mb-8 flex flex-wrap items-center gap-4">
           <Link
-            href="/quiz/how-disciplined-are-you"
+            href="/quiz/mindset-and-growth/how-disciplined-are-you/start"
             className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-lg font-semibold text-black shadow-xl transition-all hover:scale-105"
           >
             Start The Quiz

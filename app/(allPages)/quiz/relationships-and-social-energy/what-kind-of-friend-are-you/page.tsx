@@ -23,7 +23,7 @@ export default function WhatKindOfFriendAreYouPage() {
 
         <div className="mb-8 flex flex-wrap items-center gap-4">
           <Link
-            href="/quiz/what-kind-of-friend-are-you"
+            href="/quiz/relationships-and-social-energy/what-kind-of-friend-are-you/start"
             className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-lg font-semibold text-black shadow-xl transition-all hover:scale-105"
           >
             Start The Quiz

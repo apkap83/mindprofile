@@ -7,6 +7,10 @@ type QuizLandingHeroProps = {
   href: string;
   questions?: number;
   duration?: string;
+
+  badgeBorderColor?: string;
+  badgeBgColor?: string;
+  badgeTextColor?: string;
 };
 
 export default function QuizLandingHero({
@@ -16,11 +20,17 @@ export default function QuizLandingHero({
   href,
   questions = 20,
   duration = "3–5 min",
+
+  badgeBorderColor = "border-purple-400/30",
+  badgeBgColor = "bg-purple-500/10",
+  badgeTextColor = "text-purple-300",
 }: QuizLandingHeroProps) {
   return (
     <>
       <div className="mb-8">
-        <span className="rounded-full border border-purple-400/30 bg-purple-500/10 px-4 py-2 text-sm font-medium text-purple-300">
+        <span
+          className={`rounded-full border px-4 py-2 text-sm font-medium ${badgeBorderColor} ${badgeBgColor} ${badgeTextColor}`}
+        >
           {badge}
         </span>
       </div>

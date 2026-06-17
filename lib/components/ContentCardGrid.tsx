@@ -15,7 +15,7 @@ export default function ContentCardGrid({
   columns = "2",
 }: ContentCardGridProps) {
   return (
-    <section className="mb-20">
+    <section className="mb-20 mt-10">
       <h2 className="mb-8 text-4xl font-bold">{title}</h2>
 
       <div

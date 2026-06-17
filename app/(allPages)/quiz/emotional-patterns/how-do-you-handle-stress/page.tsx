@@ -11,7 +11,7 @@ export default function HowDoYouHandleStressPage() {
     <main className="relative min-h-screen px-6 py-20 text-white">
       <div className="mx-auto max-w-5xl">
         <div className="mb-8">
-          <span className="rounded-full border border-purple-400/30 bg-purple-500/10 px-4 py-2 text-sm font-medium text-purple-300">
+          <span className="rounded-full border border-orange-400/30 bg-orange-500/10 px-4 py-2 text-sm font-medium text-orange-300">
             Emotional Patterns
           </span>
         </div>
