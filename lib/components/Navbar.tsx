@@ -19,7 +19,7 @@ export default function Navbar() {
     <header className="absolute top-0 left-0 right-0 z-50 px-6 py-6">
       <nav className="mx-auto flex max-w-6xl items-center justify-between">
         <Link href="/" className="text-2xl font-bold tracking-tight text-white">
-          MindProfile
+          MindProfile<span className="text-[#D8B4FE]">.io</span>
         </Link>
 
         <div className="flex items-center gap-6 text-sm font-semibold">
