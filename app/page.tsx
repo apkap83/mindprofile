@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Brain } from "lucide-react";
 import { ArrowRight } from "lucide-react";
 import { Compass } from "lucide-react";
-import { Sparkles } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 export default function Home() {
   return (
     <main className="relative min-h-screen flex items-center px-6 text-white">
@@ -48,6 +48,10 @@ export default function Home() {
             <Sparkles className="w-5 h-5" />
             Explore Quizzes
           </Link>
+          <p className="mt-5 flex items-start gap-2 text-base font-semibold leading-6 text-white">
+            <Check aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-purple-200" />
+            Free personality tests. No subscriptions. No recurring charges.
+          </p>
         </div>
       </div>
     </main>

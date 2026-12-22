@@ -39,14 +39,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5898197140093966"
-          crossOrigin="anonymous"
-          strategy="beforeInteractive"
-        />
-      </head>
+      <head></head>
 
       <body className="min-h-full flex flex-col bg-black text-white">
         {/* Background Image */}

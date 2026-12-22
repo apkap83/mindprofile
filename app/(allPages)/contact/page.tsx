@@ -26,6 +26,21 @@ export default function ContactPage() {
           </p>
         </div>
 
+        <section className="mt-8 rounded-2xl border border-purple-300/30 bg-black/20 p-6">
+          <h2 className="mb-3 text-xl font-semibold text-purple-200">
+            Important clarification
+          </h2>
+          <p className="leading-7 text-slate-200">
+            MindProfile.io is an independent website and is not affiliated with
+            MindProfile.co. All our personality tests are free. We do not offer
+            paid subscriptions or process recurring payments.
+          </p>
+          <p className="mt-3 leading-7 text-slate-200">
+            If you have questions about a charge or subscription from
+            MindProfile.co, please contact that service directly.
+          </p>
+        </section>
+
         <div className="mt-12 rounded-2xl border border-white/10 bg-black/20 p-8">
           <p className="mb-2 text-sm font-semibold uppercase tracking-[0.3em] text-purple-300">
             Email
