@@ -132,3 +132,59 @@ main>section.backdrop-blur-xl h1,.assessment h1 { font-size:clamp(34px,4vw,56px)
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { transition:none!important; animation:none!important }
 }
+
+/* Five-point scales: align the legend and each response column. */
+.assessment:has(article) { padding-block: 20px; min-height: auto }
+.assessment section:has(article) {
+  --scale: clamp(340px, 42vw, 390px);
+  max-width: 930px;
+  margin-top: 0;
+}
+.assessment section:has(article) > .mb-8 { margin-bottom: 12px }
+.assessment section:has(article) > div:has(h1) {
+  padding: 4px 0;
+  background: transparent;
+  border: none;
+  text-align: left;
+}
+.assessment section:has(article) h1 { font-size: clamp(27px, 3vw, 35px) }
+.assessment section:has(article) h1 + p { font-size: 14px; line-height: 1.4; margin-top: 6px }
+.assessment section:has(article) > .grid-cols-5 {
+  width: var(--scale);
+  margin: 0 15px 6px auto;
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.assessment section > .grid-cols-5 > div { gap: 4px; justify-content: end }
+.assessment section > .grid-cols-5 .rounded-full { width: 10px; height: 10px }
+.assessment section > div:has(> article) { gap: 6px }
+.assessment article {
+  display: grid;
+  grid-template-columns: 1fr var(--scale);
+  align-items: center;
+  gap: 12px;
+  padding: 5px 14px;
+  border-radius: 10px;
+}
+.assessment article:hover { background: #1c2533 }
+.assessment article > p { text-align: left; font-size: 16px; line-height: 1.35; margin: 0 }
+.assessment article button { align-items: center; min-height: 44px }
+.assessment article button[aria-pressed] span { width: 26px; height: 26px; border-radius: 50% }
+.assessment article button span svg { width: 16px; height: 16px }
+.assessment article button span.border-white\/10 { border-color: #8892a3 }
+.assessment section:has(article) > p { margin-top: 10px }
+.assessment section:has(article) > button { padding: 10px; margin-top: 8px; font-size: 16px }
+@media (max-width: 760px) {
+  .assessment section:has(article) { --scale: 100% }
+  .assessment section:has(article) > .grid-cols-5 {
+    width: calc(100% - 18px);
+    margin-inline: auto;
+    font-size: clamp(10px, 2.7vw, 12px);
+  }
+  .assessment article { grid-template-columns: 1fr; gap: 3px; padding: 10px 8px 4px }
+  .assessment article > p { text-align: center; font-size: 15px }
+  .assessment article button[aria-pressed] span { width: 30px; height: 30px }
+}
