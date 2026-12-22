@@ -14,7 +14,8 @@ export default function AboutPage() {
       <p className="kicker">About MindProfile.io</p>
       <h1>A closer look at <em>everyday choices.</em></h1>
       <p className="intro">You might take charge in a meeting and hesitate over a personal decision. Both can be true. Our quizzes give you a way to explore what changes from one situation to the next.</p>
-      <h2>How a quiz works</h2>
+      <p>For a published questionnaire, try the <Link href="/assessments/big-five">IPIP Big Five</Link>. Our <Link href="/science">methodology</Link> explains how it differs from the nine exploratory quizzes below.</p>
+      <h2>How an exploratory quiz works</h2>
       <p>Some quizzes ask you to choose a response to a situation. Others ask how closely a statement fits you. Think about a typical week and choose the answer that comes closest to what you actually do.</p>
       <p>Each quiz uses a fixed scoring system. Your browser adds up points from your answers and shows a description based on the total or your strongest scoring trait. There are no right answers.</p>
       <h2 id="scoring">Where the numbers come from</h2>

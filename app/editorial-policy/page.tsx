@@ -18,7 +18,7 @@ export default function EditorialPolicy() {
       <p>Consider the <Link href="/guides/after-the-tutorial">drawing exercise</Link>. The researchers studied recall of written material. Trying to draw from memory is our extension of that idea. A reader should be able to tell the difference without opening the study.</p>
       <p>The people and conversations in our examples are fictional. The exercises and illustrations in the guides use illustrative data. We do not present visitors’ quiz answers as research findings.</p>
       <h2>What a score means</h2>
-      <p>Our quiz labels describe patterns in selected answers. The linked studies do not validate our scoring systems. You can read <Link href="/about">how the quizzes work</Link> before taking one.</p>
+      <p>The <Link href="/science">Big Five methodology</Link> identifies which parts come from the IPIP and which we wrote. Our exploratory quiz labels describe patterns in selected answers. The linked studies do not validate our scoring systems. You can read <Link href="/about">how the quizzes work</Link> before taking one.</p>
       <h2>Corrections</h2>
       <p>If a source seems misquoted or a result contradicts the explanation, <Link href="/contact">send us the page address</Link> and the sentence or step in question. Please leave out private conversations and identifying details.</p>
     </main>

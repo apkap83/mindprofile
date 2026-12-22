@@ -38,7 +38,9 @@ export default function PrivacyPolicyPage() {
             </h2>
 
             <p className="leading-8">
-              Your browser calculates your result. When you finish, it sends
+              The IPIP Big Five assessment keeps your answers and scores in page memory
+              and does not send them to our quiz database. Reloading clears them.
+              For our nine exploratory quizzes, your browser calculates your result. When you finish, it sends
               the quiz identifier, score and result to our server for storage
               with a timestamp. Most quizzes also send your individual answers
               and trait scores. You do not need to enter your name or email to

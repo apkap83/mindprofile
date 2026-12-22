@@ -12,6 +12,9 @@ export default function QuizLandingHero({ slug }: { slug: string }) {
       <Link href={`/quiz#${topic.id}`} className="kicker">{topic.name}</Link>
       <h1>{quiz.title}</h1>
       <p className="intro">{quiz.description}</p>
+      {slug === "deep-personality" && (
+        <p className="mt-4 max-w-prose">This is our own exploratory quiz. For the published IPIP questionnaire, <Link className="text-purple-200 underline" href="/assessments/big-five">choose Big Five</Link>.</p>
+      )}
       <div className="begin">
         <Link className="action" href={quiz.href + "/start"}>Start quiz <ArrowRight size={18} /></Link>
         <span>{quiz.count} questions · Free · No sign-up</span>

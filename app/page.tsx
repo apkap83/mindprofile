@@ -4,7 +4,10 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { topics, getQuiz } from "@/lib/components/catalog";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = {
+  alternates: { canonical: "/" },
+  description: "Explore your personality with the free 50-item IPIP Big Five assessment, nine exploratory quizzes and guides to the research behind everyday behaviour.",
+};
 
 export default function Home() {
   const story = guides.find(g => g.slug === "personality-and-context")!;
@@ -17,12 +20,34 @@ export default function Home() {
           <p className="kicker">Personality &amp; self-reflection</p>
           <h1>How well do you<br /><em>know yourself?</em></h1>
           <p className="intro">Explore the patterns behind the decisions you make, the way you handle pressure and how you connect with others.</p>
-          <Link className="action" href="/quiz">Explore quizzes <ArrowRight size={19} /></Link>
+          <div className="home-actions">
+            <Link className="action" href="/assessments/big-five">Explore the Big Five <ArrowRight size={19} /></Link>
+            <Link href="/quiz">Browse quizzes <ArrowUpRight size={17} /></Link>
+          </div>
           <p className="assurance"><Check size={17} /> Free personality tests. No subscriptions. No recurring charges.</p>
         </div>
       </section>
       <section className="wrap shelf">
-        <p className="kicker">Four areas of reflection</p>
+        <section className="home-science" aria-labelledby="science-title">
+          <div>
+            <p className="kicker">The science behind the Big Five</p>
+            <h2 id="science-title">How the Big Five <em>works</em></h2>
+            <p className="intro">Our Big Five assessment uses 50 statements and the published scoring key from the International Personality Item Pool (IPIP). You get a separate score for each trait, from extraversion to imagination.</p>
+            <p className="note">MindProfile.io wrote the reflections that accompany your scores. Our implementation has not been independently validated.</p>
+            <Link href="/science">See the research and scoring key <ArrowRight size={17} /></Link>
+          </div>
+          <aside>
+            <p className="kicker">A scoring example</p>
+            <h3>One rating, two meanings</h3>
+            <p>Suppose both statements feel moderately accurate. The same rating of 4 contributes differently to conscientiousness.</p>
+            <dl>
+              <div><dt>“Am always prepared.”</dt><dd>4 points</dd></div>
+              <div><dt>“Leave my belongings around.”</dt><dd>2 points</dd></div>
+            </dl>
+            <p>The second statement runs in the opposite direction, so the key reverses the rating (6 − 4 = 2).</p>
+          </aside>
+        </section>
+        <p className="kicker">Exploratory quizzes · Four areas of reflection</p>
         <h2>What would you like to understand?</h2>
         <div className="topics">
           {topics.map((topic, i) => (

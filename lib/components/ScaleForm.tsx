@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import { getQuiz } from "./catalog";
 
-const answerOptions = [
+const defaultOptions = [
   {
     text: "Strongly Disagree",
     value: 1,
@@ -35,7 +35,7 @@ const answerOptions = [
 ];
 
 type ScaleFormProps = {
-  slug: string;
+  handleBack?: () => void;
   currentStep: number;
   totalSteps: number;
   startIndex: number;
@@ -44,15 +44,20 @@ type ScaleFormProps = {
   allCurrentAnswered: boolean;
   handleSelect: (questionIndex: number, value: number) => void;
   handleNext: () => void;
-};
+} & (
+  | { slug: string; scale?: never }
+  | { slug?: never; scale: { title: string; count: number; instruction: string; labels: string[] } }
+);
 
 export default function ScaleForm({
-  slug, currentStep, totalSteps, startIndex, currentQuestions,
+  slug, scale, handleBack, currentStep, totalSteps, startIndex, currentQuestions,
   answers, allCurrentAnswered, handleSelect, handleNext,
 }: ScaleFormProps) {
-  const quiz = getQuiz(slug);
-  const completed = currentQuestions.filter((_, i) => answers[startIndex + i] !== undefined);
-  const progress = 100 * (startIndex + completed.length) / quiz.count;
+  const quiz = scale ?? getQuiz(slug);
+  const answerOptions = scale
+    ? defaultOptions.map((option, i) => ({ ...option, text: scale.labels[i] }))
+    : defaultOptions;
+  const progress = 100 * Object.keys(answers).length / quiz.count;
 
   return (
     <main className="assessment scale-form">
@@ -74,8 +79,8 @@ export default function ScaleForm({
         </div>
 
         <div className="mb-8 rounded-2xl border border-white/20 bg-white/10 p-6 text-center shadow-2xl backdrop-blur-xl">
-          <h1>{quiz.title}</h1>
-          <p>Choose how much you agree with each statement based on a typical week.</p>
+          <h1 tabIndex={-1}>{quiz.title}</h1>
+          <p>{scale?.instruction ?? "Choose how much you agree with each statement based on a typical week."}</p>
         </div>
 
         <div className="mb-8 grid grid-cols-5 gap-2 rounded-2xl border border-white/20 bg-white/10 p-4 text-center text-xs font-semibold text-white/80 shadow-xl backdrop-blur-xl md:text-sm">
@@ -158,6 +163,7 @@ export default function ScaleForm({
         >
           {currentStep === totalSteps - 1 ? "See My Result" : "Next"}
         </button>
+        {handleBack && <button type="button" className="mt-4 underline" onClick={handleBack}>Previous five</button>}
       </section>
     </main>
   );
