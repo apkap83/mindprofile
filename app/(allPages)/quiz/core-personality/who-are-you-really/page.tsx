@@ -48,9 +48,9 @@ export default function WhoAreYouReallyLandingPage() {
         />
 
         <ContentTextSection
-          title="How Accurate Is This Quiz?"
+          title="How your result is calculated"
           paragraphs={[
-            "This assessment is designed to identify recurring behavioral patterns, motivations, and preferences. While it is not a clinical psychological evaluation, it can provide meaningful insights into how you approach life and relationships.",
+            "Each answer counts once towards one of four profiles. The profile you choose most often becomes your result. If two or three share the lead, you’ll see a blend. Equal scores across all four give a balanced profile.",
             "Answer honestly rather than choosing what you think sounds best. The most useful results come from authentic responses.",
           ]}
         />
