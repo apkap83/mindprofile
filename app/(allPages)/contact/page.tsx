@@ -10,21 +10,14 @@ export default function ContactPage() {
         </p>
 
         <h1 className="mb-8 text-4xl font-bold leading-tight md:text-6xl">
-          We'd love to hear from you.
+          Get in touch.
         </h1>
 
-        <div className="space-y-6 text-lg leading-8 text-slate-200">
-          <p>
-            Whether you have feedback, suggestions, business inquiries, or
-            simply want to share your experience with MindProfile, feel free to
-            get in touch.
-          </p>
-
-          <p>
-            We are continuously improving the platform and every message helps
-            us build a better experience.
-          </p>
-        </div>
+        <p className="intro">
+          Have a question about a result or spotted a problem? Include the quiz
+          title and the step where it happened. You can leave out your answers
+          and any personal details.
+        </p>
 
         <section className="mt-8 rounded-2xl border border-purple-300/30 bg-black/20 p-6">
           <h2 className="mb-3 text-xl font-semibold text-purple-200">
@@ -48,7 +41,7 @@ export default function ContactPage() {
 
           <a
             href={`mailto:${config.contactEmail}`}
-            className="text-2xl font-semibold text-white transition hover:text-purple-300"
+            className="break-all text-xl font-semibold text-white transition hover:text-purple-300"
           >
             {config.contactEmail}
           </a>
@@ -58,29 +51,6 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-white/10 bg-black/20 p-6">
-            <h2 className="mb-3 text-xl font-semibold text-white">
-              Feedback & Suggestions
-            </h2>
-
-            <p className="leading-7 text-slate-300">
-              Have an idea for a new quiz or feature? We are always looking for
-              ways to improve the platform experience.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-black/20 p-6">
-            <h2 className="mb-3 text-xl font-semibold text-white">
-              Business & Partnerships
-            </h2>
-
-            <p className="leading-7 text-slate-300">
-              Interested in working together or collaborating with MindProfile?
-              Reach out and let’s talk.
-            </p>
-          </div>
-        </div>
       </section>
     </main>
   );

@@ -381,7 +381,7 @@ export default function ThinkerOrDoerQuizPage() {
 
   if (isFinished) {
     return (
-      <main className="relative min-h-screen overflow-hidden px-4 py-10 text-white">
+      <main className="assessment relative min-h-screen overflow-hidden px-4 py-10 text-white">
         <section className="relative z-10 mx-auto flex min-h-[80vh] max-w-3xl flex-col items-center justify-center rounded-2xl border border-white/20 bg-white/10 p-8 text-center shadow-2xl backdrop-blur-xl">
           <p className="mb-3 text-sm uppercase tracking-[0.3em] text-purple-300">
             Your thinking-action pattern
@@ -427,7 +427,7 @@ export default function ThinkerOrDoerQuizPage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden px-4 pt-20 pb-20 text-white">
+    <main className="assessment relative min-h-screen overflow-hidden px-4 pt-20 pb-20 text-white">
       <section className="relative z-10 mx-auto mt-10 max-w-3xl lg:mt-0">
         <div className="mb-8">
           <div className="mb-2 flex justify-between text-sm font-semibold text-white/80">
@@ -492,7 +492,8 @@ export default function ThinkerOrDoerQuizPage() {
                       <button
                         key={option.value}
                         type="button"
-                        aria-label={option.text}
+                        aria-label={question.question + " — " + option.text}
+                        aria-pressed={isSelected}
                         onClick={() =>
                           handleSelect(questionIndex, option.value)
                         }

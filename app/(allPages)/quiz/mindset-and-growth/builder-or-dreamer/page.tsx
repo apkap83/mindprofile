@@ -1,48 +1,16 @@
-import Link from "next/link";
+import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
-  title: "Builder or Dreamer? Understanding Your Growth Mindset | MindProfile",
+  title: "Builder or Dreamer? Understanding Your Growth Mindset | MindProfile.io",
   description:
     "Are you a builder who turns ideas into action or a dreamer who imagines possibilities? Discover the strengths, challenges, and growth patterns behind both personality styles.",
 };
 
 export default function BuilderOrDreamerPage() {
   return (
-    <main className="relative min-h-screen px-6 py-20 text-white">
+    <main className="essay wrap">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-8">
-          <span className="rounded-full border border-sky-400/30 bg-sky-500/10 px-4 py-2 text-sm font-medium text-sky-300">
-            Mindset & Growth
-          </span>
-        </div>
-
-        <h1 className="mb-6 text-5xl font-bold md:text-7xl">
-          Builder or Dreamer?
-        </h1>
-
-        <div className="mb-8 flex flex-wrap items-center gap-4">
-          <Link
-            href="/quiz/mindset-and-growth/builder-or-dreamer/start"
-            className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-lg font-semibold text-black shadow-xl transition-all hover:scale-105"
-          >
-            Start The Quiz
-          </Link>
-
-          <div className="flex flex-wrap items-center gap-2 text-sm text-slate-300">
-            <span>⏱ 3–5 min</span>
-            <span>•</span>
-            <span>20 questions</span>
-            <span>•</span>
-            <span>Free</span>
-          </div>
-        </div>
-
-        <p className="mb-10 max-w-4xl text-xl leading-9 text-slate-200">
-          Some people naturally focus on turning ideas into reality. Others are
-          energized by possibilities, imagination, and future visions. Neither
-          approach is better. Both represent valuable ways of thinking, growing,
-          and creating a meaningful life.
-        </p>
+        <QuizLandingHero slug="builder-or-dreamer" />
 
         <section className="mb-20 rounded-3xl border border-white/15 bg-black/50 p-8 backdrop-blur-md">
           <h2 className="mb-6 text-3xl font-bold">

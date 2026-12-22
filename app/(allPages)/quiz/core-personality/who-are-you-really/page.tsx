@@ -4,21 +4,16 @@ import ContentCardGrid from "@/lib/components/ContentCardGrid";
 import ContentTextSection from "@/lib/components/ContentTextSection";
 
 export const metadata = {
-  title: "Who Are You Really? Personality Test | MindProfile",
+  title: "Who Are You Really? Personality Test | MindProfile.io",
   description:
     "Discover the hidden patterns behind your personality. Take our free personality assessment and uncover whether you are a Free Spirit, Emotional Navigator, Deep Thinker, or Builder.",
 };
 
 export default function WhoAreYouReallyLandingPage() {
   return (
-    <main className="relative min-h-screen px-6 py-20 text-white">
+    <main className="essay wrap">
       <div className="mx-auto max-w-5xl">
-        <QuizLandingHero
-          badge="Personality Assessment"
-          title="Who Are You Really?"
-          href="/quiz/core-personality/who-are-you-really/start"
-          description="Most people know what they do every day. Few understand the deeper patterns driving their choices, motivations, relationships, and goals. This personality assessment explores how you think, respond to challenges, process emotions, and approach personal growth."
-        />
+        <QuizLandingHero slug="who-are-you-really" />
 
         <QuizInfoCards
           discover={[

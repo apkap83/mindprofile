@@ -274,7 +274,7 @@ export default function QuizPage() {
 
   if (isFinished) {
     return (
-      <main className="relative min-h-screen overflow-hidden px-4 py-10 text-white">
+      <main className="assessment relative min-h-screen overflow-hidden px-4 py-10 text-white">
         <section className="relative z-10 mx-auto flex min-h-[80vh] max-w-2xl flex-col items-center justify-center text-center backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 shadow-2xl">
           <p className="mb-3 text-sm uppercase tracking-[0.3em] text-purple-300">
             Your MindProfile result
@@ -300,7 +300,7 @@ export default function QuizPage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden px-4 py-10 text-white">
+    <main className="assessment relative min-h-screen overflow-hidden px-4 py-10 text-white">
       <section className="relative z-10 mx-auto flex min-h-[80vh] max-w-2xl flex-col justify-center backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 shadow-2xl">
         {/* Progress */}
         <div className="mb-8">

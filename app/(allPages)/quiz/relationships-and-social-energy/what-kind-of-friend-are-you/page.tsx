@@ -1,49 +1,17 @@
-import Link from "next/link";
+import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
   title:
-    "What Kind of Friend Are You? Friendship Style Explained | MindProfile",
+    "What Kind of Friend Are You? Friendship Style Explained | MindProfile.io",
   description:
     "Discover your friendship style. Learn how loyalty, emotional support, honesty, social energy, and communication shape the kind of friend you naturally are.",
 };
 
 export default function WhatKindOfFriendAreYouPage() {
   return (
-    <main className="relative min-h-screen px-6 py-20 text-white">
+    <main className="essay wrap">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-8">
-          <span className="rounded-full border border-purple-400/30 bg-purple-500/10 px-4 py-2 text-sm font-medium text-purple-300">
-            Relationships & Social Energy
-          </span>
-        </div>
-
-        <h1 className="mb-6 text-5xl font-bold md:text-7xl">
-          What Kind of Friend Are You?
-        </h1>
-
-        <div className="mb-8 flex flex-wrap items-center gap-4">
-          <Link
-            href="/quiz/relationships-and-social-energy/what-kind-of-friend-are-you/start"
-            className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-lg font-semibold text-black shadow-xl transition-all hover:scale-105"
-          >
-            Start The Quiz
-          </Link>
-
-          <div className="flex flex-wrap items-center gap-2 text-sm text-slate-300">
-            <span>⏱ 3–5 min</span>
-            <span>•</span>
-            <span>20 questions</span>
-            <span>•</span>
-            <span>Free</span>
-          </div>
-        </div>
-
-        <p className="mb-10 max-w-4xl text-xl leading-9 text-slate-200">
-          Friendship is not only about how much you care. It is also about how
-          you show support, communicate, handle conflict, protect trust, and
-          make the people around you feel seen. Your friendship style reveals a
-          lot about your emotional patterns and social energy.
-        </p>
+        <QuizLandingHero slug="what-kind-of-friend-are-you" />
 
         <section className="mb-20 rounded-3xl border border-white/15 bg-black/50 p-8 backdrop-blur-md">
           <h2 className="mb-6 text-3xl font-bold">
@@ -147,7 +115,7 @@ export default function WhatKindOfFriendAreYouPage() {
 
           <p className="mb-5 leading-8 text-slate-100">
             A strong friendship style can also become unbalanced. Loyal friends
-            may give too much. Emotional supporters may absorb other people's
+            may give too much. Emotional supporters may absorb other people’s
             feelings. Honest guides may sound too direct. Fun energizers may
             avoid deeper conversations.
           </p>

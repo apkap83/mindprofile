@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
-import Image from "next/image";
+import Link from "next/link";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 import "./globals.css";
 
 import { Analytics } from "@vercel/analytics/next";
 import Navbar from "@/lib/components/Navbar";
-import BackgroundOverlay from "@/lib/components/BackgroundOverlay";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,9 +21,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Know thyself",
+  title: "MindProfile.io | Free personality quizzes",
   description:
-    "A platform for self-discovery through psychology-inspired quizzes!",
+    "Explore how you make decisions, handle pressure and connect with others. Free quizzes for personal reflection, with no subscription.",
   other: {
     "google-adsense-account": "ca-pub-5898197140093966",
   },
@@ -39,29 +39,16 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head></head>
-
-      <body className="min-h-full flex flex-col bg-black text-white">
-        {/* Background Image */}
-        <div className="fixed inset-0 -z-20">
-          <Image
-            src="/img/landing-background-image.webp"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-
-        {/* Overlay */}
-        <div className="fixed inset-0 -z-10">
-          <BackgroundOverlay />
-        </div>
-
+      <body>
+        <a className="skip" href="#content">Skip to content</a>
         <Navbar />
-
-        <main className="relative z-10 pt-5">{children}</main>
+        <div id="content">{children}</div>
+        <footer className="wrap foot">
+          <Link href="/">MindProfile.io</Link>
+          <Link href="/about">How quizzes work</Link>
+          <Link href="/privacy-policy">Privacy</Link>
+          <Link href="/terms-of-service">Terms</Link>
+        </footer>
 
         <Analytics />
         <GoogleAnalytics gaId="G-CQHQEWRYQW" />

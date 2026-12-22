@@ -1,9 +1,11 @@
+import { quizzes } from "@/lib/components/catalog";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://mindprofile.io";
 
   return [
+    ...quizzes.map(({ href }) => ({ url: baseUrl + href })),
     {
       url: `${baseUrl}/`,
       lastModified: new Date(),

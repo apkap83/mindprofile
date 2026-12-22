@@ -3,51 +3,24 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/quiz", label: "Quizzes" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-  { href: "/privacy-policy", label: "Privacy" },
-  { href: "/terms-of-service", label: "Terms" },
-];
-
 export default function Navbar() {
-  const pathname = usePathname();
-
+  const path = usePathname();
   return (
-    <header className="absolute top-0 left-0 right-0 z-50 px-6 py-6">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between">
-        <Link href="/" className="text-2xl font-bold tracking-tight text-white">
-          MindProfile<span className="text-[#D8B4FE]">.io</span>
+    <header className="mast">
+      <nav className="wrap" aria-label="Main">
+        <Link href="/" className="brand">
+          <svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+            {[0, 45, 90, 135].map(angle => (
+              <ellipse key={angle} cx="20" cy="20" rx="8" ry="19" transform={`rotate(${angle} 20 20)`} />
+            ))}
+          </svg>
+          <span>MindProfile<span className="text-[#D8B4FE]">.io</span></span>
         </Link>
-
-        <div className="flex items-center gap-6 text-sm font-semibold">
-          {links
-            .filter((link) => !(pathname === "/" && link.href === "/"))
-            .map((link) => {
-              const isActive =
-                link.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(link.href);
-
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`transition ${
-                    isActive
-                      ? "text-purple-300"
-                      : "text-white/80 hover:text-white"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-        </div>
+        {["Quizzes", "About", "Contact"].map(label => {
+          const href = label === "Quizzes" ? "/quiz" : "/" + label.toLowerCase();
+          return <Link key={href} href={href} aria-current={path === href ? "page" : path.startsWith(href + "/") ? "location" : undefined}>{label}</Link>;
+        })}
       </nav>
-      <div className="mb-10"></div>
     </header>
   );
 }

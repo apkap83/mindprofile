@@ -3,24 +3,16 @@ import ContentTextSection from "@/lib/components/ContentTextSection";
 import ContentCardGrid from "@/lib/components/ContentCardGrid";
 
 export const metadata = {
-  title: "Are You Emotionally Reactive? Signs, Patterns & Growth | MindProfile",
+  title: "Are You Emotionally Reactive? Signs, Patterns & Growth | MindProfile.io",
   description:
     "Learn what emotional reactivity means, why some people react strongly, common signs, hidden strengths, challenges, and healthier ways to respond.",
 };
 
 export default function AreYouEmotionallyReactivePage() {
   return (
-    <main className="relative min-h-screen px-6 py-20 text-white">
+    <main className="essay wrap">
       <div className="mx-auto max-w-5xl">
-        <QuizLandingHero
-          badge="Emotional Patterns"
-          title="Are You Emotionally Reactive?"
-          href="/quiz/emotional-patterns/are-you-emotionally-reactive/start"
-          description="Emotional reactivity describes how quickly and strongly you respond when something feels stressful, disappointing, unfair, threatening, or deeply personal. For some people, emotions rise slowly. For others, they arrive fast and intensely."
-          badgeBgColor="border-orange-400/30"
-          badgeBorderColor="bg-orange-500/10"
-          badgeTextColor="text-orange-300"
-        />
+        <QuizLandingHero slug="are-you-emotionally-reactive" />
 
         <ContentTextSection
           title="What Does Emotional Reactivity Mean?"

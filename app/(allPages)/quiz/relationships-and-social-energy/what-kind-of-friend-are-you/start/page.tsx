@@ -396,7 +396,7 @@ export default function WhatKindOfFriendAreYouQuizPage() {
 
   if (isFinished) {
     return (
-      <main className="relative min-h-screen overflow-hidden px-4 py-10 text-white">
+      <main className="assessment relative min-h-screen overflow-hidden px-4 py-10 text-white">
         <section className="relative z-10 mx-auto flex min-h-[80vh] max-w-3xl flex-col items-center justify-center rounded-2xl border border-white/20 bg-white/10 p-8 text-center shadow-2xl backdrop-blur-xl">
           <p className="mb-3 text-sm uppercase tracking-[0.3em] text-emerald-300">
             Your friendship style
@@ -444,7 +444,7 @@ export default function WhatKindOfFriendAreYouQuizPage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden px-4 py-10 text-white">
+    <main className="assessment relative min-h-screen overflow-hidden px-4 py-10 text-white">
       <section className="relative z-10 mx-auto flex min-h-[80vh] max-w-3xl flex-col justify-center rounded-2xl border border-white/20 bg-white/10 p-8 shadow-2xl backdrop-blur-xl">
         <div className="mb-8">
           <div className="mb-3 flex justify-between text-sm text-slate-300">

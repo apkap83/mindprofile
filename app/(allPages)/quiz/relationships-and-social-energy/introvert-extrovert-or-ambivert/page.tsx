@@ -1,50 +1,17 @@
-import Link from "next/link";
+import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
   title:
-    "Introvert, Extrovert, or Ambivert? Social Energy Explained | MindProfile",
+    "Introvert, Extrovert, or Ambivert? Social Energy Explained | MindProfile.io",
   description:
     "Discover the differences between introverts, extroverts, and ambiverts. Learn how social energy, solitude, communication, and relationships shape your personality.",
 };
 
 export default function IntrovertExtrovertAmbivertPage() {
   return (
-    <main className="relative min-h-screen px-6 py-20 text-white">
+    <main className="essay wrap">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-8">
-          <span className="rounded-full border border-purple-400/30 bg-purple-500/10 px-4 py-2 text-sm font-medium text-purple-300">
-            Relationships & Social Energy
-          </span>
-        </div>
-
-        <h1 className="mb-6 text-5xl font-bold md:text-7xl">
-          Introvert, Extrovert, or Ambivert?
-        </h1>
-
-        <div className="mb-8 flex flex-wrap items-center gap-4">
-          <Link
-            href="/quiz/relationships-and-social-energy/introvert-extrovert-or-ambivert/start"
-            className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-lg font-semibold text-black shadow-xl transition-all hover:scale-105"
-          >
-            Start The Quiz
-          </Link>
-
-          <div className="flex flex-wrap items-center gap-2 text-sm text-slate-300">
-            <span>⏱ 3–5 min</span>
-            <span>•</span>
-            <span>20 questions</span>
-            <span>•</span>
-            <span>Free</span>
-          </div>
-        </div>
-
-        <p className="mb-10 max-w-4xl text-xl leading-9 text-slate-200">
-          Social energy is one of the most noticeable parts of personality. Some
-          people feel restored by quiet time, others feel energized by
-          interaction, and many people live somewhere between the two.
-          Understanding your social energy style can help you build better
-          relationships, protect your energy, and communicate more naturally.
-        </p>
+        <QuizLandingHero slug="introvert-extrovert-or-ambivert" />
 
         <section className="mb-20 rounded-3xl border border-white/15 bg-black/50 p-8 backdrop-blur-md">
           <h2 className="mb-6 text-3xl font-bold">

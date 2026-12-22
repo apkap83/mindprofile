@@ -4,21 +4,16 @@ import ContentCardGrid from "@/lib/components/ContentCardGrid";
 import ContentListSection from "@/lib/components/ContentListSection";
 
 export const metadata = {
-  title: "Thinker or Doer: Which Personality Style Are You? | MindProfile",
+  title: "Thinker or Doer: Which Personality Style Are You? | MindProfile.io",
   description:
     "Explore the difference between thinkers and doers. Learn how reflection, action, planning, decision-making, and personal growth shape your personality style.",
 };
 
 export default function ThinkerOrDoerPage() {
   return (
-    <main className="relative min-h-screen px-6 py-20 text-white">
+    <main className="essay wrap">
       <div className="mx-auto max-w-5xl">
-        <QuizLandingHero
-          badge="Core Personality"
-          title="Thinker or Doer?"
-          href="/quiz/core-personality/thinker-or-doer/start"
-          description="Some people naturally pause, reflect, analyze, and search for meaning before making a move. Others learn by acting, experimenting, building, and adjusting along the way. These two patterns are often described as the thinker and the doer."
-        />
+        <QuizLandingHero slug="thinker-or-doer" />
 
         <ContentTextSection
           title="What Does It Mean To Be A Thinker Or A Doer?"

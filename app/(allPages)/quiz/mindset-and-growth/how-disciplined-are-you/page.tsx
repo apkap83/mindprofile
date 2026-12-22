@@ -1,49 +1,17 @@
-import Link from "next/link";
+import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
   title:
-    "How Disciplined Are You? Understanding Self-Control & Consistency | MindProfile",
+    "How Disciplined Are You? Understanding Self-Control & Consistency | MindProfile.io",
   description:
     "Discover what discipline really means, the habits of highly disciplined people, common obstacles to consistency, and how to strengthen your self-control over time.",
 };
 
 export default function HowDisciplinedAreYouPage() {
   return (
-    <main className="relative min-h-screen px-6 py-20 text-white">
+    <main className="essay wrap">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-8">
-          <span className="rounded-full border border-sky-400/30 bg-sky-500/10 px-4 py-2 text-sm font-medium text-sky-300">
-            Mindset & Growth
-          </span>
-        </div>
-
-        <h1 className="mb-6 text-5xl font-bold md:text-7xl">
-          How Disciplined Are You?
-        </h1>
-
-        <div className="mb-8 flex flex-wrap items-center gap-4">
-          <Link
-            href="/quiz/mindset-and-growth/how-disciplined-are-you/start"
-            className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-lg font-semibold text-black shadow-xl transition-all hover:scale-105"
-          >
-            Start The Quiz
-          </Link>
-
-          <div className="flex flex-wrap items-center gap-2 text-sm text-slate-300">
-            <span>⏱ 3–5 min</span>
-            <span>•</span>
-            <span>20 questions</span>
-            <span>•</span>
-            <span>Free</span>
-          </div>
-        </div>
-
-        <p className="mb-10 max-w-4xl text-xl leading-9 text-slate-200">
-          Discipline is often misunderstood. Many people think discipline means
-          being strict, rigid, or constantly productive. In reality, discipline
-          is the ability to stay committed to what matters even when motivation
-          disappears.
-        </p>
+        <QuizLandingHero slug="how-disciplined-are-you" />
 
         <section className="mb-20 rounded-3xl border border-white/15 bg-black/50 p-8 backdrop-blur-md">
           <h2 className="mb-6 text-3xl font-bold">What Is Discipline?</h2>

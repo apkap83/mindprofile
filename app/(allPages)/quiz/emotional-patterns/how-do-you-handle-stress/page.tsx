@@ -1,48 +1,16 @@
-import Link from "next/link";
+import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
-  title: "How Do You Handle Stress? Emotional Patterns Explained | MindProfile",
+  title: "How Do You Handle Stress? Emotional Patterns Explained | MindProfile.io",
   description:
     "Explore how different people handle stress, pressure, conflict, uncertainty, and emotional overload. Learn your stress response style and how to manage it better.",
 };
 
 export default function HowDoYouHandleStressPage() {
   return (
-    <main className="relative min-h-screen px-6 py-20 text-white">
+    <main className="essay wrap">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-8">
-          <span className="rounded-full border border-orange-400/30 bg-orange-500/10 px-4 py-2 text-sm font-medium text-orange-300">
-            Emotional Patterns
-          </span>
-        </div>
-
-        <h1 className="mb-6 text-5xl font-bold md:text-7xl">
-          How Do You Handle Stress?
-        </h1>
-
-        <div className="mb-8 flex flex-wrap items-center gap-4">
-          <Link
-            href="/quiz/emotional-patterns/how-do-you-handle-stress/start"
-            className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-lg font-semibold text-black shadow-xl transition-all hover:scale-105"
-          >
-            Start The Quiz
-          </Link>
-
-          <div className="flex flex-wrap items-center gap-2 text-sm text-slate-300">
-            <span>⏱ 3–5 min</span>
-            <span>•</span>
-            <span>20 questions</span>
-            <span>•</span>
-            <span>Free</span>
-          </div>
-        </div>
-
-        <p className="mb-10 max-w-4xl text-xl leading-9 text-slate-200">
-          Stress reveals patterns that are often hidden during calm moments. The
-          way you respond to pressure can show how you process emotions, solve
-          problems, protect yourself, and regain control when life feels
-          overwhelming.
-        </p>
+        <QuizLandingHero slug="how-do-you-handle-stress" />
 
         <section className="mb-20 rounded-3xl border border-white/15 bg-black/50 p-8 backdrop-blur-md">
           <h2 className="mb-6 text-3xl font-bold">

@@ -1,68 +1,23 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+export const metadata = { title: "How our quizzes work | MindProfile.io" };
+
 export default function AboutPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden px-6 py-20 text-white">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px]" />
-
-      <section className="relative z-10 mx-auto max-w-4xl rounded-3xl border border-white/20 bg-white/10 p-10 shadow-2xl backdrop-blur-xl">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.35em] text-purple-300">
-          About MindProfile
-        </p>
-
-        <h1 className="mb-8 text-4xl font-bold leading-tight md:text-6xl">
-          Understanding yourself should feel meaningful.
-        </h1>
-
-        <div className="space-y-6 text-lg leading-8 text-slate-200">
-          <p>
-            MindProfile was created to help people better understand how they
-            think, react, communicate, and grow.
-          </p>
-
-          <p>
-            The internet is full of personality quizzes that feel shallow,
-            repetitive, or designed only to generate clicks. Our goal is
-            different.
-          </p>
-
-          <p>
-            We believe self-discovery should feel thoughtful, visually
-            beautiful, and psychologically engaging — not manipulative or
-            overwhelming.
-          </p>
-
-          <p>
-            MindProfile combines structured assessments, behavioral patterns,
-            and modern user experience design to create quizzes that are both
-            enjoyable and insightful.
-          </p>
-
-          <p>
-            Every assessment is designed to encourage reflection, curiosity, and
-            personal awareness. Whether you are exploring your personality,
-            emotional patterns, mindset, relationships, or decision-making
-            style, our mission is to make self-understanding more accessible to
-            everyone.
-          </p>
-
-          <p>
-            This project is continuously evolving with new assessments,
-            analytical tools, and deeper insights being added over time.
-          </p>
-        </div>
-
-        <div className="mt-12 rounded-2xl border border-white/10 bg-black/20 p-6">
-          <h2 className="mb-3 text-xl font-semibold text-white">
-            Our Philosophy
-          </h2>
-
-          <p className="leading-7 text-slate-300">
-            Self-awareness is one of the most valuable skills a person can
-            develop. The better we understand our patterns, emotions,
-            motivations, and behaviors, the better decisions we can make in our
-            relationships, careers, and personal growth.
-          </p>
-        </div>
-      </section>
+    <main className="wrap reading">
+      <p className="kicker">About MindProfile.io</p>
+      <h1>A closer look at <em>everyday choices.</em></h1>
+      <p className="intro">You might take charge in a meeting and hesitate over a personal decision. Both can be true. Our quizzes give you a way to explore what changes from one situation to the next.</p>
+      <h2>How a quiz works</h2>
+      <p>Some quizzes ask you to choose a response to a situation. Others ask how closely a statement fits you. Think about a typical week and choose the answer that comes closest to what you actually do.</p>
+      <p>Each quiz uses a fixed scoring system. Your browser adds up points from your answers and shows a description based on the total or your strongest scoring trait. There are no right answers.</p>
+      <h2>What a result can tell you</h2>
+      <p>A result summarises the answers you gave today. These quizzes have not been clinically validated and cannot diagnose a condition or tell you how you compare with the general population.</p>
+      <p>Try finding one example that fits your result and one that contradicts it. If you describe yourself as reserved but talk freely with close friends, the setting may matter more than the label.</p>
+      <h2>Access and privacy</h2>
+      <p>All quizzes and results are free. We do not require an account or payment details. When you finish, the site sends your score and result to our server. Most quizzes also send your individual answers. Read our <Link href="/privacy-policy">privacy policy</Link> for more information.</p>
+      <Link className="action" href="/quiz">Explore quizzes <ArrowRight size={18} /></Link>
     </main>
   );
 }
