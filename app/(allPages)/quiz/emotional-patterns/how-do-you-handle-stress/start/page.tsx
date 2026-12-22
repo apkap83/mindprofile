@@ -283,6 +283,7 @@ function getResultDescription(dimension: Dimension) {
 }
 
 export default function StressHandlingQuizPage() {
+  const [submission, setSubmission] = useState("");
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isFinished, setIsFinished] = useState(false);
@@ -323,12 +324,7 @@ export default function StressHandlingQuizPage() {
 
     setIsFinished(true);
 
-    await fetch("/api/quiz-result", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
+    setSubmission(JSON.stringify({
         quizSlug: "how-do-you-handle-stress",
         score: Object.values(finalScores).reduce((sum, item) => sum + item, 0),
         result: finalTrait.label,
@@ -337,8 +333,7 @@ export default function StressHandlingQuizPage() {
           scores: finalScores,
           dominantTrait: finalTrait,
         },
-      }),
-    });
+      }));
   };
 
   const restartQuiz = () => {
@@ -356,7 +351,7 @@ export default function StressHandlingQuizPage() {
           </p>
 
           <ResultSummary scores={scores} labels={dimensionLabels} describe={getResultDescription} />
-          <ResultPrompt slug="how-do-you-handle-stress" />
+          <ResultPrompt submission={submission} slug="how-do-you-handle-stress" />
 
           <div className="mb-8 grid w-full gap-4 text-left">
             {(Object.entries(scores) as [Dimension, number][]).map(

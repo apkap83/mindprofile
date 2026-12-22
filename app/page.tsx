@@ -6,7 +6,7 @@ import { topics, getQuiz } from "@/lib/components/catalog";
 
 export const metadata = {
   alternates: { canonical: "/" },
-  description: "Explore your personality with the free 50-item IPIP Big Five assessment, nine exploratory quizzes and guides to the research behind everyday behaviour.",
+  description: "Explore your personality with the free 50-item IPIP Big Five assessment, three short IPIP scales, nine exploratory quizzes and guides to the research behind everyday behaviour.",
 };
 
 export default function Home() {
@@ -46,6 +46,12 @@ export default function Home() {
             </dl>
             <p>The second statement runs in the opposite direction, so the key reverses the rating (6 − 4 = 2).</p>
           </aside>
+        </section>
+        <section className="mb-16">
+          <p className="kicker">Short assessments · 10 statements each</p>
+          <h2>One trait at a time</h2>
+          <p className="intro">Explore how you take the lead, approach unfamiliar experiences or judge your ability to get things done.</p>
+          <Link className="action mt-6" href="/assessments">Compare all four assessments <ArrowRight size={18} /></Link>
         </section>
         <p className="kicker">Exploratory quizzes · Four areas of reflection</p>
         <h2>What would you like to understand?</h2>

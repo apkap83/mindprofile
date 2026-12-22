@@ -15,7 +15,7 @@ export default function QuizDirectory() {
       <p className="kicker">Exploratory quizzes</p>
       <h1>What are you <em>curious about?</em></h1>
       <p className="intro">Choose a topic or start with a shorter, 20-question quiz. All {quizzes.length} quizzes are free, with results on completion.</p>
-      <p className="mt-4 text-slate-300">Looking for a published questionnaire? <Link className="text-purple-200 underline" href="/assessments/big-five">Take the IPIP Big Five assessment</Link>.</p>
+      <p className="mt-4 text-slate-300">Looking for a published questionnaire? <Link className="text-purple-200 underline" href="/assessments">Browse the Big Five and three focused scales</Link>.</p>
       <nav className="jump" aria-label="Quiz topics">
         {topics.map(topic => <a key={topic.id} href={`#${topic.id}`}>{topic.name}</a>)}
       </nav>

@@ -284,6 +284,7 @@ function getDisciplineLevel(totalScore: number) {
 }
 
 export default function HowDisciplinedAreYouQuizPage() {
+  const [submission, setSubmission] = useState("");
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isFinished, setIsFinished] = useState(false);
@@ -331,12 +332,7 @@ export default function HowDisciplinedAreYouQuizPage() {
 
     setIsFinished(true);
 
-    await fetch("/api/quiz-result", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
+    setSubmission(JSON.stringify({
         quizSlug: "how-disciplined-are-you",
         score: finalTotalScore,
         result: finalResult.title,
@@ -345,8 +341,7 @@ export default function HowDisciplinedAreYouQuizPage() {
           scores: finalScores,
           result: finalResult,
         },
-      }),
-    });
+      }));
   };
 
   const restartQuiz = () => {
@@ -370,7 +365,7 @@ export default function HowDisciplinedAreYouQuizPage() {
           <p className="mb-8 text-lg leading-8 text-slate-200">
             {result.description}
           </p>
-          <ResultPrompt slug="how-disciplined-are-you" />
+          <ResultPrompt submission={submission} slug="how-disciplined-are-you" />
 
           <div className="mb-8 grid w-full gap-4 text-left">
             {(Object.entries(scores) as [Dimension, number][]).map(

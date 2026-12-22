@@ -240,6 +240,7 @@ function getResult(answers: Answer[]) {
 }
 
 export default function QuizPage() {
+  const [submission, setSubmission] = useState("");
   const [answers, setAnswers] = useState<Answer[]>([]);
   const currentQuestionIndex = answers.length;
   const currentQuestion = questions[currentQuestionIndex];
@@ -250,16 +251,12 @@ export default function QuizPage() {
     setAnswers(next);
     if (next.length !== questions.length) return;
 
-    fetch("/api/quiz-result", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    setSubmission(JSON.stringify({
         score: next.reduce((sum, item) => sum + item.score, 0),
         result: getResult(next).title,
         quizSlug: "test1",
         answers: {},
-      }),
-    });
+      }));
   };
 
   if (answers.length === questions.length) {
@@ -278,7 +275,7 @@ export default function QuizPage() {
           <p className="mb-8 text-lg leading-8 text-slate-200">
             {result.description}
           </p>
-          <ResultPrompt slug="who-are-you-really" />
+          <ResultPrompt submission={submission} slug="who-are-you-really" />
 
           <button
             onClick={() => (window.location.href = "/quiz")}

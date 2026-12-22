@@ -1,139 +1,44 @@
 import config from "@/lib/config";
+import { retentionDays } from "@/app/api/retention/policy";
 
 export const metadata = {
   alternates: { canonical: "/privacy-policy" },
   title: "Privacy policy | MindProfile.io",
-  description: "How MindProfile.io handles quiz answers, results, analytics and contact information.",
+  description: "What stays in your browser, how to control sharing and cookies, and how to request access or deletion.",
 };
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden px-6 py-20 text-white">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px]" />
-
-      <section className="relative z-10 mx-auto max-w-5xl rounded-3xl border border-white/20 bg-white/10 p-10 shadow-2xl backdrop-blur-xl">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.35em] text-purple-300">
-          Legal
-        </p>
-
-        <h1 className="mb-10 text-4xl font-bold md:text-6xl">Privacy Policy</h1>
-
-        <div className="space-y-8 text-slate-200">
-          <section>
-            <h2 className="mb-3 text-2xl font-semibold text-white">
-              Introduction
-            </h2>
-
-            <p className="leading-8">
-              MindProfile respects your privacy and is committed to protecting
-              your personal information. This Privacy Policy explains what data
-              we collect, how we use it, and the choices available to you when
-              using our platform.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="mb-3 text-2xl font-semibold text-white">
-              Information We Collect
-            </h2>
-
-            <p className="leading-8">
-              The IPIP Big Five assessment keeps your answers and scores in page memory
-              and does not send them to our quiz database. Reloading clears them.
-              For our nine exploratory quizzes, your browser calculates your result. When you finish, it sends
-              the quiz identifier, score and result to our server for storage
-              with a timestamp. Most quizzes also send your individual answers
-              and trait scores. You do not need to enter your name or email to
-              take a quiz. If you contact us, we receive your email address and
-              the details you choose to share.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="mb-3 text-2xl font-semibold text-white">
-              How We Use Information
-            </h2>
-
-            <ul className="list-disc space-y-3 pl-6 leading-8">
-              <li>Improve quizzes and platform functionality</li>
-              <li>Analyze platform performance and usage trends</li>
-              <li>Provide support and respond to inquiries</li>
-              <li>Improve user experience and content quality</li>
-              <li>Protect against abuse, spam, or malicious activity</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="mb-3 text-2xl font-semibold text-white">
-              Cookies, analytics and advertising
-            </h2>
-
-            <p className="leading-8">
-              We use Google Analytics and Vercel Analytics to understand site
-              usage. We use Secure Privacy to manage cookie preferences and
-              control Google AdSense on public pages. We exclude questionnaires
-              and personal result screens from AdSense. Google may use cookies
-              to serve and measure ads in line with your consent settings. Google and
-              other providers may use cookies, IP addresses and browser
-              information to measure activity. Learn more about{" "}
-              <a className="underline" href="https://policies.google.com/technologies/partner-sites">
-                how Google uses data from partner sites
-              </a>.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="mb-3 text-2xl font-semibold text-white">
-              Third-Party Services
-            </h2>
-
-            <p className="leading-8">
-              We may use third-party services such as hosting providers,
-              analytics providers, advertising networks, or database services
-              that may process limited technical information necessary for the
-              operation of the platform.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="mb-3 text-2xl font-semibold text-white">
-              Data Security
-            </h2>
-
-            <p className="leading-8">
-              We take reasonable technical and organizational measures to help
-              protect user information from unauthorized access, misuse, or
-              disclosure.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="mb-3 text-2xl font-semibold text-white">
-              Your Rights
-            </h2>
-
-            <p className="leading-8">
-              Depending on your location, you may have rights related to access,
-              correction, deletion, or restriction of your personal information.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="mb-3 text-2xl font-semibold text-white">Contact</h2>
-
-            <p className="leading-8">
-              If you have questions regarding this Privacy Policy, you may
-              contact us at:
-            </p>
-
-            <a
-              href={`mailto:${config.contactEmail}`}
-              className="mt-3 inline-block text-xl font-semibold text-purple-300 hover:text-purple-200"
-            >
-              {config.contactEmail}
-            </a>
-          </section>
-        </div>
+    <main className="wrap reading guide">
+      <p className="kicker">MindProfile.io · Privacy</p>
+      <h1>Privacy policy</h1>
+      <p className="intro">You can see your results without creating an account, sharing your answers or accepting optional tracking.</p>
+      <p>Apostolos Kapetanios is the data controller for MindProfile.io. For questions or requests, email <a className="break-all" href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>.</p>
+      <section>
+        <h2>Assessments and quizzes</h2>
+        <p>Our IPIP assessments calculate results in page memory. We do not send those scores or answers to our quiz database. Reloading clears the assessment. If you print or save a report, you control that copy.</p>
+        <p>Exploratory quizzes also calculate results in your browser. Where sharing is available, you can separately consent to sending a result to help us check scoring patterns and improve questions. Ignoring the invitation leaves your result private. We use consent under GDPR Article 6(1)(a) for this optional processing.</p>
+        <p>A shared record contains the quiz identifier, score, result, submission time, a random reference and a record of consent. It also includes individual answers and trait scores except for Who Are You Really?, which shares only the summary and submission details. We do not use quiz answers to target ads or make decisions about eligibility for services.</p>
+        <p>We use Neon PostgreSQL for shared results. Our retention period is {retentionDays} days from submission. A daily cleanup removes older records from the active database. This rule includes results saved automatically by earlier versions. Older records may lack a consent marker or individual answers. Backup copies may remain until the hosting provider’s backup cycle expires.</p>
+        <p>Use “Withdraw and delete” on the result page to remove your shared record, or email us with your private reference later. Keep that reference safe because it allows deletion. For older results, give the quiz name and approximate completion time. We may be unable to identify a specific record. Please do not send answers or medical information.</p>
+      </section>
+      <section id="cookies">
+        <h2>Cookies and your choices</h2>
+        <p>Secure Privacy manages consent preferences and may store a consent identifier and choices in your browser. We use necessary storage to remember your decisions and meet our compliance obligations. Use “Cookie settings” in the footer to change your choices or withdraw consent.</p>
+        <p>“Turn off optional tracking” overrides saved choices for this browser until you undo it or clear site storage. It applies to future activity. You can also clear cookies in your browser. Withdrawing consent does not affect the lawfulness of processing before withdrawal.</p>
+        <p>With permission, Google Analytics and Vercel Web Analytics measure page visits and usage. With separate advertising permission, Google AdSense may serve and measure ads. These providers may receive page URLs, IP addresses, device information and online identifiers. We exclude these optional services from questionnaires and personal results. Refusing them does not affect your scores.</p>
+        <p>Optional analytics and advertising rely on consent under Article 6(1)(a). Provider storage durations vary by service and settings. See <a href="https://policies.google.com/technologies/partner-sites">Google’s partner site notice</a>, <a href="https://policies.google.com/technologies/cookies">Google’s cookie information</a> and <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel’s analytics privacy information</a>.</p>
+      </section>
+      <section>
+        <h2>Hosting, email and transfers</h2>
+        <p>Vercel hosts the site and processes technical request information such as IP addresses, URLs and timestamps. We rely on legitimate interests under Article 6(1)(f) to operate the site, investigate faults, prevent abuse and respond to enquiries. Technical logs follow the hosting service’s retention settings.</p>
+        <p>If you email us, we process your address and message via Gmail for as long as needed to resolve the enquiry and any related dispute. We process rights requests and necessary compliance records under Article 6(1)(c) where the law requires it.</p>
+        <p>Our providers may process information outside the European Economic Area. Where data protection law requires safeguards, transfers must be covered by an adequacy decision or appropriate safeguards such as the European Commission’s standard contractual clauses. Contact us for details or a copy of applicable safeguards.</p>
+      </section>
+      <section>
+        <h2>Your rights</h2>
+        <p>You may ask to access, correct, erase, restrict or obtain a portable copy of your personal data where applicable. You may object to processing based on legitimate interests and withdraw consent at any time. We may need limited information to verify a request.</p>
+        <p>You can lodge a complaint with the <a href="https://www.dpa.gr/en">Hellenic Data Protection Authority</a> or the supervisory authority where you live, work or believe an infringement occurred.</p>
       </section>
     </main>
   );

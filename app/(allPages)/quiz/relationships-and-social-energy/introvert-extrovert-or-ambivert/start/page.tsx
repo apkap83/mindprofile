@@ -290,6 +290,7 @@ function getResultDescription(dimension: Dimension) {
 }
 
 export default function IntrovertExtrovertAmbivertQuizPage() {
+  const [submission, setSubmission] = useState("");
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isFinished, setIsFinished] = useState(false);
@@ -330,12 +331,7 @@ export default function IntrovertExtrovertAmbivertQuizPage() {
 
     setIsFinished(true);
 
-    await fetch("/api/quiz-result", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
+    setSubmission(JSON.stringify({
         quizSlug: "introvert-extrovert-or-ambivert",
         score: Object.values(finalScores).reduce((sum, item) => sum + item, 0),
         result: finalTrait.label,
@@ -344,8 +340,7 @@ export default function IntrovertExtrovertAmbivertQuizPage() {
           scores: finalScores,
           dominantTrait: finalTrait,
         },
-      }),
-    });
+      }));
   };
 
   const restartQuiz = () => {
@@ -363,7 +358,7 @@ export default function IntrovertExtrovertAmbivertQuizPage() {
           </p>
 
           <ResultSummary scores={scores} labels={dimensionLabels} describe={getResultDescription} />
-          <ResultPrompt slug="introvert-extrovert-or-ambivert" />
+          <ResultPrompt submission={submission} slug="introvert-extrovert-or-ambivert" />
 
           <div className="mb-8 grid w-full gap-4 text-left">
             {(Object.entries(scores) as [Dimension, number][]).map(

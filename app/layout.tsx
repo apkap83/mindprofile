@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import Link from "next/link";
-import { GoogleAnalytics } from "@next/third-parties/google";
+
 
 import "./globals.css";
+import { SharingProvider } from "@/lib/components/SharingProvider";
+import { sharingEnabled } from "./api/retention/config";
 
-import { Analytics } from "@vercel/analytics/next";
-import AdSense from "@/lib/components/AdSense";
+
+import PrivacyControls from "@/lib/components/AdSense";
 import Navbar from "@/lib/components/Navbar";
 
 
@@ -43,9 +45,6 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>
-        <AdSense publisher={publisher} />
-      </head>
       <body>
         <Script
           src="https://app.secureprivacy.ai/script/6a0f27606a5afce30b671bd5.js"
@@ -53,7 +52,9 @@ export default function RootLayout({
         />
         <a className="skip" href="#content">Skip to content</a>
         <Navbar />
-        <div id="content">{children}</div>
+        <SharingProvider enabled={sharingEnabled()}>
+          <div id="content">{children}</div>
+        </SharingProvider>
         <footer className="wrap foot">
           <Link href="/">MindProfile.io</Link>
           <Link href="/guides">Guides</Link>
@@ -61,10 +62,8 @@ export default function RootLayout({
           <Link href="/editorial-policy">Editorial policy</Link>
           <Link href="/privacy-policy">Privacy</Link>
           <Link href="/terms-of-service">Terms</Link>
+          <PrivacyControls publisher={publisher} />
         </footer>
-
-        <Analytics />
-        <GoogleAnalytics gaId="G-CQHQEWRYQW" />
       </body>
     </html>
   );

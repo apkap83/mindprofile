@@ -1,3 +1,4 @@
+import ShareResult from "./ShareResult";
 import Link from "next/link";
 
 const prompts = {
@@ -12,12 +13,13 @@ const prompts = {
   "what-kind-of-friend-are-you": "Think about the last favour you offered. Had your friend asked for that kind of help? What question might you ask first next time?",
 };
 
-export default function ResultPrompt({ slug }: { slug: keyof typeof prompts }) {
+export default function ResultPrompt({ slug, submission }: { submission: string; slug: keyof typeof prompts }) {
   return (
     <aside className="result-prompt">
       <h2>Try this with your result</h2>
       <p>{prompts[slug]}</p>
       <Link href="/about#scoring">How to interpret your score →</Link>
+      <ShareResult submission={submission} includesAnswers={slug !== "who-are-you-really"} />
     </aside>
   );
 }

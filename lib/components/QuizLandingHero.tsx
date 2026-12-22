@@ -19,7 +19,7 @@ export default function QuizLandingHero({ slug }: { slug: string }) {
         <a className="action" href={quiz.href + "/start"}>Start quiz <ArrowRight size={18} /></a>
         <span>{quiz.count} questions · Free · No sign-up</span>
       </div>
-      <p className="note">Answer with a recent example in mind. Your result is a starting point for reflection, not a clinical assessment.</p>
+      <p className="note">Sharing your result is optional. Your answers stay on this page unless you choose to share. Your result is a starting point for reflection, not a clinical assessment.</p>
       <aside className="reflect">
         <p className="kicker">{quiz.sceneTitle}</p>
         <p className="mt-4 max-w-prose leading-7 text-slate-300">{quiz.scene}</p>
