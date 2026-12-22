@@ -3,6 +3,9 @@ type Category = { ComplianceTypeID: number; ConsentGiven: boolean; PluginPrefere
 export type PrivacyManager = {
   hasConsent?: () => boolean;
   subConsents?: Category[];
+  preferenceCenterDialog?: HTMLDialogElement;
+  cookieBannerDialog?: HTMLDialogElement;
+  preferenceCenterInitialized?: boolean;
   openPreferenceCenter?: () => void;
   spPrefCenterEnabled?: boolean;
   showCookieBanner?: () => void;
@@ -28,5 +31,22 @@ export function permissionsFor(manager?: PrivacyManager) {
     };
   } catch {
     return blocked;
+  }
+}
+
+// Secure Privacy can expose its methods before either dialog exists.
+export function openSettings(cmp?: PrivacyManager) {
+  if (!cmp) return false;
+  try {
+    if (cmp.spPrefCenterEnabled !== false && cmp.preferenceCenterInitialized) {
+      cmp.openPreferenceCenter?.();
+      if (cmp.preferenceCenterDialog?.open) return true;
+    }
+  } catch { /* Try the banner when the preference center fails. */ }
+  try {
+    cmp.showCookieBanner?.();
+    return !!cmp.cookieBannerDialog?.open;
+  } catch {
+    return false;
   }
 }

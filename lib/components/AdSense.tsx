@@ -1,11 +1,11 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
-import { blocked, permissionsFor, type PrivacyManager } from "./consent";
+import { blocked, openSettings, permissionsFor, type PrivacyManager } from "./consent";
 
 type PrivacyWindow = Window & { sp?: PrivacyManager };
 const manager = () => (window as PrivacyWindow).sp;
@@ -21,6 +21,7 @@ function clearTrackingCookies() {
 }
 
 export default function PrivacyControls({ publisher }: { publisher: string }) {
+  const fallback = useRef<HTMLDialogElement>(null);
   const path = usePathname();
   const [consent, setConsent] = useState(blocked);
   const [off, setOff] = useState(false);
@@ -86,23 +87,29 @@ export default function PrivacyControls({ publisher }: { publisher: string }) {
   }
 
   function preferences() {
-    const cmp = manager();
-    if (cmp?.openPreferenceCenter && cmp.spPrefCenterEnabled !== false) {
-      cmp.openPreferenceCenter();
-    } else if (cmp?.showCookieBanner) {
-      cmp.showCookieBanner();
-    } else {
-      setMessage("Cookie settings are unavailable. Try reloading or turn off optional tracking here.");
-    }
+    setMessage("");
+    fallback.current?.close();
+    if (!openSettings(manager())) fallback.current?.showModal();
   }
+
+  const toggleLabel = off ? "Use saved cookie choices again" : "Turn off optional tracking";
 
   return (
     <>
       <button type="button" onClick={preferences}>Cookie settings</button>
-      <button type="button" onClick={toggle}>
-        {off ? "Use saved cookie choices again" : "Turn off optional tracking"}
-      </button>
+      <button type="button" onClick={toggle}>{toggleLabel}</button>
       {message && <span role="status">{message}</span>}
+      <dialog ref={fallback} aria-labelledby="cookie-title"
+        className="m-auto w-[min(90vw,26rem)] rounded-2xl border border-white/15 bg-[#151d28] p-6 text-left text-sm leading-relaxed text-white backdrop:bg-black/70">
+        <h2 id="cookie-title" className="text-xl font-semibold">Cookie settings</h2>
+        <p className="my-4">Secure Privacy couldn’t open its settings. You can still control optional tracking in this browser.</p>
+        <p role="status">{message || (off ? "Optional tracking is off." : "Analytics and ads require your consent.")}</p>
+        <div className="mt-5 flex flex-wrap gap-4">
+          <button type="button" className="w-full rounded-lg bg-purple-200 p-3 text-slate-950" onClick={toggle}>{toggleLabel}</button>
+          <button type="button" className="underline" onClick={preferences}>Retry settings</button>
+          <button type="button" className="ml-auto" onClick={() => fallback.current?.close()}>Close</button>
+        </div>
+      </dialog>
       {!path.endsWith("/start") && (
         <>
           {consent.google && <GoogleAnalytics gaId="G-CQHQEWRYQW" />}
