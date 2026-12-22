@@ -17,6 +17,10 @@ export default function AboutPage() {
       <h2>How a quiz works</h2>
       <p>Some quizzes ask you to choose a response to a situation. Others ask how closely a statement fits you. Think about a typical week and choose the answer that comes closest to what you actually do.</p>
       <p>Each quiz uses a fixed scoring system. Your browser adds up points from your answers and shows a description based on the total or your strongest scoring trait. There are no right answers.</p>
+      <h2 id="scoring">Where the numbers come from</h2>
+      <p>In <Link href="/quiz/core-personality/deep-personality">Deep Personality Scan</Link>, “I pay attention to details” and “I struggle to stay organized” both contribute to conscientiousness. Agreeing with the first adds four points. Agreeing with the second adds two because the wording runs in the opposite direction. A neutral answer adds three either way.</p>
+      <p>Each of the five traits has ten statements. A score of 40 out of 50 means your answers averaged four points after those adjustments. It tells you nothing about how many other people scored below you.</p>
+      <p>In <Link href="/quiz/mindset-and-growth/builder-or-dreamer">Builder or Dreamer?</Link> each choice counts once. Two patterns can share the lead. In <Link href="/quiz/mindset-and-growth/how-disciplined-are-you">How Disciplined Are You?</Link> the overall total determines the headline. Two people can get the same total with quite different scores for focus and consistency.</p>
       <h2>What a result can tell you</h2>
       <p>A result summarises the answers you gave today. These quizzes have not been clinically validated and cannot diagnose a condition or tell you how you compare with the general population.</p>
       <p>Try finding one example that fits your result and one that contradicts it. If you describe yourself as reserved but talk freely with close friends, the setting may matter more than the label.</p>

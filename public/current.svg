@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 720" fill="none" stroke="#cfb7fc" stroke-width="1">
+  <defs><g id="line"><path d="M-30 65 C405 180 -68 385 448 558"/></g></defs>
+  <use href="#line" transform="translate(0 -168) rotate(-26.599999999999998 170 320)"/>
+  <use href="#line" transform="translate(0 -156) rotate(-24.7 170 320)"/>
+  <use href="#line" transform="translate(0 -144) rotate(-22.799999999999997 170 320)"/>
+  <use href="#line" transform="translate(0 -132) rotate(-20.9 170 320)"/>
+  <use href="#line" transform="translate(0 -120) rotate(-19.0 170 320)"/>
+  <use href="#line" transform="translate(0 -108) rotate(-17.099999999999998 170 320)"/>
+  <use href="#line" transform="translate(0 -96) rotate(-15.2 170 320)"/>
+  <use href="#line" transform="translate(0 -84) rotate(-13.299999999999999 170 320)"/>
+  <use href="#line" transform="translate(0 -72) rotate(-11.399999999999999 170 320)"/>
+  <use href="#line" transform="translate(0 -60) rotate(-9.5 170 320)"/>
+  <use href="#line" transform="translate(0 -48) rotate(-7.6 170 320)"/>
+  <use href="#line" transform="translate(0 -36) rotate(-5.699999999999999 170 320)"/>
+  <use href="#line" transform="translate(0 -24) rotate(-3.8 170 320)"/>
+  <use href="#line" transform="translate(0 -12) rotate(-1.9 170 320)"/>
+  <use href="#line" transform="translate(0 0) rotate(0.0 170 320)"/>
+  <use href="#line" transform="translate(0 12) rotate(1.9 170 320)"/>
+  <use href="#line" transform="translate(0 24) rotate(3.8 170 320)"/>
+  <use href="#line" transform="translate(0 36) rotate(5.699999999999999 170 320)"/>
+  <use href="#line" transform="translate(0 48) rotate(7.6 170 320)"/>
+  <use href="#line" transform="translate(0 60) rotate(9.5 170 320)"/>
+  <use href="#line" transform="translate(0 72) rotate(11.399999999999999 170 320)"/>
+  <use href="#line" transform="translate(0 84) rotate(13.299999999999999 170 320)"/>
+  <use href="#line" transform="translate(0 96) rotate(15.2 170 320)"/>
+  <use href="#line" transform="translate(0 108) rotate(17.099999999999998 170 320)"/>
+  <use href="#line" transform="translate(0 120) rotate(19.0 170 320)"/>
+  <use href="#line" transform="translate(0 132) rotate(20.9 170 320)"/>
+  <use href="#line" transform="translate(0 144) rotate(22.799999999999997 170 320)"/>
+  <use href="#line" transform="translate(0 156) rotate(24.7 170 320)"/>
+  <use href="#line" transform="translate(0 168) rotate(26.599999999999998 170 320)"/>
+</svg>

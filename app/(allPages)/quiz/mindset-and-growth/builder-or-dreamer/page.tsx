@@ -2,165 +2,64 @@ import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
   alternates: { canonical: "/quiz/mindset-and-growth/builder-or-dreamer" },
-  title: "Builder or Dreamer? Understanding Your Growth Mindset | MindProfile.io",
-  description:
-    "Are you a builder who turns ideas into action or a dreamer who imagines possibilities? Discover the strengths, challenges, and growth patterns behind both personality styles.",
+  title: "Builder or Dreamer? A 20-question project style quiz | MindProfile.io",
+  description: "Follow a neighbourhood recording project through four different first moves. Take the quiz and learn how to read a close result.",
 };
+
+const approaches = [
+  ["Visionary Dreamer", "You picture a map where someone can tap a street corner and hear what stood there fifty years ago. That picture changes your opening question. Instead of asking for a life story, you ask which shop your neighbour still calls by its old name."],
+  ["Practical Builder", "You book the quiet room at the library for Saturday and ask one neighbour to bring a photograph. Now you have a date. You also discover a snag while there’s still time to fix it. The library closes at noon."],
+  ["Freedom Explorer", "You try the same question twice, once at a kitchen table and once on a walk. Halfway down the street your neighbour stops at a bricked-up doorway and remembers where the delivery boys used to wait. You keep the walk."],
+  ["Growth Master", "You listen back to a minute of conversation. Each time the speaker pauses, you hear yourself supply the next word. On the second take you let the silence run. The speaker finishes the sentence quite differently."],
+];
 
 export default function BuilderOrDreamerPage() {
   return (
     <main className="essay wrap">
       <div className="mx-auto max-w-5xl">
         <QuizLandingHero slug="builder-or-dreamer" />
-
-        <section className="mb-20 rounded-3xl border border-white/15 bg-black/50 p-8 backdrop-blur-md">
-          <h2 className="mb-6 text-3xl font-bold">
-            What Does It Mean To Be A Builder Or A Dreamer?
-          </h2>
-
-          <p className="mb-5 leading-8 text-slate-100">
-            Builders are action-oriented. They enjoy making progress, solving
-            problems, organizing plans, and seeing tangible results. Their focus
-            is often on execution.
+        <section className="project-study">
+          <h2>One street, four ways to start</h2>
+          <p>
+            Imagine your library has lent you a recorder for a weekend. You want
+            to collect memories of the street where you live. A neighbour has
+            agreed to a practice interview and you have Friday evening to prepare.
+            What gets the first half hour?
           </p>
-
-          <p className="leading-8 text-slate-100">
-            Dreamers are possibility-oriented. They enjoy imagining what could
-            be, exploring ideas, questioning limits, and creating new visions.
-            Their focus is often on inspiration and potential.
-          </p>
-        </section>
-
-        <section className="mb-20 grid gap-8 md:grid-cols-2">
-          <div className="rounded-3xl border border-emerald-400/20 bg-black/50 p-8 backdrop-blur-md">
-            <h2 className="mb-6 text-3xl font-bold">Traits Of A Builder</h2>
-
-            <ul className="space-y-4 text-slate-100">
-              <li>✓ Focuses on goals and results</li>
-              <li>✓ Enjoys structure and planning</li>
-              <li>✓ Values discipline and consistency</li>
-              <li>✓ Learns through action</li>
-              <li>✓ Takes satisfaction from progress</li>
-              <li>✓ Prefers execution over endless discussion</li>
-            </ul>
-          </div>
-
-          <div className="rounded-3xl border border-sky-400/20 bg-black/50 p-8 backdrop-blur-md">
-            <h2 className="mb-6 text-3xl font-bold">Traits Of A Dreamer</h2>
-
-            <ul className="space-y-4 text-slate-100">
-              <li>✓ Sees possibilities others miss</li>
-              <li>✓ Highly imaginative and creative</li>
-              <li>✓ Enjoys exploring ideas and concepts</li>
-              <li>✓ Challenges conventional thinking</li>
-              <li>✓ Motivated by inspiration and vision</li>
-              <li>✓ Naturally future-oriented</li>
-            </ul>
-          </div>
-        </section>
-
-        <section className="mb-20">
-          <h2 className="mb-8 text-4xl font-bold">The Strength Of Builders</h2>
-
-          <p className="mb-5 leading-8 text-slate-100">
-            Builders make things happen. While others are still discussing
-            possibilities, builders are taking action, solving problems, and
-            moving projects forward.
-          </p>
-
-          <p className="leading-8 text-slate-100">
-            Their ability to remain focused and committed often allows them to
-            achieve goals that others abandon halfway through.
-          </p>
-        </section>
-
-        <section className="mb-20">
-          <h2 className="mb-8 text-4xl font-bold">The Strength Of Dreamers</h2>
-
-          <p className="mb-5 leading-8 text-slate-100">
-            Dreamers expand what seems possible. They often generate innovative
-            ideas, imagine alternative futures, and inspire others to think
-            beyond current limitations.
-          </p>
-
-          <p className="leading-8 text-slate-100">
-            Many breakthroughs begin as ideas that initially seemed unrealistic.
-            Dreamers provide the vision that builders later bring to life.
-          </p>
-        </section>
-
-        <section className="mb-20 rounded-3xl border border-amber-400/20 bg-black/50 p-8 backdrop-blur-md">
-          <h2 className="mb-6 text-3xl font-bold">Common Challenges</h2>
-
-          <div className="grid gap-8 md:grid-cols-2">
-            <div>
-              <h3 className="mb-4 text-2xl font-semibold">
-                Builder Challenges
-              </h3>
-
-              <ul className="space-y-3 text-slate-100">
-                <li>• Becoming overly focused on productivity</li>
-                <li>• Ignoring creative possibilities</li>
-                <li>• Difficulty slowing down and reflecting</li>
-                <li>• Becoming impatient with uncertainty</li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="mb-4 text-2xl font-semibold">
-                Dreamer Challenges
-              </h3>
-
-              <ul className="space-y-3 text-slate-100">
-                <li>• Struggling to turn ideas into action</li>
-                <li>• Losing motivation after initial excitement</li>
-                <li>• Becoming trapped in possibilities</li>
-                <li>• Difficulty maintaining consistency</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section className="mb-20 rounded-3xl border border-white/15 bg-black/50 p-8 backdrop-blur-md">
-          <h2 className="mb-6 text-3xl font-bold">
-            The Most Successful People Combine Both
-          </h2>
-
-          <p className="mb-5 leading-8 text-slate-100">
-            The most effective growth mindset often combines the strengths of
-            both styles. Vision without action remains a dream. Action without
-            vision can become routine and uninspired.
-          </p>
-
-          <p className="leading-8 text-slate-100">
-            Builders benefit from thinking bigger. Dreamers benefit from acting
-            sooner. Personal growth happens when imagination and execution work
-            together.
-          </p>
-        </section>
-
-        <section className="mb-20">
-          <h2 className="mb-8 text-4xl font-bold">
-            Which Style Sounds More Like You?
-          </h2>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            {[
-              "I enjoy setting goals and tracking progress.",
-              "I often imagine exciting possibilities for the future.",
-              "I prefer action over endless planning.",
-              "I frequently think about what could be improved.",
-              "I gain satisfaction from completing difficult tasks.",
-              "I become energized by new ideas and inspiration.",
-            ].map((item) => (
-              <div
-                key={item}
-                className="rounded-2xl border border-white/15 bg-black/50 p-6 text-slate-100 backdrop-blur-md"
-              >
-                {item}
+          <dl>
+            {approaches.map(([title, example]) => (
+              <div key={title}>
+                <dt>{title}</dt>
+                <dd>{example}</dd>
               </div>
             ))}
-          </div>
+          </dl>
+          <h2>What a split score looks like</h2>
+          <p>
+            Each of your 20 choices adds one point to one pattern. Say you
+            picked seven Dreamer answers, seven Builder, four Explorer and
+            two Master. The first two share the lead. Switching just one
+            Dreamer answer to Builder makes it 6–8. The headline changes,
+            even though 19 of your answers stayed the same.
+          </p>
+          <p>
+            Look back at the map and the library booking. Which would you do
+            unprompted? Which would you do because you have to return the
+            recorder on Monday? A deadline can make the two look remarkably
+            similar on a score sheet.
+          </p>
+          <h2>A fifteen-minute trial</h2>
+          <p>
+            Take a project from your own notes. Spend five minutes sketching
+            what a stranger would see when it’s finished. Use the next ten
+            to make one piece they could try today. For the street map, that
+            might be a hand-drawn corner with a single sentence in your own voice.
+          </p>
+          <p>
+            Where did you go past the timer? Write down the exact thing you
+            wanted another minute for. That detail may be more useful when you
+            plan tomorrow’s work than the name at the top of your result.
+          </p>
         </section>
       </div>
     </main>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 720" fill="none" stroke="#cfb7fc" stroke-width="1">
+  <defs><g id="line"><path d="M-90 538 65 448 V355 L220 265 V172 L375 82 M65 355 -90 265 M220 172 65 82"/></g></defs>
+  <use href="#line" transform="translate(-90 -52.0)"/>
+  <use href="#line" transform="translate(-81 -46.800000000000004)"/>
+  <use href="#line" transform="translate(-72 -41.6)"/>
+  <use href="#line" transform="translate(-63 -36.4)"/>
+  <use href="#line" transform="translate(-54 -31.200000000000003)"/>
+  <use href="#line" transform="translate(-45 -26.0)"/>
+  <use href="#line" transform="translate(-36 -20.8)"/>
+  <use href="#line" transform="translate(-27 -15.600000000000001)"/>
+  <use href="#line" transform="translate(-18 -10.4)"/>
+  <use href="#line" transform="translate(-9 -5.2)"/>
+  <use href="#line" transform="translate(0 0.0)"/>
+  <use href="#line" transform="translate(9 5.2)"/>
+  <use href="#line" transform="translate(18 10.4)"/>
+  <use href="#line" transform="translate(27 15.600000000000001)"/>
+  <use href="#line" transform="translate(36 20.8)"/>
+  <use href="#line" transform="translate(45 26.0)"/>
+  <use href="#line" transform="translate(54 31.200000000000003)"/>
+  <use href="#line" transform="translate(63 36.4)"/>
+  <use href="#line" transform="translate(72 41.6)"/>
+  <use href="#line" transform="translate(81 46.800000000000004)"/>
+  <use href="#line" transform="translate(90 52.0)"/>
+</svg>

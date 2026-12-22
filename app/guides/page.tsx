@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function Guides() {
   return (
-    <main className="wrap library">
+    <main className="wrap library" data-art="core-personality">
       <p className="kicker">MindProfile.io guides</p>
       <h1>Everyday life, <em>observed.</em></h1>
       <p className="intro">Start with a familiar situation. Try a short exercise, then follow the research behind the idea. No quiz required.</p>

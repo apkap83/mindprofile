@@ -17,7 +17,7 @@ export default function ResultPrompt({ slug }: { slug: keyof typeof prompts }) {
     <aside className="result-prompt">
       <h2>Try this with your result</h2>
       <p>{prompts[slug]}</p>
-      <Link href="/about">How to interpret your score →</Link>
+      <Link href="/about#scoring">How to interpret your score →</Link>
     </aside>
   );
 }

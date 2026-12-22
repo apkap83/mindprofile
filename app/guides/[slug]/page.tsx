@@ -1,7 +1,7 @@
 import { Marginalia } from "../Marginalia";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getQuiz } from "@/lib/components/catalog";
+import { getQuiz, topics } from "@/lib/components/catalog";
 import { guides } from "../data";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,7 +31,7 @@ export default async function Guide(props: Props) {
   const quiz = getQuiz(guide.quiz);
   const related = guides.filter(g => g !== guide && getQuiz(g.quiz).topic === quiz.topic);
   return (
-    <main className="wrap reading guide">
+    <main className="wrap reading guide" data-art={topics[quiz.topic].id}>
       <Link href="/guides" className="kicker">All guides</Link>
       <h1>{guide.title}</h1>
       <p className="intro">{guide.intro}</p>

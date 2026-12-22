@@ -8,7 +8,7 @@ export default function QuizLandingHero({ slug }: { slug: string }) {
   const topic = topics[quiz.topic];
   const guide = guides.find(g => g.quiz === slug);
   return (
-    <header className="quiz-lead">
+    <header className="quiz-lead" data-art={topic.id}>
       <Link href={`/quiz#${topic.id}`} className="kicker">{topic.name}</Link>
       <h1>{quiz.title}</h1>
       <p className="intro">{quiz.description}</p>
@@ -18,7 +18,8 @@ export default function QuizLandingHero({ slug }: { slug: string }) {
       </div>
       <p className="note">Answer with a recent example in mind. Your result is a starting point for reflection, not a clinical assessment.</p>
       <aside className="reflect">
-        <p className="kicker">A question to keep in mind</p>
+        <p className="kicker">{quiz.sceneTitle}</p>
+        <p className="mt-4 max-w-prose leading-7 text-slate-300">{quiz.scene}</p>
         <p>{quiz.reflection}</p>
       </aside>
       {guide && <Link className="block mb-10 text-purple-200 underline underline-offset-4" href={"/guides/" + guide.slug}>Related reading · {guide.title}</Link>}

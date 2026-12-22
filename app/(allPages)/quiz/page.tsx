@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function QuizDirectory() {
   return (
-    <main className="wrap library">
+    <main className="wrap library" data-art="relationships-and-social-energy">
       <p className="kicker">Quiz library</p>
       <h1>What are you <em>curious about?</em></h1>
       <p className="intro">Choose a topic or start with a shorter, 20-question quiz. All {quizzes.length} quizzes are free, with results on completion.</p>

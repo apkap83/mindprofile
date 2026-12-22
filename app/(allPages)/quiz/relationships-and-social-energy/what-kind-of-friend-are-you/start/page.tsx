@@ -1,5 +1,6 @@
 "use client";
 
+import ResultSummary from "@/lib/components/ResultSummary";
 import ResultPrompt from "@/lib/components/ResultPrompt";
 import { useMemo, useState } from "react";
 
@@ -349,7 +350,6 @@ export default function WhatKindOfFriendAreYouQuizPage() {
     () => calculateScores(selectedAnswers),
     [selectedAnswers],
   );
-  const dominantTrait = useMemo(() => getDominantTrait(scores), [scores]);
 
   const handleAnswer = async (dimension: Dimension) => {
     const newSelectedAnswers = {
@@ -403,13 +403,7 @@ export default function WhatKindOfFriendAreYouQuizPage() {
             Your friendship style
           </p>
 
-          <h1 className="mb-5 text-4xl font-bold md:text-6xl">
-            {dominantTrait.label}
-          </h1>
-
-          <p className="mb-8 text-lg leading-8 text-slate-200">
-            {getResultDescription(dominantTrait.dimension)}
-          </p>
+          <ResultSummary scores={scores} labels={dimensionLabels} describe={getResultDescription} />
           <ResultPrompt slug="what-kind-of-friend-are-you" />
 
           <div className="mb-8 grid w-full gap-4 text-left">

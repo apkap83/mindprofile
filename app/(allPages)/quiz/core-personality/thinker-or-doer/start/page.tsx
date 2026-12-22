@@ -1,5 +1,6 @@
 "use client";
 
+import ResultSummary from "@/lib/components/ResultSummary";
 import ResultPrompt from "@/lib/components/ResultPrompt";
 import { useMemo, useState } from "react";
 import ScaleForm from "@/lib/components/ScaleForm";
@@ -293,7 +294,6 @@ export default function ThinkerOrDoerQuizPage() {
 
   const answersArray = questions.map((_, index) => answers[index] ?? 0);
   const scores = useMemo(() => calculateScores(answersArray), [answersArray]);
-  const dominantTrait = useMemo(() => getDominantTrait(scores), [scores]);
 
   const allCurrentAnswered = currentQuestions.every(
     (_, index) => answers[startIndex + index] !== undefined,
@@ -353,13 +353,7 @@ export default function ThinkerOrDoerQuizPage() {
             Your thinking-action pattern
           </p>
 
-          <h1 className="mb-5 text-4xl font-bold md:text-6xl">
-            {dominantTrait.label}
-          </h1>
-
-          <p className="mb-8 text-lg leading-8 text-slate-200">
-            {getResultDescription(dominantTrait.dimension)}
-          </p>
+          <ResultSummary scores={scores} labels={dimensionLabels} describe={getResultDescription} />
           <ResultPrompt slug="thinker-or-doer" />
 
           <div className="mb-8 grid w-full gap-4 text-left">

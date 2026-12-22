@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 720" fill="none" stroke="#cfb7fc" stroke-width="1">
+  <defs><g id="line"><ellipse cx="70" cy="325" rx="305" ry="129"/></g></defs>
+  <use href="#line" transform="rotate(0 70 325)"/>
+  <use href="#line" transform="rotate(9 70 325)"/>
+  <use href="#line" transform="rotate(18 70 325)"/>
+  <use href="#line" transform="rotate(27 70 325)"/>
+  <use href="#line" transform="rotate(36 70 325)"/>
+  <use href="#line" transform="rotate(45 70 325)"/>
+  <use href="#line" transform="rotate(54 70 325)"/>
+  <use href="#line" transform="rotate(63 70 325)"/>
+  <use href="#line" transform="rotate(72 70 325)"/>
+  <use href="#line" transform="rotate(81 70 325)"/>
+  <use href="#line" transform="rotate(90 70 325)"/>
+  <use href="#line" transform="rotate(99 70 325)"/>
+  <use href="#line" transform="rotate(108 70 325)"/>
+  <use href="#line" transform="rotate(117 70 325)"/>
+  <use href="#line" transform="rotate(126 70 325)"/>
+  <use href="#line" transform="rotate(135 70 325)"/>
+  <use href="#line" transform="rotate(144 70 325)"/>
+  <use href="#line" transform="rotate(153 70 325)"/>
+  <use href="#line" transform="rotate(162 70 325)"/>
+  <use href="#line" transform="rotate(171 70 325)"/>
+</svg>
