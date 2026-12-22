@@ -65,12 +65,15 @@ export default function PrivacyPolicyPage() {
 
           <section>
             <h2 className="mb-3 text-2xl font-semibold text-white">
-              Cookies & Analytics
+              Cookies, analytics and advertising
             </h2>
 
             <p className="leading-8">
               We use Google Analytics and Vercel Analytics to understand site
-              usage. Secure Privacy manages cookie preferences. Google and
+              usage. We use Secure Privacy to manage cookie preferences and
+              control Google AdSense on public pages. We exclude questionnaires
+              and personal result screens from AdSense. Google may use cookies
+              to serve and measure ads in line with your consent settings. Google and
               other providers may use cookies, IP addresses and browser
               information to measure activity. Learn more about{" "}
               <a className="underline" href="https://policies.google.com/technologies/partner-sites">

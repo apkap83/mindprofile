@@ -7,6 +7,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
 import { Analytics } from "@vercel/analytics/next";
+import AdSense from "@/lib/components/AdSense";
 import Navbar from "@/lib/components/Navbar";
 
 
@@ -20,13 +21,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const publisher = "ca-pub-5898197140093966";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://mindprofile.io"),
   title: "MindProfile.io | Free personality quizzes",
   description:
     "Explore how you make decisions, handle pressure and connect with others. Free quizzes for personal reflection, with no subscription.",
   other: {
-    "google-adsense-account": "ca-pub-5898197140093966",
+    "google-adsense-account": publisher,
   },
 };
 
@@ -40,6 +43,9 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <AdSense publisher={publisher} />
+      </head>
       <body>
         <Script
           src="https://app.secureprivacy.ai/script/6a0f27606a5afce30b671bd5.js"

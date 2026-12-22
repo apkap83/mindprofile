@@ -13,7 +13,7 @@ export default function BigFive() {
       <p className="kicker">Published questionnaire · IPIP · v1.0</p>
       <h1>The Big Five <em>personality assessment</em></h1>
       <p className="intro">You might enjoy meeting strangers and still prefer to listen at dinner. Fifty short statements let you describe those differences across five separate scales.</p>
-      <Link className="action" href="/assessments/big-five/start">Start the assessment →</Link>
+      <a className="action" href="/assessments/big-five/start">Start the assessment →</a>
       <p className="note mt-4">Free · Ten steps · No sign-up. Your answers stay in this page’s memory. Reloading clears them.</p>
       <section>
         <h2>Five ways to read your answers</h2>

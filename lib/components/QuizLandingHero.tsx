@@ -16,7 +16,7 @@ export default function QuizLandingHero({ slug }: { slug: string }) {
         <p className="mt-4 max-w-prose">This is our own exploratory quiz. For the published IPIP questionnaire, <Link className="text-purple-200 underline" href="/assessments/big-five">choose Big Five</Link>.</p>
       )}
       <div className="begin">
-        <Link className="action" href={quiz.href + "/start"}>Start quiz <ArrowRight size={18} /></Link>
+        <a className="action" href={quiz.href + "/start"}>Start quiz <ArrowRight size={18} /></a>
         <span>{quiz.count} questions · Free · No sign-up</span>
       </div>
       <p className="note">Answer with a recent example in mind. Your result is a starting point for reflection, not a clinical assessment.</p>
