@@ -1,5 +1,11 @@
 import config from "@/lib/config";
 
+export const metadata = {
+  alternates: { canonical: "/privacy-policy" },
+  title: "Privacy policy | MindProfile.io",
+  description: "How MindProfile.io handles quiz answers, results, analytics and contact information.",
+};
+
 export default function PrivacyPolicyPage() {
   return (
     <main className="relative min-h-screen overflow-hidden px-6 py-20 text-white">
@@ -32,9 +38,12 @@ export default function PrivacyPolicyPage() {
             </h2>
 
             <p className="leading-8">
-              We may collect limited information such as quiz responses,
-              anonymous analytics, browser information, device information, and
-              voluntarily submitted contact information.
+              Your browser calculates your result. When you finish, it sends
+              the quiz identifier, score and result to our server for storage
+              with a timestamp. Most quizzes also send your individual answers
+              and trait scores. You do not need to enter your name or email to
+              take a quiz. If you contact us, we receive your email address and
+              the details you choose to share.
             </p>
           </section>
 
@@ -58,9 +67,13 @@ export default function PrivacyPolicyPage() {
             </h2>
 
             <p className="leading-8">
-              MindProfile may use cookies and analytics technologies to better
-              understand user behavior, improve performance, and provide a more
-              personalized experience.
+              We use Google Analytics and Vercel Analytics to understand site
+              usage. Secure Privacy manages cookie preferences. Google and
+              other providers may use cookies, IP addresses and browser
+              information to measure activity. Learn more about{" "}
+              <a className="underline" href="https://policies.google.com/technologies/partner-sites">
+                how Google uses data from partner sites
+              </a>.
             </p>
           </section>
 

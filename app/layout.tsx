@@ -41,6 +41,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body>
+        <Script
+          src="https://app.secureprivacy.ai/script/6a0f27606a5afce30b671bd5.js"
+          strategy="beforeInteractive"
+        />
         <a className="skip" href="#content">Skip to content</a>
         <Navbar />
         <div id="content">{children}</div>
@@ -54,10 +58,6 @@ export default function RootLayout({
 
         <Analytics />
         <GoogleAnalytics gaId="G-CQHQEWRYQW" />
-        <Script
-          src="https://app.secureprivacy.ai/script/6a0f27606a5afce30b671bd5.js"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );
