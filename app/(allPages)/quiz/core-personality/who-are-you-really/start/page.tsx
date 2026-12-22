@@ -1,5 +1,6 @@
 "use client";
 
+import ResultPrompt from "@/lib/components/ResultPrompt";
 import { useState } from "react";
 
 // Keep the original numeric score for historical reporting only.
@@ -277,6 +278,7 @@ export default function QuizPage() {
           <p className="mb-8 text-lg leading-8 text-slate-200">
             {result.description}
           </p>
+          <ResultPrompt slug="who-are-you-really" />
 
           <button
             onClick={() => (window.location.href = "/quiz")}

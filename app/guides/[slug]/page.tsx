@@ -1,3 +1,4 @@
+import { Marginalia } from "../Marginalia";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getQuiz } from "@/lib/components/catalog";
@@ -25,6 +26,8 @@ export async function generateMetadata(props: Props) {
 
 export default async function Guide(props: Props) {
   const guide = await findGuide(props);
+  const words = [guide.intro, ...guide.sections.flat()].join(" ").trim().split(/\s+/).length;
+  const minutes = Math.ceil(words / 210);
   const quiz = getQuiz(guide.quiz);
   const related = guides.filter(g => g !== guide && getQuiz(g.quiz).topic === quiz.topic);
   return (
@@ -32,11 +35,12 @@ export default async function Guide(props: Props) {
       <Link href="/guides" className="kicker">All guides</Link>
       <h1>{guide.title}</h1>
       <p className="intro">{guide.intro}</p>
-      <p className="byline">By <Link href="/about">MindProfile.io</Link> · AI-assisted writing</p>
-      {guide.sections.map(([heading, ...paragraphs]) => (
+      <p className="byline">By <Link href="/about">MindProfile.io</Link> · {minutes} min read · <Link href="/editorial-policy">Editorial policy</Link></p>
+      {guide.sections.map(([heading, ...paragraphs], index) => (
         <section key={heading}>
           <h2>{heading}</h2>
           {paragraphs.map(text => <p key={text}>{text}</p>)}
+          <Marginalia slug={guide.slug} index={index} />
         </section>
       ))}
       <aside className="reflect">

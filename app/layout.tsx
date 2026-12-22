@@ -52,6 +52,7 @@ export default function RootLayout({
           <Link href="/">MindProfile.io</Link>
           <Link href="/guides">Guides</Link>
           <Link href="/about">How quizzes work</Link>
+          <Link href="/editorial-policy">Editorial policy</Link>
           <Link href="/privacy-policy">Privacy</Link>
           <Link href="/terms-of-service">Terms</Link>
         </footer>

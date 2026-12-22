@@ -21,7 +21,7 @@ export default function AboutPage() {
       <p>A result summarises the answers you gave today. These quizzes have not been clinically validated and cannot diagnose a condition or tell you how you compare with the general population.</p>
       <p>Try finding one example that fits your result and one that contradicts it. If you describe yourself as reserved but talk freely with close friends, the setting may matter more than the label.</p>
       <h2>Who publishes these guides?</h2>
-      <p>MindProfile.io is an independent quiz project. We use AI to help draft our <Link href="/guides">guides</Link>. Each guide links to the research it discusses and uses invented examples so you can explore an idea without sharing personal experiences.</p>
+      <p>MindProfile.io is an independent quiz project. Our <Link href="/editorial-policy">editorial policy</Link> explains how we write, choose sources and handle corrections. Each guide links to the research it discusses and uses invented examples so you can explore an idea without sharing personal experiences.</p>
       <p>The scoring rules belong to this site. A citation in a guide does not establish the accuracy of a quiz. To flag a factual error or a scoring problem, <Link href="/contact">contact us</Link> with the page title and the passage in question.</p>
       <h2>How we choose a topic</h2>
       <p>We start with something a quiz leaves out. A result about social energy, for example, can’t tell you whether you enjoyed last night’s conversation. Our <Link href="/guides/after-a-first-conversation">guide to first conversations</Link> explores how to separate enjoyment, tiredness and your impression of the other person’s experience.</p>

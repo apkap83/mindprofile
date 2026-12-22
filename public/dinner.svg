@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410">
+ <defs>
+  <pattern id="tiles" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+   <rect width="56" height="56" fill="#222536"/><path d="M56 0H0V56" stroke="#33364a" fill="none"/>
+   <circle r="3" fill="#575575"/>
+  </pattern>
+  <g id="seat">
+   <path d="M-39 -163Q0 -182 39 -163L36 -99H-36Z" fill="#9ea5ae" stroke="#121629" stroke-width="4"/>
+   <path d="M-38 -151Q0 -169 38 -151" stroke="#eee0bf" stroke-width="3" fill="none"/>
+   <path d="M-25 -132Q-65 -101 -46 -63M25 -132Q65 -101 46 -63" stroke="currentColor" fill="none" stroke-width="18" stroke-linecap="round"/>
+   <ellipse cy="-121" rx="39" ry="25" fill="currentColor"/>
+   <circle cy="-128" r="23" fill="#181928"/><path d="M-18 -137Q-11 -156 10 -144" fill="none" stroke="#77748a" stroke-width="2"/>
+   <circle cy="-70" r="29" fill="#f3e8cd"/><circle cy="-70" r="21" fill="none" stroke="#c89d6b"/>
+   <path d="M-36 -89V-52M36 -89V-52" stroke="#fdf1d5" stroke-width="3"/>
+   <circle cx="34" cy="-105" r="9" stroke="#f3dfb2" stroke-width="2" fill="#552e41"/>
+  </g>
+ </defs>
+ <rect width="640" height="410" fill="url(#tiles)"/>
+ <path d="M480 0H640V410H270Z" fill="#fbd191" opacity=".14"/>
+ <path d="M613 0V410" stroke="#e1cf9f" stroke-width="4" stroke-dasharray="83 10"/>
+ <g transform="translate(321 204) rotate(-12)">
+  <rect x="-218" y="-89" width="436" height="232" rx="105" fill="#111626" opacity=".7"/>
+  <rect x="-219" y="-116" width="438" height="232" rx="110" fill="#925e47" stroke="#efbe89" stroke-width="4"/>
+  <path d="M-214 0H214" stroke="#deb087" stroke-width="64"/>
+  <use href="#seat" x="-76" color="#728d88"/><use href="#seat" x="76" color="#dbc2ed"/>
+  <use href="#seat" transform="translate(-76 0) rotate(180)" color="#db996a"/>
+  <use href="#seat" transform="translate(76 0) rotate(180)" color="#657797"/>
+  <use href="#seat" transform="translate(-102 0) rotate(-90)" color="#ccb1e7"/>
+  <use href="#seat" transform="translate(102 0) rotate(90)" color="#dda842"/>
+  <ellipse rx="47" ry="22" fill="#e9e3ce"/>
+  <path d="M-30 6Q-15 -19 6 -4T32 -4Q14 17 -30 6" fill="#557665"/>
+  <circle r="9" fill="#bc5135"/><circle cx="-16" cy="-2" r="6" fill="#e5ae38"/>
+ </g>
+</svg>

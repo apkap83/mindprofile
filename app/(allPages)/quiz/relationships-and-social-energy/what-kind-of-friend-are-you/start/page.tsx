@@ -1,5 +1,6 @@
 "use client";
 
+import ResultPrompt from "@/lib/components/ResultPrompt";
 import { useMemo, useState } from "react";
 
 type Dimension = "LOYAL" | "SUPPORTIVE" | "HONEST" | "FUN";
@@ -409,6 +410,7 @@ export default function WhatKindOfFriendAreYouQuizPage() {
           <p className="mb-8 text-lg leading-8 text-slate-200">
             {getResultDescription(dominantTrait.dimension)}
           </p>
+          <ResultPrompt slug="what-kind-of-friend-are-you" />
 
           <div className="mb-8 grid w-full gap-4 text-left">
             {(Object.entries(scores) as [Dimension, number][]).map(

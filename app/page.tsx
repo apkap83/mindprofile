@@ -1,3 +1,4 @@
+import { guides } from "./guides/data";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
@@ -6,6 +7,7 @@ import { topics, getQuiz } from "@/lib/components/catalog";
 export const metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
+  const story = guides.find(g => g.slug === "personality-and-context")!;
   const first = getQuiz("builder-or-dreamer");
   return (
     <main>
@@ -41,11 +43,14 @@ export default function Home() {
             <h2>{first.title}</h2><p>{first.description}</p></div>
           <Link className="action" href={first.href}>Preview quiz <ArrowRight size={18} /></Link>
         </aside>
-        <section className="mt-16">
-          <p className="kicker">From the guides</p>
-          <h2>Why you speak up in one room and stay quiet in another</h2>
-          <Link className="action" href="/guides/personality-and-context">Read the guide <ArrowRight size={18} /></Link>
-          <Link href="/guides" className="inline-block p-4 underline">All guides</Link>
+        <section className="editor-pick">
+          <Image src="/dinner.svg" alt="Six people around a dinner table beside a window" width={640} height={410} />
+          <div>
+            <p className="kicker">From the guides</p>
+            <h2>{story.title}</h2>
+            <p>Jo barely spoke at dinner. Three people at the table remember it differently. Take each of their seats.</p>
+            <Link className="action" href={"/guides/" + story.slug}>Read the story <ArrowRight size={18} /></Link>
+          </div>
         </section>
       </section>
     </main>
