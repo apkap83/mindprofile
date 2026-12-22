@@ -1,3 +1,4 @@
+import { ProfileActions } from "@/lib/components/Profile";
 import Link from "next/link";
 import { analyse, items } from "../instrument";
 import { readings } from "./interpretation";
@@ -41,6 +42,7 @@ export default function Report({ answers, labels, review, restart }: {
         ))}
       </nav>
       <p className="note">Each line spans 10 to 50. The centre mark is 30. These are raw scores, with no comparison to a population. A difference of a few points may have little practical meaning.</p>
+      <ProfileActions slug="big-five" scores={traits.map(t => t.total)} />
       <section>
         <h2>How you used the scale</h2>
         <p>You chose an endpoint {extremes} times ({extremes * 2}%) and the middle option {distribution[2]} times ({distribution[2] * 2}%). These counts show your original choices before reverse scoring.</p>

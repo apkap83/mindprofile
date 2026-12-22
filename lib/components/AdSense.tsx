@@ -27,7 +27,7 @@ export default function PrivacyControls({ publisher }: { publisher: string }) {
   const [off, setOff] = useState(false);
   const [message, setMessage] = useState("");
   useEffect(() => {
-    const session = /\/start\/?$/.test(path);
+    const session = path === "/profile" || /\/start\/?$/.test(path);
     let active = blocked;
     let closing = false;
     function sync() {
@@ -110,7 +110,7 @@ export default function PrivacyControls({ publisher }: { publisher: string }) {
           <button type="button" className="ml-auto" onClick={() => fallback.current?.close()}>Close</button>
         </div>
       </dialog>
-      {!path.endsWith("/start") && (
+      {path !== "/profile" && !path.endsWith("/start") && (
         <>
           {consent.google && <GoogleAnalytics gaId="G-CQHQEWRYQW" />}
           {consent.vercel && <Analytics />}

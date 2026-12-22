@@ -1,5 +1,6 @@
 "use client";
 
+import { ProfileActions } from "@/lib/components/Profile";
 import Link from "next/link";
 import IpipForm, { type ReportProps } from "../../IpipForm";
 import { type Facet, source } from "../../facets";
@@ -33,6 +34,7 @@ function Report({ facet, answers, labels, review, restart }: ReportProps & { fac
       <div className={styles.split}>
         <span><b>{below}</b> Below 3</span><span><b>{neutral}</b> Neutral</span><span><b>{above}</b> Above 3</span>
       </div>
+      <ProfileActions slug={facet.slug} scores={[total]} />
       <section>
         <h2>What stands out</h2>
         <p>{reading}</p>

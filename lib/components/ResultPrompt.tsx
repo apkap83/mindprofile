@@ -1,3 +1,4 @@
+import { ProfileActions } from "./Profile";
 import ShareResult from "./ShareResult";
 import Link from "next/link";
 
@@ -19,6 +20,7 @@ export default function ResultPrompt({ slug, submission }: { submission: string;
       <h2>Try this with your result</h2>
       <p>{prompts[slug]}</p>
       <Link href="/about#scoring">How to interpret your score →</Link>
+      {submission && <ProfileActions slug={slug} label={JSON.parse(submission).result} />}
       <ShareResult submission={submission} includesAnswers={slug !== "who-are-you-really"} />
     </aside>
   );

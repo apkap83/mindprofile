@@ -336,3 +336,24 @@ main>section.backdrop-blur-xl h1,.assessment h1 { font-size:clamp(34px,4vw,56px)
 @media (max-width: 860px) {
   .home-science { grid-template-columns: 1fr }
 }
+
+.daily-box {
+  padding: clamp(20px,4vw,48px);
+  margin-bottom: clamp(36px,5vw,72px);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: linear-gradient(115deg,#201e31,#121d29);
+}
+.daily-box h2 { max-width: 32ch }
+.profile-btn {
+  padding: 12px 16px;
+  border: 1px solid #d8c1f766;
+  border-radius: 10px;
+  text-align: left;
+  font: 500 15px/1.45 var(--font-geist-sans),Arial,sans-serif;
+  color: var(--paper);
+  background: #101623;
+}
+.profile-btn:hover { border-color: var(--accent) }
+.profile-btn[aria-pressed=true] { color: var(--ink); background: var(--accent) }
+@media (min-width: 931px) { .mast nav { gap: clamp(12px,2vw,34px); flex-wrap:wrap } }

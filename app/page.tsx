@@ -1,3 +1,4 @@
+import Daily from "@/lib/components/Daily";
 import { guides } from "./guides/data";
 import Image from "next/image";
 import Link from "next/link";
@@ -28,6 +29,7 @@ export default function Home() {
         </div>
       </section>
       <section className="wrap shelf">
+        <Daily />
         <section className="home-science" aria-labelledby="science-title">
           <div>
             <p className="kicker">The science behind the Big Five</p>

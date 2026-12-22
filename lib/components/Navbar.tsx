@@ -16,8 +16,9 @@ export default function Navbar() {
           </svg>
           <span>MindProfile<span className="text-[#D8B4FE]">.io</span></span>
         </Link>
-        {["Assessments", "Quizzes", "Guides", "Science", "About", "Contact"].map(label => {
+        {["Assessments", "Quizzes", "Guides", "Science", "About", "Contact", "Profile"].map(label => {
           const href = label === "Quizzes" ? "/quiz" : "/" + label.toLowerCase();
+          if (label === "Profile") return <a key={href} href={href} aria-current={path === href ? "page" : undefined}>{label}</a>;
           return <Link key={href} href={href} aria-current={path === href ? "page" : path.startsWith(href + "/") ? "location" : undefined}>{label}</Link>;
         })}
       </nav>
