@@ -1,6 +1,7 @@
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
+  alternates: { canonical: "/quiz/emotional-patterns/how-do-you-handle-stress" },
   title: "How Do You Handle Stress? Emotional Patterns Explained | MindProfile.io",
   description:
     "Explore how different people handle stress, pressure, conflict, uncertainty, and emotional overload. Learn your stress response style and how to manage it better.",

@@ -3,6 +3,7 @@ import ContentTextSection from "@/lib/components/ContentTextSection";
 import ContentCardGrid from "@/lib/components/ContentCardGrid";
 
 export const metadata = {
+  alternates: { canonical: "/quiz/emotional-patterns/are-you-emotionally-reactive" },
   title: "Are You Emotionally Reactive? Signs, Patterns & Growth | MindProfile.io",
   description:
     "Learn what emotional reactivity means, why some people react strongly, common signs, hidden strengths, challenges, and healthier ways to respond.",

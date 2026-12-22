@@ -4,6 +4,7 @@ import ContentCardGrid from "@/lib/components/ContentCardGrid";
 import ContentListSection from "@/lib/components/ContentListSection";
 
 export const metadata = {
+  alternates: { canonical: "/quiz/core-personality/thinker-or-doer" },
   title: "Thinker or Doer: Which Personality Style Are You? | MindProfile.io",
   description:
     "Explore the difference between thinkers and doers. Learn how reflection, action, planning, decision-making, and personal growth shape your personality style.",

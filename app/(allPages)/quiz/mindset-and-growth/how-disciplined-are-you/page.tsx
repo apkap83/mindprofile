@@ -1,6 +1,7 @@
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
+  alternates: { canonical: "/quiz/mindset-and-growth/how-disciplined-are-you" },
   title:
     "How Disciplined Are You? Understanding Self-Control & Consistency | MindProfile.io",
   description:

@@ -1,4 +1,10 @@
 import config from "@/lib/config";
+export const metadata = {
+  alternates: { canonical: "/contact" },
+  title: "Contact | MindProfile.io",
+  description: "Send feedback about a quiz or ask about MindProfile.io. All tests are free and we do not process subscriptions.",
+};
+
 export default function ContactPage() {
   return (
     <main className="relative min-h-screen overflow-hidden px-6 py-20 text-white">

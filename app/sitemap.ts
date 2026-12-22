@@ -1,46 +1,12 @@
 import { quizzes } from "@/lib/components/catalog";
+import { guides } from "./guides/data";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://mindprofile.io";
-
-  return [
-    ...quizzes.map(({ href }) => ({ url: baseUrl + href })),
-    {
-      url: `${baseUrl}/`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/quiz`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/privacy-policy`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.4,
-    },
-    {
-      url: `${baseUrl}/terms-of-service`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.4,
-    },
+  const paths = [
+    "/", "/quiz", "/guides", "/about", "/contact", "/privacy-policy", "/terms-of-service",
+    ...quizzes.map(q => q.href),
+    ...guides.map(g => "/guides/" + g.slug),
   ];
+  return paths.map(path => ({ url: "https://mindprofile.io" + path }));
 }

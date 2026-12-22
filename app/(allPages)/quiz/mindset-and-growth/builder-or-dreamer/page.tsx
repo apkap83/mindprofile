@@ -1,6 +1,7 @@
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
+  alternates: { canonical: "/quiz/mindset-and-growth/builder-or-dreamer" },
   title: "Builder or Dreamer? Understanding Your Growth Mindset | MindProfile.io",
   description:
     "Are you a builder who turns ideas into action or a dreamer who imagines possibilities? Discover the strengths, challenges, and growth patterns behind both personality styles.",

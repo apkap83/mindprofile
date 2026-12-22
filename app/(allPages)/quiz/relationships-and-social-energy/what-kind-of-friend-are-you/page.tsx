@@ -1,6 +1,7 @@
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
+  alternates: { canonical: "/quiz/relationships-and-social-energy/what-kind-of-friend-are-you" },
   title:
     "What Kind of Friend Are You? Friendship Style Explained | MindProfile.io",
   description:

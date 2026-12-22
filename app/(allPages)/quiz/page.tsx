@@ -2,7 +2,12 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { quizzes, topics } from "@/lib/components/catalog";
 
-export const metadata = { title: "Free personality quizzes | MindProfile.io" };
+
+export const metadata = {
+  alternates: { canonical: "/quiz" },
+  title: "Free personality quizzes | MindProfile.io",
+  description: "Browse nine quizzes on personality, emotions, habits and relationships. Compare question counts and choose a topic.",
+};
 
 export default function QuizDirectory() {
   return (

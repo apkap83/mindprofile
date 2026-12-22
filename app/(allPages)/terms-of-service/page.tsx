@@ -1,3 +1,9 @@
+export const metadata = {
+  alternates: { canonical: "/terms-of-service" },
+  title: "Terms of service | MindProfile.io",
+  description: "Read the terms for using MindProfile.io and its free self-reflection quizzes.",
+};
+
 export default function TermsOfServicePage() {
   return (
     <main className="relative min-h-screen overflow-hidden px-4 py-24 text-white">
