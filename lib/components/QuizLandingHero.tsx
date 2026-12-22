@@ -1,3 +1,4 @@
+import { guides } from "@/app/guides/data";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getQuiz, topics } from "./catalog";
@@ -5,6 +6,7 @@ import { getQuiz, topics } from "./catalog";
 export default function QuizLandingHero({ slug }: { slug: string }) {
   const quiz = getQuiz(slug);
   const topic = topics[quiz.topic];
+  const guide = guides.find(g => g.quiz === slug);
   return (
     <header className="quiz-lead">
       <Link href={`/quiz#${topic.id}`} className="kicker">{topic.name}</Link>
@@ -19,6 +21,7 @@ export default function QuizLandingHero({ slug }: { slug: string }) {
         <p className="kicker">A question to keep in mind</p>
         <p>{quiz.reflection}</p>
       </aside>
+      {guide && <Link className="block mb-10 text-purple-200 underline underline-offset-4" href={"/guides/" + guide.slug}>Related reading · {guide.title}</Link>}
     </header>
   );
 }

@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export const metadata = { title: "How our quizzes work | MindProfile.io" };
+
+export const metadata = {
+  alternates: { canonical: "/about" },
+  title: "About our quizzes | MindProfile.io",
+  description: "Learn how MindProfile.io quizzes are scored, what the results mean and how we use research in our guides.",
+};
 
 export default function AboutPage() {
   return (
@@ -15,6 +20,12 @@ export default function AboutPage() {
       <h2>What a result can tell you</h2>
       <p>A result summarises the answers you gave today. These quizzes have not been clinically validated and cannot diagnose a condition or tell you how you compare with the general population.</p>
       <p>Try finding one example that fits your result and one that contradicts it. If you describe yourself as reserved but talk freely with close friends, the setting may matter more than the label.</p>
+      <h2>Who publishes these guides?</h2>
+      <p>MindProfile.io is an independent quiz project. We use AI to help draft our <Link href="/guides">guides</Link>. Each guide links to the research it discusses and uses invented examples so you can explore an idea without sharing personal experiences.</p>
+      <p>The scoring rules belong to this site. A citation in a guide does not establish the accuracy of a quiz. To flag a factual error or a scoring problem, <Link href="/contact">contact us</Link> with the page title and the passage in question.</p>
+      <h2>How we choose a topic</h2>
+      <p>We start with something a quiz leaves out. A result about social energy, for example, can’t tell you whether you enjoyed last night’s conversation. Our <Link href="/guides/after-a-first-conversation">guide to first conversations</Link> explores how to separate enjoyment, tiredness and your impression of the other person’s experience.</p>
+      <p>In each guide we describe what researchers studied and where the comparison ends. A practical exercise is an invitation to observe your own experience. You can try it privately, without sending us your notes.</p>
       <h2>Access and privacy</h2>
       <p>All quizzes and results are free. We do not require an account or payment details. When you finish, the site sends your score and result to our server. Most quizzes also send your individual answers. Read our <Link href="/privacy-policy">privacy policy</Link> for more information.</p>
       <Link className="action" href="/quiz">Explore quizzes <ArrowRight size={18} /></Link>

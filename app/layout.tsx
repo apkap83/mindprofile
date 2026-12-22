@@ -21,6 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://mindprofile.io"),
   title: "MindProfile.io | Free personality quizzes",
   description:
     "Explore how you make decisions, handle pressure and connect with others. Free quizzes for personal reflection, with no subscription.",
@@ -45,6 +46,7 @@ export default function RootLayout({
         <div id="content">{children}</div>
         <footer className="wrap foot">
           <Link href="/">MindProfile.io</Link>
+          <Link href="/guides">Guides</Link>
           <Link href="/about">How quizzes work</Link>
           <Link href="/privacy-policy">Privacy</Link>
           <Link href="/terms-of-service">Terms</Link>

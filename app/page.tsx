@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { topics, getQuiz } from "@/lib/components/catalog";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default function Home() {
   const first = getQuiz("builder-or-dreamer");
   return (
@@ -39,6 +41,12 @@ export default function Home() {
             <h2>{first.title}</h2><p>{first.description}</p></div>
           <Link className="action" href={first.href}>Preview quiz <ArrowRight size={18} /></Link>
         </aside>
+        <section className="mt-16">
+          <p className="kicker">From the guides</p>
+          <h2>Why you speak up in one room and stay quiet in another</h2>
+          <Link className="action" href="/guides/personality-and-context">Read the guide <ArrowRight size={18} /></Link>
+          <Link href="/guides" className="inline-block p-4 underline">All guides</Link>
+        </section>
       </section>
     </main>
   );
