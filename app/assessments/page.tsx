@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { facets } from "./facets";
@@ -5,7 +6,7 @@ import { facets } from "./facets";
 export const metadata = {
   title: "Free IPIP personality assessments | MindProfile.io",
   description: "Choose the 50-item Big Five questionnaire or explore assertiveness, self-efficacy or adventurousness in ten statements.",
-  alternates: { canonical: "/assessments" },
+  alternates: alternates("/assessments"),
 };
 
 export default function Assessments() {

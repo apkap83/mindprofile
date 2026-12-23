@@ -38,9 +38,10 @@ function clearTrackingCookies() {
   }
 }
 
-export default function PrivacyControls({ publisher }: { publisher: string }) {
+export default function PrivacyControls({ publisher, messages }: { publisher: string; messages: Record<string,string> }) {
+  const t = (key: string) => messages[key] || key;
   const fallback = useRef<HTMLDialogElement>(null);
-  const path = usePathname();
+  const path = usePathname().replace(/^\/(el|es)(?=\/|$)/, "") || "/";
   const [consent, setConsent] = useState(blocked);
   const [off, setOff] = useState(false);
   const [message, setMessage] = useState("");
@@ -92,16 +93,16 @@ export default function PrivacyControls({ publisher }: { publisher: string }) {
       if (off) {
         localStorage.removeItem(optOutKey);
         setOff(false);
-        setMessage("Using your saved cookie settings again.");
+        setMessage(t("Using your saved cookie settings again."));
       } else {
         localStorage.setItem(optOutKey, "1");
         setOff(true);
         clearTrackingCookies();
-        setMessage("Optional tracking is off in this browser.");
+        setMessage(t("Optional tracking is off in this browser."));
         if (consent.ads || consent.google || consent.vercel) window.location.reload();
       }
     } catch {
-      setMessage("This browser blocks preference storage. Optional tracking stays off.");
+      setMessage(t("This browser blocks preference storage. Optional tracking stays off."));
     }
   }
 
@@ -111,22 +112,22 @@ export default function PrivacyControls({ publisher }: { publisher: string }) {
     if (!openSettings(manager())) fallback.current?.showModal();
   }
 
-  const toggleLabel = off ? "Use saved cookie choices again" : "Turn off optional tracking";
+  const toggleLabel = off ? t("Use saved cookie choices again") : t("Turn off optional tracking");
 
   return (
     <>
-      <button type="button" onClick={preferences}>Cookie settings</button>
+      <button type="button" onClick={preferences}>{t("Cookie settings")}</button>
       <button type="button" onClick={toggle}>{toggleLabel}</button>
       {message && <span role="status">{message}</span>}
       <dialog ref={fallback} aria-labelledby="cookie-title"
         className="m-auto w-[min(90vw,26rem)] rounded-2xl border border-white/15 bg-[#151d28] p-6 text-left text-sm leading-relaxed text-white backdrop:bg-black/70">
-        <h2 id="cookie-title" className="text-xl font-semibold">Cookie settings</h2>
-        <p className="my-4">Secure Privacy couldn’t open its settings. You can still control optional tracking in this browser.</p>
-        <p role="status">{message || (off ? "Optional tracking is off." : "Analytics and ads require your consent.")}</p>
+        <h2 id="cookie-title" className="text-xl font-semibold">{t("Cookie settings")}</h2>
+        <p className="my-4">{t("Secure Privacy couldn’t open its settings. You can still control optional tracking in this browser.")}</p>
+        <p role="status">{message || (off ? t("Optional tracking is off.") : t("Analytics and ads require your consent."))}</p>
         <div className="mt-5 flex flex-wrap gap-4">
           <button type="button" className="w-full rounded-lg bg-purple-200 p-3 text-slate-950" onClick={toggle}>{toggleLabel}</button>
-          <button type="button" className="underline" onClick={preferences}>Retry settings</button>
-          <button type="button" className="ml-auto" onClick={() => fallback.current?.close()}>Close</button>
+          <button type="button" className="underline" onClick={preferences}>{t("Retry settings")}</button>
+          <button type="button" className="ml-auto" onClick={() => fallback.current?.close()}>{t("Close")}</button>
         </div>
       </dialog>
       {path !== "/profile" && path !== "/login" && !path.endsWith("/start") && (

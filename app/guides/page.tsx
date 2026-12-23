@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getQuiz, topics } from "@/lib/components/catalog";
@@ -6,7 +7,7 @@ import { guides } from "./data";
 export const metadata = {
   title: "Guides to everyday behaviour | MindProfile.io",
   description: "Explore personality, emotions, habits and friendship with practical exercises and links to original research.",
-  alternates: { canonical: "/guides" },
+  alternates: alternates("/guides"),
 };
 
 export default function Guides() {

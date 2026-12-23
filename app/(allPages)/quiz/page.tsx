@@ -1,10 +1,11 @@
+import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { quizzes, topics } from "@/lib/components/catalog";
 
 
 export const metadata = {
-  alternates: { canonical: "/quiz" },
+  alternates: alternates("/quiz"),
   title: "Free personality quizzes | MindProfile.io",
   description: "Browse nine quizzes on personality, emotions, habits and relationships. Compare question counts and choose a topic.",
 };

@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/i18n/locale";
 import { Marginalia } from "../Marginalia";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,7 +21,7 @@ export async function generateMetadata(props: Props) {
   return {
     title: guide.title + " | MindProfile.io",
     description: guide.intro,
-    alternates: { canonical: "/guides/" + guide.slug },
+    alternates: alternates("/guides/" + guide.slug),
   };
 }
 

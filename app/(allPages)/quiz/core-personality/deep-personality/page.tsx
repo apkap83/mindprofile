@@ -1,9 +1,10 @@
+import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 import ContentTextSection from "@/lib/components/ContentTextSection";
 import ContentCardGrid from "@/lib/components/ContentCardGrid";
 
 export const metadata = {
-  alternates: { canonical: "/quiz/core-personality/deep-personality" },
+  alternates: alternates("/quiz/core-personality/deep-personality"),
   title: "Deep Personality Scan | MindProfile.io",
   description: "Reflect on five personality traits through 50 statements about everyday situations.",
 };

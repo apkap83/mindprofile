@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/i18n/locale";
 import Daily from "@/lib/components/Daily";
 import { guides } from "./guides/data";
 import Image from "next/image";
@@ -6,7 +7,7 @@ import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { topics, getQuiz } from "@/lib/components/catalog";
 
 export const metadata = {
-  alternates: { canonical: "/" },
+  alternates: alternates("/"),
   description: "Explore your personality with the free 50-item IPIP Big Five assessment, three short IPIP scales, nine exploratory quizzes and guides to the research behind everyday behaviour.",
 };
 

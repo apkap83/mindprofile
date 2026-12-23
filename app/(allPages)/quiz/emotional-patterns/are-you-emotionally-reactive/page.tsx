@@ -1,9 +1,10 @@
+import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 import ContentTextSection from "@/lib/components/ContentTextSection";
 import ContentCardGrid from "@/lib/components/ContentCardGrid";
 
 export const metadata = {
-  alternates: { canonical: "/quiz/emotional-patterns/are-you-emotionally-reactive" },
+  alternates: alternates("/quiz/emotional-patterns/are-you-emotionally-reactive"),
   title: "Are You Emotionally Reactive? Signs, Patterns & Growth | MindProfile.io",
   description:
     "Learn what emotional reactivity means, why some people react strongly, common signs, hidden strengths, challenges, and healthier ways to respond.",

@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/i18n/locale";
 import { facets, source } from "../assessments/facets";
 import Link from "next/link";
 import { factors, items } from "../assessments/big-five/instrument";
@@ -7,7 +8,7 @@ import { getQuiz } from "@/lib/components/catalog";
 export const metadata = {
   title: "Science and methodology | MindProfile.io",
   description: "Inspect the Big Five scoring key and see where our exploratory quizzes and guides draw on published research.",
-  alternates: { canonical: "/science" },
+  alternates: alternates("/science"),
 };
 
 export default function Science() {
@@ -18,6 +19,7 @@ export default function Science() {
       <p className="intro">A questionnaire, its scoring rules and the story you read afterwards can have three different authors. Here is how to trace each part on MindProfile.io.</p>
       <section>
         <h2>The Big Five questionnaire</h2>
+        <p>The Big Five uses the IPIP translations provided by <a href="https://www.ipip.ori.org/Greek50-itemBigFiveFactorMarkers.htm">Maria Vakola (Greek)</a> and <a href="https://www.ipip.ori.org/SpanishBig-FiveFactorMarkers.htm">Rodrigo de Oliveira (Spanish)</a>. MindProfile.io translated the shorter scales. The translated assessments have not been independently validated on this site.</p>
         <p>Our <Link href="/assessments/big-five">Big Five assessment</Link> uses the 50 statements in the <a href="https://ipip.ori.org/new_ipip-50-item-scale.htm">International Personality Item Pool sample</a>. The IPIP scales were designed to measure the five broad factors described in <a href="https://doi.org/10.1037/1040-3590.4.1.26">Goldberg’s 1992 paper on personality markers</a>. The IPIP provides the public-domain items and scoring key.</p>
         <p>MindProfile.io wrote the explanations and reflection questions. We have no independent scientific review of this implementation or validation study with our visitors. We offer these scores for personal reflection. Do not use them to diagnose a condition, screen job candidates or make treatment decisions.</p>
       </section>

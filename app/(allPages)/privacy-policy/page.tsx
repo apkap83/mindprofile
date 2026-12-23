@@ -1,8 +1,9 @@
+import { alternates } from "@/lib/i18n/locale";
 import config from "@/lib/config";
 import { retentionDays } from "@/app/api/retention/policy";
 
 export const metadata = {
-  alternates: { canonical: "/privacy-policy" },
+  alternates: alternates("/privacy-policy"),
   title: "Privacy policy | MindProfile.io",
   description: "What stays in your browser, how to control sharing and cookies, and how to request access or deletion.",
 };
@@ -29,6 +30,7 @@ export default function PrivacyPolicyPage() {
       </section>
       <section id="cookies">
         <h2>Cookies and your choices</h2>
+        <p>When you choose a language, a first-party cookie (mp_language) remembers your selection for one year. You can change it in the menu or clear the cookie in your browser.</p>
         <p>Secure Privacy manages consent preferences and may store a consent identifier and choices in your browser. We use necessary storage to remember your decisions and meet our compliance obligations. Use “Cookie settings” in the footer to change your choices or withdraw consent.</p>
         <p>“Turn off optional tracking” overrides saved choices for this browser until you undo it or clear site storage. It applies to future activity. You can also clear cookies in your browser. Withdrawing consent does not affect the lawfulness of processing before withdrawal.</p>
         <p>With permission, Google Analytics and Vercel Web Analytics measure page visits and usage. With separate advertising permission, Google AdSense may serve and measure ads. These providers may receive page URLs, IP addresses, device information and online identifiers. We exclude these optional services from questionnaires and personal results. Refusing them does not affect your scores.</p>

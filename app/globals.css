@@ -393,3 +393,14 @@ body { isolation: isolate }
   .trait-picker button { padding:3px; font-size:12px }
   .guest-preview .action { padding-inline:14px }
 }
+
+.mast .language {
+  color:var(--accent); background:#111926; border:1px solid var(--rule);
+  border-radius:8px; padding:7px; font-size:14px; cursor:pointer; max-width:100%;
+}
+@media(min-width:931px) {
+  .mast nav { gap:clamp(10px,1.35vw,22px); padding-block:12px }
+}
+html:not([lang=en]) .cover h1 { font-size:clamp(40px,6vw,92px) }
+html:not([lang=en]) :is(h1,h2,.trait-picker button,.profile-btn) { overflow-wrap:anywhere }
+html:not([lang=en]) .trait-picker button { font-size:clamp(11px,1vw,14px) }

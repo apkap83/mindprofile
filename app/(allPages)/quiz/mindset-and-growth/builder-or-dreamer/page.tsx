@@ -1,7 +1,8 @@
+import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
-  alternates: { canonical: "/quiz/mindset-and-growth/builder-or-dreamer" },
+  alternates: alternates("/quiz/mindset-and-growth/builder-or-dreamer"),
   title: "Builder or Dreamer? A 20-question project style quiz | MindProfile.io",
   description: "Follow a neighbourhood recording project through four different first moves. Take the quiz and learn how to read a close result.",
 };

@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import ScaleForm from "@/lib/components/ScaleForm";
 
@@ -25,6 +26,7 @@ export default function IpipForm({ items, title, render }: {
   title?: string;
   render: (props: ReportProps) => ReactNode;
 }) {
+  const locale = usePathname().split("/")[1];
   const steps = items.length / pageSize;
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [step, setStep] = useState(0);
@@ -43,7 +45,9 @@ export default function IpipForm({ items, title, render }: {
 
   return (
     <ScaleForm
-      scale={{ ...scale, title: title ?? scale.title, count: items.length }}
+      scale={{ ...scale, instruction: scale.instruction + (locale === "el"
+        ? " Η ελληνική έκδοση δεν έχει επικυρωθεί ανεξάρτητα στο MindProfile.io."
+        : locale === "es" ? " La versión en español no se ha validado de forma independiente en MindProfile.io." : ""), title: title ?? scale.title, count: items.length }}
       currentStep={step}
       totalSteps={steps}
       startIndex={start}

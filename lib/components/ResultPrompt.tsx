@@ -1,3 +1,4 @@
+import { storedLabel } from "./resultLabels";
 import { ProfileActions } from "./Profile";
 import ShareResult from "./ShareResult";
 import Link from "next/link";
@@ -15,13 +16,15 @@ const prompts = {
 };
 
 export default function ResultPrompt({ slug, submission }: { submission: string; slug: keyof typeof prompts }) {
+  const payload = submission ? JSON.parse(submission) : null;
+  if (payload) payload.result = storedLabel(payload.result);
   return (
     <aside className="result-prompt">
       <h2>Try this with your result</h2>
       <p>{prompts[slug]}</p>
       <Link href="/about#scoring">How to interpret your score →</Link>
-      {submission && <ProfileActions slug={slug} label={JSON.parse(submission).result} />}
-      <ShareResult submission={submission} includesAnswers={slug !== "who-are-you-really"} />
+      {payload && <ProfileActions slug={slug} label={payload.result} />}
+      <ShareResult submission={payload ? JSON.stringify(payload) : ""} includesAnswers={slug !== "who-are-you-really"} />
     </aside>
   );
 }

@@ -1,5 +1,6 @@
+import { alternates } from "@/lib/i18n/locale";
 export const metadata = {
-  alternates: { canonical: "/terms-of-service" },
+  alternates: alternates("/terms-of-service"),
   title: "Terms of service | MindProfile.io",
   description: "Read the terms for using MindProfile.io and its free self-reflection quizzes.",
 };

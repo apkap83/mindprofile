@@ -1,7 +1,8 @@
+import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
-  alternates: { canonical: "/quiz/relationships-and-social-energy/introvert-extrovert-or-ambivert" },
+  alternates: alternates("/quiz/relationships-and-social-energy/introvert-extrovert-or-ambivert"),
   title:
     "Introvert, Extrovert, or Ambivert? Social Energy Explained | MindProfile.io",
   description:

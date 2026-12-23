@@ -1,9 +1,10 @@
+import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
 
 export const metadata = {
   title: "Editorial policy | MindProfile.io",
   description: "How we write our guides, use AI, select sources and handle corrections.",
-  alternates: { canonical: "/editorial-policy" },
+  alternates: alternates("/editorial-policy"),
 };
 
 export default function EditorialPolicy() {

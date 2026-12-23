@@ -1,10 +1,11 @@
+import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
 import { factors } from "./instrument";
 
 export const metadata = {
   title: "Free Big Five personality assessment | MindProfile.io",
   description: "Complete the 50-item IPIP questionnaire and explore five personality tendencies. No account required. Scores calculated in your browser.",
-  alternates: { canonical: "/assessments/big-five" },
+  alternates: alternates("/assessments/big-five"),
 };
 
 export default function BigFive() {

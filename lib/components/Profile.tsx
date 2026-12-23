@@ -4,6 +4,7 @@ import { navigateToProfile, privateNavigation } from "@/lib/components/AdSense";
 import { client } from "./auth-client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { displayLabel } from "./resultLabels";
 import { quizzes } from "./catalog";
 import { factors } from "@/app/assessments/big-five/instrument";
 import { facets } from "@/app/assessments/facets";
@@ -144,7 +145,7 @@ function Card({ result }: { result: Summary }) {
     }
     line("MindProfile.io",120,"bold 44px Arial","#dabdf7");
     line(activities.find(a => a.slug === result.slug)!.title,490,"68px Georgia");
-    if (result.label) line(result.label,720,"84px Georgia","#dabdf7");
+    if (result.label) line(displayLabel(result.label)!,720,"84px Georgia","#dabdf7");
     result.scores?.forEach((n,i,arr) => {
       line((arr.length===5 ? factors[i][0] : "My score") + "   " + n + " / 50",610+i*110,"40px Arial");
       ctx.fillStyle = "#41485b";
@@ -360,7 +361,7 @@ export default function Dashboard() {
         <p>Only copy your own results. Copying saves a summary for 90 days and leaves the guest copy here.</p>
         {local.map(entry => <div key={entry.slug} className="my-4 grid gap-2">
           <strong>{activities.find(a => a.slug === entry.slug)?.title} · {new Date(entry.date).toLocaleDateString()}</strong>
-          <span>{entry.label ?? entry.scores?.join(" · ")}</span>
+          <span>{displayLabel(entry.label) ?? entry.scores?.join(" · ")}</span>
           <button className="profile-btn" disabled={busy} onClick={() => change(entry)}>
             {saved.some(r => r.slug === entry.slug) ? "Replace account summary with this copy" : "Copy to my account"}
           </button>
@@ -373,7 +374,7 @@ export default function Dashboard() {
         return <article className="daily-box mt-8" key={entry.slug}>
           <small>{new Date(entry.date).toLocaleDateString()}</small>
           <h2>{activity.title}</h2>
-          {entry.scores?.length === 5 ? <Radar scores={entry.scores}/> : <p className="intro">{entry.label ?? entry.scores![0]+" / 50 · IPIP raw score"}</p>}
+          {entry.scores?.length === 5 ? <Radar scores={entry.scores}/> : <p className="intro">{displayLabel(entry.label) ?? entry.scores![0]+" / 50 · IPIP raw score"}</p>}
           <div className="mt-5 flex flex-wrap items-center gap-5">
             <Card key={entry.date} result={entry}/>
             <a href={activity.href}>Take again →</a>

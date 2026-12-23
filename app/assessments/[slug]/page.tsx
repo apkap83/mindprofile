@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { facets, source } from "../facets";
@@ -13,7 +14,7 @@ export async function generateMetadata(props: Props) {
   return {
     title: f.name + " assessment · IPIP " + f.code + " | MindProfile.io",
     description: f.intro,
-    alternates: { canonical: "/assessments/" + f.slug },
+    alternates: alternates("/assessments/" + f.slug),
   };
 }
 

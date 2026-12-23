@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/i18n/locale";
 import { facets } from "./assessments/facets";
 import { quizzes } from "@/lib/components/catalog";
 import { guides } from "./guides/data";
@@ -10,5 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...quizzes.map(q => q.href),
     ...guides.map(g => "/guides/" + g.slug),
   ];
-  return paths.map(path => ({ url: "https://mindprofile.io" + path }));
+  return paths.flatMap(path => {
+    const { languages } = alternates(path);
+    const urls = Object.fromEntries(Object.entries(languages).map(([key, url]) => [key, "https://mindprofile.io" + url]));
+    return ["en", "el", "es"].map(key => ({ url: urls[key], alternates: { languages: urls } }));
+  });
 }

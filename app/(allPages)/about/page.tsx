@@ -1,9 +1,10 @@
+import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 
 export const metadata = {
-  alternates: { canonical: "/about" },
+  alternates: alternates("/about"),
   title: "About our quizzes | MindProfile.io",
   description: "Learn how MindProfile.io quizzes are scored, what the results mean and how we use research in our guides.",
 };

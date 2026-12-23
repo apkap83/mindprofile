@@ -1,3 +1,4 @@
+import { localeOf } from "@/lib/i18n/locale";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "@better-auth/prisma-adapter";
 import { prisma } from "@/lib/db";
@@ -10,12 +11,24 @@ export function providers() {
   };
 }
 
-async function send(to: string, subject: string, url: string) {
+const emailCopy = {
+  en: { reset: "Reset your MindProfile password", verify: "Verify your MindProfile email", note: "If you didn't request this, you can ignore this message." },
+  el: { reset: "Επαναφορά κωδικού στο MindProfile", verify: "Επιβεβαίωση email στο MindProfile", note: "Αν δεν ζητήσατε εσείς αυτή την ενέργεια, αγνοήστε το μήνυμα." },
+  es: { reset: "Restablece tu contraseña de MindProfile", verify: "Verifica tu correo de MindProfile", note: "Si no solicitaste este mensaje, puedes ignorarlo." },
+};
+
+async function send(to: string, type: "reset" | "verify", url: string, request?: Request) {
+  const callback = new URL(url).searchParams.get("callbackURL");
+  const source = callback && callback !== "/" ? callback : request?.headers.get("referer");
+  let locale = localeOf();
+  try { locale = localeOf(new URL(source || "/", url).pathname.split("/")[1]); }
+  catch { /* Use English if the referring URL is malformed. */ }
+  const subject = emailCopy[locale][type];
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from: process.env.AUTH_EMAIL_FROM, to, subject,
-      text: `${subject}\n\n${url}\n\nIf you didn't request this, you can ignore this message.` }),
+      text: `${subject}\n\n${url}\n\n${emailCopy[locale].note}` }),
   });
   if (!response.ok) throw new Error("Account email delivery failed");
 }
@@ -34,13 +47,13 @@ function createAuth() {
       minPasswordLength: 12,
       requireEmailVerification: true,
       revokeSessionsOnPasswordReset: true,
-      sendResetPassword: async ({user, url}) => send(user.email, "Reset your MindProfile password", url),
+      sendResetPassword: async ({user, url}, request) => send(user.email, "reset", url, request),
     },
     emailVerification: {
       sendOnSignUp: enabled.email,
       sendOnSignIn: enabled.email,
       autoSignInAfterVerification: true,
-      sendVerificationEmail: async ({user, url}) => send(user.email, "Verify your MindProfile email", url),
+      sendVerificationEmail: async ({user, url}, request) => send(user.email, "verify", url, request),
     },
     socialProviders: enabled.google ? {
       google: { clientId: process.env.GOOGLE_CLIENT_ID!, clientSecret: process.env.GOOGLE_CLIENT_SECRET! },

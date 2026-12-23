@@ -1,10 +1,11 @@
+import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 import QuizInfoCards from "@/lib/components/QuizInfoCards";
 import ContentCardGrid from "@/lib/components/ContentCardGrid";
 import ContentTextSection from "@/lib/components/ContentTextSection";
 
 export const metadata = {
-  alternates: { canonical: "/quiz/core-personality/who-are-you-really" },
+  alternates: alternates("/quiz/core-personality/who-are-you-really"),
   title: "Who Are You Really? Personality Test | MindProfile.io",
   description:
     "Discover the hidden patterns behind your personality. Take our free personality assessment and uncover whether you are a Free Spirit, Emotional Navigator, Deep Thinker, or Builder.",

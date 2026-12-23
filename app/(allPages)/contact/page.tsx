@@ -1,6 +1,7 @@
+import { alternates } from "@/lib/i18n/locale";
 import config from "@/lib/config";
 export const metadata = {
-  alternates: { canonical: "/contact" },
+  alternates: alternates("/contact"),
   title: "Contact | MindProfile.io",
   description: "Send feedback about a quiz or ask about MindProfile.io. All tests are free and we do not process subscriptions.",
 };

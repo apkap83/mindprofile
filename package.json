@@ -3,9 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "postinstall": "prisma generate",
-    "dev": "next dev",
-    "build": "prisma migrate deploy && prisma generate && next build",
+    "postinstall": "prisma generate && node lib/i18n/generate.mjs",
+    "i18n": "node lib/i18n/generate.mjs",
+    "dev": "node lib/i18n/generate.mjs && next dev",
+    "build": "node lib/i18n/generate.mjs && prisma migrate deploy && prisma generate && next build",
     "start": "next start",
     "lint": "eslint"
   },
