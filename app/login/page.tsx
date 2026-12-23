@@ -4,11 +4,11 @@ import AccountForm from "./AccountForm";
 export const metadata = { title: "Your account", robots: { index: false } };
 
 export default async function Login({ searchParams }: {
-  searchParams: Promise<{ token?: string; error?: string; mode?: string }>;
+  searchParams: Promise<{ token?: string; error?: string; mode?: string; intent?: string }>;
 }) {
-  const { token, error, mode } = await searchParams;
+  const { token, error, mode, intent } = await searchParams;
   return <main className="wrap reading max-w-lg">
     <AccountForm {...providers()} token={typeof token === "string" ? token : undefined}
-      failed={!!error} register={mode === "register"} />
+      importGuest={intent === "import"} failed={!!error} register={mode === "register"} />
   </main>;
 }

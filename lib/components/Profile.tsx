@@ -214,7 +214,7 @@ export function ProfileActions(result: Summary) {
       <a href="/profile" className="text-purple-200 underline">My profile →</a>
     </div>
     {saved && <small>{owner ? "Saving keeps your latest summary in your account for 90 days." :
-      <>Anyone using this browser profile can see local saves. Save here first, then <a className="underline" href="/login">sign in</a> to copy the summary to your account.</>}</small>}
+      <>Anyone using this browser profile can see local saves. Save here first, then <a className="underline" href={saved.some(r => r.slug === result.slug) ? "/login?intent=import" : "/login"}>sign in</a> to copy the summary to your account.</>}</small>}
     <div role="status">{message}</div>
     <NextActivity current={result} saved={saved ?? []}/>
   </div>;
@@ -241,9 +241,9 @@ export default function Dashboard() {
       <h1>My <em>profile</em></h1>
       {owner ? <p>Choose “Save to my account” after a test. Your latest summary for each activity is available across devices for 90 days from saving.</p> :
         <><p>Guest results saved here are visible to anyone using this browser profile. Clearing site data removes them.</p>
-          <div className="my-6 flex flex-wrap items-center gap-6"><a className="action" href="/login">Sign in →</a>
-          <a className="underline" href="/login?mode=register">Create account</a></div></>}
-      {owner && !!local?.length && <details className="my-6 rounded-xl border border-white/20 p-5">
+          <div className="my-6 flex flex-wrap items-center gap-6"><a className="action" href={saved.length ? "/login?intent=import" : "/login"}>Sign in →</a>
+          <a className="underline" href={saved.length ? "/login?mode=register&intent=import" : "/login?mode=register"}>Create account</a></div></>}
+      {owner && !!local?.length && <details open={new URLSearchParams(window.location.search).get("intent") === "import"} className="my-6 rounded-xl border border-white/20 p-5">
         <summary className="cursor-pointer">Guest summaries on this device ({local.length})</summary>
         <p>Only copy your own results. Copying saves a summary for 90 days and leaves the guest copy here.</p>
         {local.map(entry => <div key={entry.slug} className="my-4 grid gap-2">

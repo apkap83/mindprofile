@@ -5,9 +5,11 @@ import { client } from "@/lib/components/auth-client";
 const titles = { login: "Sign in", register: "Create account", forgot: "Send reset link", reset: "Set new password" };
 type Mode = keyof typeof titles;
 
-export default function AccountForm({ google, email, token, failed, register }: {
-  google: boolean; email: boolean; token?: string; failed: boolean; register: boolean;
+export default function AccountForm({ google, email, token, failed, register, importGuest }: {
+  google: boolean; email: boolean; token?: string; failed: boolean; register: boolean; importGuest: boolean;
 }) {
+  const callbackURL = importGuest ? "/profile?intent=import" : "/";
+  const loginURL = importGuest ? "/login?intent=import" : "/login";
   const [mode, change] = useState<Mode>(token ? "reset" : register ? "register" : "login");
   const [message, notify] = useState(failed ? "That link or sign-in attempt failed. Try again." : "");
   const [busy, setBusy] = useState(false);
@@ -26,22 +28,22 @@ export default function AccountForm({ google, email, token, failed, register }: 
     notify("");
     try {
       if (mode === "forgot") {
-        const response = await client.requestPasswordReset({email, redirectTo: "/login"});
+        const response = await client.requestPasswordReset({email, redirectTo: loginURL});
         if (response.error) throw Error();
         notify("If this address has an account, check your inbox for a reset link.");
       } else if (mode === "reset" && token) {
         const response = await client.resetPassword({ token, newPassword: password });
         if (response.error) throw Error();
-        window.location.replace("/login");
+        window.location.replace(loginURL);
       } else if (mode === "register") {
-        const response = await client.signUp.email({ email, password, name: "Member", callbackURL: "/profile" });
+        const response = await client.signUp.email({ email, password, name: "Member", callbackURL });
         if (response.error) throw Error();
         notify("Check your email to verify your address. If you already have an account, sign in instead.");
       } else {
-        const response = await client.signIn.email({email, password});
+        const response = await client.signIn.email({email, password, callbackURL});
         if (response.error) {
           notify(response.error.code === "EMAIL_NOT_VERIFIED" ? "Check your inbox for a verification link." : "Couldn’t sign in. Check your details or reset your password.");
-        } else window.location.replace("/profile");
+        } else window.location.replace(callbackURL);
       }
     } catch { notify("Request failed. Check your details or request a fresh link."); }
     finally { setBusy(false); }
@@ -49,7 +51,7 @@ export default function AccountForm({ google, email, token, failed, register }: 
   async function social() {
     setBusy(true);
     try {
-      const response = await client.signIn.social({ provider: "google", callbackURL: "/profile", errorCallbackURL: "/login?error=google" });
+      const response = await client.signIn.social({ provider: "google", callbackURL, errorCallbackURL: importGuest ? "/login?intent=import&error=google" : "/login?error=google" });
       if (response.error) throw Error();
     } catch { notify("Couldn’t start Google sign-in. Please try again."); }
     finally { setBusy(false); }
