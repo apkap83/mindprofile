@@ -73,16 +73,18 @@ function TraitPlot({ scores, selected }: { scores: number[]; selected: number })
   }
   const polygon = (values: number[]) => values.map((n,i) => point(i,n).join(",")).join(" ");
   return (
-    <svg viewBox="0 0 250 250" className="mx-auto w-full max-w-64" aria-hidden="true">
+    <svg viewBox="-32 -4 314 252" className="mx-auto w-full max-w-96" aria-hidden="true">
       {[20,30,40,50].map(n => <polygon key={n} points={polygon(Array(5).fill(n))} fill="none" stroke={n===30 ? "#9183a8" : "#ffffff35"}/>)}
       <polygon points={polygon(scores)} fill="#d8b4fe33" stroke="#d8b4fe" strokeWidth="2"/>
       {scores.map((n,i) => {
         const [x,y] = point(i,n);
-        const [a,b] = point(i,56);
+        const [a,b] = point(i,50);
         return <g key={i}>
           <line x1="125" y1="125" x2={a} y2={b} stroke={i===selected ? "#ffd992" : "#ffffff30"}/>
           <circle cx={x} cy={y} r={i===selected ? 6 : 3} fill={i===selected ? "#ffd992" : "#e4d7ff"}/>
-          <text x={a} y={b+4} textAnchor="middle" fill="#fff" fontSize="12">{i+1}</text>
+          <text x={i === 0 ? 125 : i < 3 ? 277 : -27} y={b + (i < 2 || i === 4 ? -12 : 21)}
+            textAnchor={i === 0 ? "middle" : i < 3 ? "end" : "start"}
+            fill={i === selected ? "#ffd992" : "#e4d7ff"} fontSize="12">{factors[i][0]}</text>
         </g>;
       })}
     </svg>
@@ -94,7 +96,7 @@ function Radar({ scores }: { scores: number[] }) {
   return <div className="my-5 grid items-center gap-4 sm:grid-cols-2">
     <TraitPlot scores={scores} selected={selected}/>
     <div className="grid gap-1">
-      {factors.map(([name],i) => <button type="button" className="profile-btn" aria-pressed={i===selected} key={name} onClick={() => select(i)}>{i+1}. {name} · {scores[i]}</button>)}
+      {factors.map(([name],i) => <button type="button" className="profile-btn" aria-pressed={i===selected} key={name} onClick={() => select(i)}>{name} · {scores[i]}</button>)}
     </div>
     <div className="sm:col-span-2" aria-live="polite">
       <strong>{factors[selected][0]} · {scores[selected]}/50</strong>
@@ -206,7 +208,7 @@ function useResults() {
     finally { setBusy(false); }
   }
   const visible = !isPending && !sessionError && snapshot?.owner === owner ? snapshot : undefined;
-  return { owner, email: data?.user.email, busy, change, saved: visible?.rows, local: visible?.local,
+  return { owner, name: data?.user.name, email: data?.user.email, busy, change, saved: visible?.rows, local: visible?.local,
     message: sessionError ? "Unable to check your sign-in. Please refresh." : message };
 }
 
@@ -245,10 +247,10 @@ function FirstResult() {
       <figure className="rounded-3xl border border-purple-200/20 bg-linear-to-br from-[#252039] to-[#111d2b] p-5 text-center">
         <figcaption className="text-xs uppercase tracking-widest text-purple-200">Example profile</figcaption>
         <TraitPlot scores={[36, 44, 32, 39, 46]} selected={trait}/>
-        <div className="flex justify-center gap-2">
+        <div className="flex flex-wrap justify-center gap-2">
           {factors.map(([name], i) => <button key={name} type="button" aria-label={name}
             aria-pressed={i === trait} onClick={() => setTrait(i)}
-            className="size-9 rounded-full border border-white/20 text-sm aria-pressed:bg-[#ffd992] aria-pressed:text-slate-950">{i+1}</button>)}
+            className="min-h-9 px-3 rounded-full border border-white/20 text-sm aria-pressed:bg-[#ffd992] aria-pressed:text-slate-950">{name}</button>)}
         </div>
         <div aria-live="polite" className="mt-4">
           <strong>{factors[trait][0]}</strong>
@@ -256,7 +258,12 @@ function FirstResult() {
         </div>
       </figure>
     </section>
-    <section className="mt-10 border-t border-white/15 pt-7">
+    <ShortTests/>
+  </>;
+}
+
+function ShortTests() {
+  return <section className="mt-10 border-t border-white/15 pt-7">
       <p className="kicker">Shorter tests · 10 statements each</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         {facets.map(f => <a key={f.slug} href={"/assessments/" + f.slug}
@@ -265,12 +272,38 @@ function FirstResult() {
           <span className="mt-2 block text-sm leading-relaxed text-slate-300">{startingPoints[f.slug]}</span>
         </a>)}
       </div>
+    </section>;
+}
+
+function AccountOverview({ name, saved }: { name?: string; saved: Entry[] }) {
+  const displayName = name?.trim();
+  const assessments = saved.filter(row => row.scores).length;
+  return <>
+    <p className="kicker">My profile</p>
+    <h1 className="wrap-anywhere" style={{ fontSize: "clamp(40px, 5vw, 64px)" }}>
+      {displayName && displayName !== "Member" ? <>Welcome, <em>{displayName}</em></> : <>Your <em>results</em></>}
+    </h1>
+    <section aria-label="Saved results overview" className="rounded-3xl border border-purple-200/20 bg-linear-to-br from-[#252039] to-[#111d2b] p-6 sm:p-9">
+      {saved.length ? <>
+        <dl className="grid grid-cols-2 divide-x divide-white/15">
+          {([["Assessments", assessments], ["Quizzes", saved.length - assessments]] as const).map(([label, count]) =>
+            <div key={label} className="last:pl-6">
+              <dt className="text-sm text-slate-300">{label}</dt>
+              <dd className="mt-2 text-purple-200"><span className="text-4xl">{count}</span> saved</dd>
+            </div>)}
+        </dl>
+        <NextActivity current={saved[0]} saved={saved}/>
+      </> : <>
+        <h2 style={{ marginTop: 0 }}>No saved results yet</h2>
+        <p className="max-w-prose leading-relaxed text-slate-300">Start with the Big Five to see how you score across five personality traits. After the test, choose “Save to my account” to keep your chart here.</p>
+        <Link className="action" href="/assessments/big-five/start">Start the Big Five →</Link>
+      </>}
     </section>
   </>;
 }
 
 export default function Dashboard() {
-  const { owner, email, busy, change, saved, message, local } = useResults();
+  const { owner, name, email, busy, change, saved, message, local } = useResults();
   const [error, setError] = useState("");
   async function logout() {
     try {
@@ -283,11 +316,11 @@ export default function Dashboard() {
     <div role="status">{message || error}</div>
     {!saved && !message && <p role="status">Loading your profile…</p>}
     {saved && <>
-      {saved.length ? <>
+      {owner ? <AccountOverview name={name} saved={saved}/> : saved.length ? <>
         <p className="kicker">{saved.length} of {activities.length} saved</p>
         <h1>My <em>profile</em></h1>
         <NextActivity current={saved[0]} saved={saved}/>
-      </> : !(owner && local?.length) ? <FirstResult/> : <h1>My <em>profile</em></h1>}
+      </> : <FirstResult/>}
       {owner && !!local?.length && <details open={new URLSearchParams(window.location.search).get("intent") === "import"} className="my-6 rounded-xl border border-white/20 p-5">
         <summary className="cursor-pointer">Guest summaries on this device ({local.length})</summary>
         <p>Only copy your own results. Copying saves a summary for 90 days and leaves the guest copy here.</p>
@@ -300,7 +333,7 @@ export default function Dashboard() {
           <button disabled={busy} onClick={() => change(entry,true,true)}>Remove guest copy</button>
         </div>)}
       </details>}
-      {!saved.length && owner && !!local?.length && <NextActivity saved={saved}/>}
+      {owner && (saved.length ? <h2>Saved results</h2> : <ShortTests/>)}
       {saved.map(entry => {
         const activity = activities.find(a => a.slug === entry.slug)!;
         return <article className="daily-box mt-8" key={entry.slug}>
@@ -323,12 +356,13 @@ export default function Dashboard() {
         <p className="mt-3">Guest saves are visible to anyone using this browser profile. Clearing site data removes them.</p>
       </aside>}
     </>}
-    {owner && <aside className="mt-8 border-t border-white/15 pt-6 text-sm text-slate-300">
+    {owner && <aside aria-label="Account settings" className="mt-8 border-t border-white/15 pt-6 text-sm text-slate-300">
+      <p className="kicker mb-4">Account settings</p>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="break-all">{email}</span>
         <button className="profile-btn" onClick={logout}>Sign out</button>
       </div>
-      <p className="mt-3">Select “Save to my account” after a test to keep your latest summary for 90 days.</p>
+      <p className="mt-3">Your account keeps the latest summary for each test for 90 days from the day you save it.</p>
     </aside>}
   </>;
 }
