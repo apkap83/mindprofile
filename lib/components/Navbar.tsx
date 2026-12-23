@@ -5,8 +5,10 @@ import { client } from "./auth-client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export default function Navbar() {
+export default function Navbar({ hasSessionCookie }: { hasSessionCookie: boolean }) {
   const { data, isPending } = client.useSession();
+  // Cookie presence only guides the first paint. The session determines the final state.
+  const showSignIn = isPending ? !hasSessionCookie : !data;
   const path = usePathname();
   return (
     <header className="mast">
@@ -63,11 +65,10 @@ export default function Navbar() {
             </Link>
           );
         })}
-        {!data && (
+        {showSignIn && (
           <Link
             onNavigate={navigateToLogin}
             className="text-purple-200 font-bold"
-            style={{ visibility: isPending && path !== "/login" ? "hidden" : "visible" }}
             aria-current={path === "/login" ? "page" : undefined}
             href="/login"
           >

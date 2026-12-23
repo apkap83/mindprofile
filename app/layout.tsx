@@ -1,3 +1,5 @@
+import { headers } from "next/headers";
+import { getSessionCookie } from "better-auth/cookies";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -53,7 +55,7 @@ export default function RootLayout({
           />
         )}
         <a className="skip" href="#content">Skip to content</a>
-        <Navbar />
+        <Navbar hasSessionCookie={Boolean(getSessionCookie(await headers()))} />
         <SharingProvider enabled={sharingEnabled()}>
           <div id="content">{children}</div>
         </SharingProvider>
