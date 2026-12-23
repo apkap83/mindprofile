@@ -407,10 +407,10 @@ body { isolation: isolate }
   width:184px; padding:6px; background:#141b28; border:1px solid var(--rule);
   border-radius:14px; box-shadow:0 12px 32px #0006; font-size:15px;
 }
-.language-options button { width:100%; padding-inline:12px }
+.language-options button { width:100%; padding-inline:12px; justify-content:flex-start; text-align:left }
 .language-options button:hover, .language-options button:focus-visible,
 .language-options button[aria-pressed=true] { background:#d8c1f71a; color:var(--accent) }
-.language-options button span:last-child { margin-left:auto }
+.language-options button span + span { margin-left:auto }
 @media(min-width:931px) {
   .language-trigger::before { content:""; height:20px; border-left:1px solid var(--rule); margin-right:7px }
   .language-trigger { min-width:95px }
