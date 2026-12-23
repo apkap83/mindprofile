@@ -65,15 +65,14 @@ function NextActivity({ current, saved }: { current?: Summary; saved: Entry[] })
   </div> : <Link className="text-purple-200 underline" href="/guides">Explore the reading room →</Link>;
 }
 
-function Radar({ scores }: { scores: number[] }) {
-  const [selected, select] = useState(0);
+function TraitPlot({ scores, selected }: { scores: number[]; selected: number }) {
   function point(i: number, score: number) {
     const angle = 2 * Math.PI * i / 5;
     const r = (score - 10) * 2.5;
     return [125 + r * Math.sin(angle), 125 - r * Math.cos(angle)];
   }
   const polygon = (values: number[]) => values.map((n,i) => point(i,n).join(",")).join(" ");
-  return <div className="my-5 grid items-center gap-4 sm:grid-cols-2">
+  return (
     <svg viewBox="0 0 250 250" className="mx-auto w-full max-w-64" aria-hidden="true">
       {[20,30,40,50].map(n => <polygon key={n} points={polygon(Array(5).fill(n))} fill="none" stroke={n===30 ? "#9183a8" : "#ffffff35"}/>)}
       <polygon points={polygon(scores)} fill="#d8b4fe33" stroke="#d8b4fe" strokeWidth="2"/>
@@ -87,6 +86,13 @@ function Radar({ scores }: { scores: number[] }) {
         </g>;
       })}
     </svg>
+  );
+}
+
+function Radar({ scores }: { scores: number[] }) {
+  const [selected, select] = useState(0);
+  return <div className="my-5 grid items-center gap-4 sm:grid-cols-2">
+    <TraitPlot scores={scores} selected={selected}/>
     <div className="grid gap-1">
       {factors.map(([name],i) => <button type="button" className="profile-btn" aria-pressed={i===selected} key={name} onClick={() => select(i)}>{i+1}. {name} · {scores[i]}</button>)}
     </div>
@@ -220,6 +226,49 @@ export function ProfileActions(result: Summary) {
   </div>;
 }
 
+const startingPoints = {
+  assertiveness: "When do you speak up in a group?",
+  "self-efficacy": "How confident are you about finishing a difficult task?",
+  adventurousness: "How do you feel about breaking a familiar routine?",
+};
+
+function FirstResult() {
+  const [trait, setTrait] = useState(0);
+  return <>
+    <section className="grid items-center gap-8 md:grid-cols-[1.4fr_1fr]">
+      <div>
+        <p className="kicker">My profile</p>
+        <h1 style={{ fontSize: "clamp(42px, 5vw, 68px)" }}>Start with the <em>Big Five</em></h1>
+        <p className="text-lg leading-relaxed text-slate-300">Rate 50 statements about everyday life. See how your answers shape five traits, then save your chart here.</p>
+        <Link className="action" href="/assessments/big-five/start">Start the Big Five →</Link>
+      </div>
+      <figure className="rounded-3xl border border-purple-200/20 bg-linear-to-br from-[#252039] to-[#111d2b] p-5 text-center">
+        <figcaption className="text-xs uppercase tracking-widest text-purple-200">Example profile</figcaption>
+        <TraitPlot scores={[36, 44, 32, 39, 46]} selected={trait}/>
+        <div className="flex justify-center gap-2">
+          {factors.map(([name], i) => <button key={name} type="button" aria-label={name}
+            aria-pressed={i === trait} onClick={() => setTrait(i)}
+            className="size-9 rounded-full border border-white/20 text-sm aria-pressed:bg-[#ffd992] aria-pressed:text-slate-950">{i+1}</button>)}
+        </div>
+        <div aria-live="polite" className="mt-4">
+          <strong>{factors[trait][0]}</strong>
+          <p className="mt-1 min-h-20 text-sm leading-5 text-slate-300">{factors[trait][1]}</p>
+        </div>
+      </figure>
+    </section>
+    <section className="mt-10 border-t border-white/15 pt-7">
+      <p className="kicker">Shorter tests · 10 statements each</p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        {facets.map(f => <a key={f.slug} href={"/assessments/" + f.slug}
+          className="rounded-xl border border-white/15 bg-white/[.025] p-5 hover:border-purple-200/70 hover:bg-purple-200/5">
+          <span className="flex justify-between gap-1 font-medium text-purple-200">{f.name}<span aria-hidden="true">↗</span></span>
+          <span className="mt-2 block text-sm leading-relaxed text-slate-300">{startingPoints[f.slug]}</span>
+        </a>)}
+      </div>
+    </section>
+  </>;
+}
+
 export default function Dashboard() {
   const { owner, email, busy, change, saved, message, local } = useResults();
   const [error, setError] = useState("");
@@ -232,17 +281,13 @@ export default function Dashboard() {
   }
   return <>
     <div role="status">{message || error}</div>
-    {owner && <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <span className="break-all">{email}</span>
-      <button className="profile-btn" onClick={logout}>Sign out</button>
-    </div>}
+    {!saved && !message && <p role="status">Loading your profile…</p>}
     {saved && <>
-      <p className="kicker">{saved.length} of {activities.length} saved</p>
-      <h1>My <em>profile</em></h1>
-      {owner ? <p>Choose “Save to my account” after a test. Your latest summary for each activity is available across devices for 90 days from saving.</p> :
-        <><p>Guest results saved here are visible to anyone using this browser profile. Clearing site data removes them.</p>
-          <div className="my-6 flex flex-wrap items-center gap-6"><a className="action" href={saved.length ? "/login?intent=import" : "/login"}>Sign in →</a>
-          <a className="underline" href={saved.length ? "/login?mode=register&intent=import" : "/login?mode=register"}>Create account</a></div></>}
+      {saved.length ? <>
+        <p className="kicker">{saved.length} of {activities.length} saved</p>
+        <h1>My <em>profile</em></h1>
+        <NextActivity current={saved[0]} saved={saved}/>
+      </> : !(owner && local?.length) ? <FirstResult/> : <h1>My <em>profile</em></h1>}
       {owner && !!local?.length && <details open={new URLSearchParams(window.location.search).get("intent") === "import"} className="my-6 rounded-xl border border-white/20 p-5">
         <summary className="cursor-pointer">Guest summaries on this device ({local.length})</summary>
         <p>Only copy your own results. Copying saves a summary for 90 days and leaves the guest copy here.</p>
@@ -255,7 +300,7 @@ export default function Dashboard() {
           <button disabled={busy} onClick={() => change(entry,true,true)}>Remove guest copy</button>
         </div>)}
       </details>}
-      <NextActivity current={saved[0]} saved={saved}/>
+      {!saved.length && owner && !!local?.length && <NextActivity saved={saved}/>}
       {saved.map(entry => {
         const activity = activities.find(a => a.slug === entry.slug)!;
         return <article className="daily-box mt-8" key={entry.slug}>
@@ -269,6 +314,21 @@ export default function Dashboard() {
           </div>
         </article>;
       })}
+      {!owner && <aside className="mt-8 border-t border-white/15 pt-6 text-sm leading-relaxed text-slate-300">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <strong className="mr-auto text-base text-white">Keep results across devices</strong>
+          <a className="text-purple-200 underline" href={saved.length ? "/login?intent=import" : "/login"}>Sign in</a>
+          <a className="profile-btn" href={saved.length ? "/login?mode=register&intent=import" : "/login?mode=register"}>Create account</a>
+        </div>
+        <p className="mt-3">Guest saves are visible to anyone using this browser profile. Clearing site data removes them.</p>
+      </aside>}
     </>}
+    {owner && <aside className="mt-8 border-t border-white/15 pt-6 text-sm text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span className="break-all">{email}</span>
+        <button className="profile-btn" onClick={logout}>Sign out</button>
+      </div>
+      <p className="mt-3">Select “Save to my account” after a test to keep your latest summary for 90 days.</p>
+    </aside>}
   </>;
 }

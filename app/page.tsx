@@ -15,7 +15,7 @@ export default function Home() {
   const first = getQuiz("builder-or-dreamer");
   return (
     <main>
-      <section className="cover">
+      <section className="cover" style={{ position: "relative" }}>
         <Image src="/img/landing-background-image.webp" alt="" fill priority sizes="100vw" />
         <div className="wrap">
           <p className="kicker">Personality &amp; self-reflection</p>
