@@ -2,8 +2,6 @@ import { auth } from "@/app/api/auth/service";
 import { prisma } from "@/lib/db";
 import { quizzes } from "@/lib/components/catalog";
 import { facets } from "@/app/assessments/facets";
-import { sharingEnabled } from "../retention/config";
-import { cutoff } from "../retention/policy";
 
 async function results(request: Request) {
   const session = await auth()?.api.getSession({ headers: request.headers });
@@ -13,7 +11,7 @@ async function results(request: Request) {
   const headers = { "Cache-Control": "private, no-store" };
   if (request.method === "GET") {
     const rows = await prisma.savedResult.findMany({
-      where: { userId, savedAt: { gte: cutoff(new Date()) } },
+      where: { userId },
       select: { slug: true, label: true, scores: true, savedAt: true },
       orderBy: { savedAt: "desc" },
     });
@@ -34,7 +32,6 @@ async function results(request: Request) {
   if (request.method === "DELETE") {
     await prisma.savedResult.deleteMany({ where: { userId, slug } });
   } else {
-    if (process.env.VERCEL_ENV === "production" && !sharingEnabled()) return new Response(null, { status: 503 });
     if (count) {
       if (!Array.isArray(body.scores) || body.scores.length !== count ||
           !body.scores.every((n: number) => Number.isInteger(n) && n >= 10 && n <= 50)) return invalid();

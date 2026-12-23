@@ -1,3 +1,4 @@
+import SaveNotice from "@/lib/components/SaveNotice";
 import { Check } from "lucide-react";
 import { getQuiz } from "./catalog";
 
@@ -79,6 +80,7 @@ export default function ScaleForm({
         </div>
 
         <div className="mb-8 rounded-2xl border border-white/20 bg-white/10 p-6 text-center shadow-2xl backdrop-blur-xl">
+          {currentStep === 0 && <SaveNotice/>}
           <h1 tabIndex={-1}>{quiz.title}</h1>
           <p>{scale?.instruction ?? "Choose how much you agree with each statement based on a typical week."}</p>
         </div>

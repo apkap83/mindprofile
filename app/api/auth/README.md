@@ -12,4 +12,4 @@ Set these server-only variables in the deployment environment. Never commit thei
 
 Providers are enabled independently. Missing credentials disable that method. Redeploy after setting credentials. Check both email links and Google sign-in with test accounts on the final domain.
 
-Account saves replace the latest summary per user and activity. Guest saves remain local. The owner header guards against stale tabs and never grants access. The authenticated session determines ownership. The daily retention job removes summaries older than 90 days and cleans expired auth records. A user deletion cascades to associated sessions, linked accounts and saved summaries.
+Account saves replace the latest summary per user and activity. Guest saves remain local. The owner header guards against stale tabs and never grants access. The authenticated session determines ownership. Completed tests automatically save a summary until replacement, removal or account deletion. The daily retention job expires separately shared quiz submissions after 90 days and cleans expired auth records. A user deletion cascades to associated sessions, linked accounts and saved summaries.

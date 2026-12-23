@@ -3,7 +3,7 @@ import { navigateToProfile, privateNavigation } from "@/lib/components/AdSense";
 
 import { client } from "./auth-client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { displayLabel } from "./resultLabels";
 import { quizzes } from "./catalog";
 import { factors } from "@/app/assessments/big-five/instrument";
@@ -167,10 +167,15 @@ function Card({ result }: { result: Summary }) {
 async function remote(owner: string, method: "PUT" | "DELETE", summary: Summary) {
   const {slug, scores, label} = summary;
   const response = await fetch("/api/results", {
-    method, headers: { "Content-Type": "application/json", "X-Profile-Owner": owner },
+    method, keepalive: true, headers: { "Content-Type": "application/json", "X-Profile-Owner": owner },
     body: JSON.stringify({slug, scores, label}),
   });
   if (!response.ok) throw Error();
+}
+
+async function saveSummary(owner: string | undefined, result: Summary) {
+  if (owner) return remote(owner, "PUT", result);
+  localStorage.setItem(key(result.slug), JSON.stringify({ ...result, date: Date.now() }));
 }
 
 function useResults() {
@@ -217,31 +222,71 @@ function useResults() {
     setBusy(true);
     notify("");
     try {
-      if (owner && !localOnly) await remote(owner, remove ? "DELETE" : "PUT", result);
-      else if (remove) localStorage.removeItem(key(result.slug));
-      else localStorage.setItem(key(result.slug), JSON.stringify({...result, date: Date.now()}));
+      if (!remove) await saveSummary(owner, result);
+      else if (owner && !localOnly) await remote(owner, "DELETE", result);
+      else localStorage.removeItem(key(result.slug));
       update(v => v + 1);
       notify(remove ? "Summary removed." : owner ? "Saved to your account." : "Saved in this browser.");
     } catch { notify("Couldn’t confirm the change. Refresh and try again."); }
     finally { setBusy(false); }
   }
   const visible = !isPending && !sessionError && snapshot?.owner === owner ? snapshot : undefined;
-  return { owner, name: data?.user.name, email: data?.user.email, busy, change, saved: visible?.rows, local: visible?.local,
+  return { owner, isPending, sessionError, name: data?.user.name, email: data?.user.email, busy, change, saved: visible?.rows, local: visible?.local,
     message: sessionError ? "Unable to check your sign-in. Please refresh." : message };
 }
 
 export function ProfileActions(result: Summary) {
-  const { owner, busy, change, saved, message } = useResults();
+  // A new report starts a new save. Repainting the chart must not repeat it.
+  return <CompletedSummary key={JSON.stringify([result.slug, result.label, result.scores])} result={result}/>;
+}
+
+function CompletedSummary({ result }: { result: Summary }) {
+  const { owner, isPending, sessionError, saved } = useResults();
+  const [status, setStatus] = useState<"saving" | "saved" | "failed">("saving");
+  const [attempt, retry] = useState(0);
+  const started = useRef<{ owner?: string; attempt: number; task: Promise<void> } | null>(null);
+  const [destination, setDestination] = useState<string | null>();
+
+  useEffect(() => {
+    if (isPending || sessionError) return;
+    // Bind this completion to one identity, including across tab sign-in changes.
+    if (started.current && started.current.owner !== owner) return;
+    if (started.current?.attempt !== attempt) {
+      started.current = { owner, attempt, task: saveSummary(owner, result) };
+    }
+    let active = true;
+    function finish(state: "saved" | "failed") {
+      if (!active) return;
+      setDestination(owner ?? null);
+      setStatus(state);
+    }
+    started.current.task.then(() => finish("saved"), () => finish("failed"));
+    return () => { active = false; };
+  }, [isPending, sessionError, owner, result, attempt]);
+
+  const changed = destination !== undefined && destination !== (owner ?? null);
   return <div className="my-6 border-t border-white/15 pt-5 text-left">
     {result.scores?.length === 5 && <Radar scores={result.scores}/>}
+    <div role="status" className="mb-3 text-sm text-slate-300">
+      {sessionError ? "Unable to check your sign-in. Please refresh." :
+        isPending ? "Saving…" :
+        changed ? "Your sign-in changed. Check your profile." :
+        status === "failed" ? <>
+          Couldn’t save this result.{" "}
+          <button className="underline" type="button" onClick={() => {
+            setStatus("saving");
+            retry(n => n + 1);
+          }}>Retry save</button>
+        </> : status === "saving" ? "Saving…" :
+        owner ? "Saved to your account." : <>
+          Saved in this browser. Anyone using this browser profile can see it.{" "}
+          <LoginLink className="underline" hasResults>Sign in to copy it to your account</LoginLink>
+        </>}
+    </div>
     <div className="flex flex-wrap items-center gap-3">
-      <button type="button" className="profile-btn" disabled={!saved || busy} onClick={() => change(result)}>{saved?.some(r => r.slug === result.slug) ? "Replace saved summary" : owner ? "Save to my account" : "Save in this browser"}</button>
       <Card result={result}/>
       <Link href="/profile" className="text-purple-200 underline" onNavigate={navigateToProfile}>My profile →</Link>
     </div>
-    {saved && <small>{owner ? "Saving keeps your latest summary in your account for 90 days." :
-      <>Anyone using this browser profile can see local saves. Save here first, then <LoginLink className="underline" hasResults={!!saved.some(r => r.slug === result.slug)}>sign in</LoginLink> to copy the summary to your account.</>}</small>}
-    <div role="status">{message}</div>
     <NextActivity current={result} saved={saved ?? []}/>
   </div>;
 }
@@ -319,7 +364,7 @@ function AccountOverview({ name, saved }: { name?: string; saved?: Entry[] }) {
         <NextActivity current={saved[0]} saved={saved}/>
       </> : <>
         <h2 style={{ marginTop: 0 }}>No saved results yet</h2>
-        <p className="max-w-prose leading-relaxed text-slate-300">Start with the Big Five to see how you score across five personality traits. After the test, choose “Save to my account” to keep your chart here.</p>
+        <p className="max-w-prose leading-relaxed text-slate-300">Start with the Big Five to see how you score across five personality traits. Your chart will appear here automatically.</p>
         <Link className="action" href="/assessments/big-five/start">Start the Big Five →</Link>
       </>}
     </section>
@@ -358,7 +403,7 @@ export default function Dashboard() {
       </> : <FirstResult/>}
       {owner && !!local?.length && <details open={new URLSearchParams(window.location.search).get("intent") === "import"} className="my-6 rounded-xl border border-white/20 p-5">
         <summary className="cursor-pointer">Guest summaries on this device ({local.length})</summary>
-        <p>Only copy your own results. Copying saves a summary for 90 days and leaves the guest copy here.</p>
+        <p>Only copy your own results. The guest copy stays in this browser.</p>
         {local.map(entry => <div key={entry.slug} className="my-4 grid gap-2">
           <strong>{activities.find(a => a.slug === entry.slug)?.title} · {new Date(entry.date).toLocaleDateString()}</strong>
           <span>{displayLabel(entry.label) ?? entry.scores?.join(" · ")}</span>
@@ -397,7 +442,7 @@ export default function Dashboard() {
         <span className="break-all">{email}</span>
         <button className="profile-btn" onClick={logout}>Sign out</button>
       </div>
-      <p className="mt-3">Your account keeps the latest summary for each test for 90 days from the day you save it.</p>
+      <p className="mt-3">Your latest result for each test is saved automatically until you replace it or delete it.</p>
     </aside>}
   </>;
 }

@@ -31,12 +31,13 @@ export default function ShareResult({ submission, includesAnswers }: { submissio
   }
 
   return (
-    <div className="mt-6 border-t border-white/15 pt-5 text-sm">
+    <details className="mt-6 border-t border-white/15 pt-5 text-sm">
+      <summary className="cursor-pointer">Help improve this quiz (optional)</summary>
       <p>Optional · Help improve this quiz by sharing your {includesAnswers ? "answers, scores and result" : "score and result"} with MindProfile.io for 90 days. You can withdraw at any time. <Link href="/privacy-policy" target="_blank" rel="noreferrer">Privacy details</Link></p>
       <p role="status">{message} {receipt && <code className="break-all">{receipt}</code>}</p>
       <button type="button" className="mt-3 rounded-lg border border-white/30 px-4 py-2" disabled={busy || !submission} onClick={changeSharing}>
         {busy ? "Please wait…" : receipt ? "Withdraw and delete" : "I consent to sharing"}
       </button>
-    </div>
+    </details>
   );
 }

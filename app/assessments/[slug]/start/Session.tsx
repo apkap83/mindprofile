@@ -58,7 +58,7 @@ function Report({ facet, answers, labels, review, restart }: ReportProps & { fac
         <h2>A small experiment</h2>
         <p>{facet.practice}</p>
         <p>This reflection is written by MindProfile.io. <a href={source(facet.slug)} target="_blank" rel="noreferrer">Check the IPIP key</a>.</p>
-        <p>Leaving or reloading clears this report. Save a copy first if you want to keep it.</p>
+        <p>Your profile saves the summary. Print a copy to keep the full report.</p>
         <div className={styles.actions}>
           <button className="action" onClick={() => window.print()}>Print or save PDF</button>
           <button onClick={review}>Review answers</button>

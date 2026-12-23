@@ -1,5 +1,6 @@
 "use client";
 
+import SaveNotice from "@/lib/components/SaveNotice";
 import ResultSummary from "@/lib/components/ResultSummary";
 import ResultPrompt from "@/lib/components/ResultPrompt";
 import { useMemo, useState } from "react";
@@ -421,6 +422,7 @@ export default function BuilderOrDreamerQuizPage() {
           Builder or Dreamer?
         </p>
 
+        {currentQuestionIndex === 0 && <SaveNotice/>}
         <h1 className="mb-8 text-3xl font-bold leading-tight md:text-5xl">
           {currentQuestion.question}
         </h1>
