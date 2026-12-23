@@ -1,5 +1,6 @@
 "use client";
 
+import { client } from "./auth-client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { quizzes } from "./catalog";
@@ -141,62 +142,119 @@ function Card({ result }: { result: Summary }) {
   </div> : <button className="profile-btn" type="button" onClick={preview}>{error ? "Preview unavailable" : "Preview share card"}</button>;
 }
 
-export function ProfileActions(result: Summary) {
-  const [saved, setSaved] = useState<Entry[]>([]);
-  const [message, setMessage] = useState("");
+async function remote(owner: string, method: "PUT" | "DELETE", summary: Summary) {
+  const {slug, scores, label} = summary;
+  const response = await fetch("/api/results", {
+    method, headers: { "Content-Type": "application/json", "X-Profile-Owner": owner },
+    body: JSON.stringify({slug, scores, label}),
+  });
+  if (!response.ok) throw Error();
+}
+
+function useResults() {
+  const {data, isPending, error: sessionError} = client.useSession();
+  const owner = data?.user.id;
+  const [snapshot, setSnapshot] = useState<{owner?: string; rows: Entry[]; local: Entry[]}>();
+  const [message, notify] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [version, update] = useState(0);
   useEffect(() => {
-    function refresh() {
-      try { setSaved(read()); } catch { setMessage("Browser storage unavailable."); }
+    if (isPending || sessionError) return;
+    let active = true;
+    async function refresh() {
+      try {
+        let local: Entry[] = [];
+        try { local = read(); } catch { if (!owner) throw Error(); }
+        let rows = local;
+        if (owner) {
+          const response = await fetch("/api/results", { cache: "no-store", headers: { "X-Profile-Owner": owner } });
+          if (!response.ok) throw Error();
+          rows = await response.json();
+        }
+        if (active) setSnapshot({owner, rows, local});
+      } catch {
+        if (active) notify("Couldn’t load your results. Refresh to try again.");
+      }
     }
     refresh();
-  }, []);
-  function save() {
+    const reload = () => update(v => v + 1);
+    window.addEventListener("storage", reload);
+    window.addEventListener("pageshow", reload);
+    return () => {
+      active = false;
+      window.removeEventListener("storage", reload);
+      window.removeEventListener("pageshow", reload);
+    };
+  }, [owner, isPending, sessionError, version]);
+
+  async function change(result: Summary, remove = false, localOnly = false) {
+    setBusy(true);
+    notify("");
     try {
-      localStorage.setItem(key(result.slug), JSON.stringify({ ...result, date: Date.now() }));
-      setSaved(read());
-      setMessage("Summary saved in this browser.");
-    } catch { setMessage("Couldn’t save. Check your browser storage settings."); }
+      if (owner && !localOnly) await remote(owner, remove ? "DELETE" : "PUT", result);
+      else if (remove) localStorage.removeItem(key(result.slug));
+      else localStorage.setItem(key(result.slug), JSON.stringify({...result, date: Date.now()}));
+      update(v => v + 1);
+      notify(remove ? "Summary removed." : owner ? "Saved to your account." : "Saved in this browser.");
+    } catch { notify("Couldn’t confirm the change. Refresh and try again."); }
+    finally { setBusy(false); }
   }
+  const visible = !isPending && !sessionError && snapshot?.owner === owner ? snapshot : undefined;
+  return { owner, email: data?.user.email, busy, change, saved: visible?.rows, local: visible?.local,
+    message: sessionError ? "Unable to check your sign-in. Please refresh." : message };
+}
+
+export function ProfileActions(result: Summary) {
+  const { owner, busy, change, saved, message } = useResults();
   return <div className="my-6 border-t border-white/15 pt-5 text-left">
     {result.scores?.length === 5 && <Radar scores={result.scores}/>}
     <div className="flex flex-wrap items-center gap-3">
-      <button type="button" className="profile-btn" onClick={save}>{saved.some(r => r.slug === result.slug) ? "Replace saved summary" : "Save in this browser"}</button>
+      <button type="button" className="profile-btn" disabled={!saved || busy} onClick={() => change(result)}>{saved?.some(r => r.slug === result.slug) ? "Replace saved summary" : owner ? "Save to my account" : "Save in this browser"}</button>
       <Card result={result}/>
       <a href="/profile" className="text-purple-200 underline">My profile →</a>
     </div>
-    <small>Only the latest summary is kept. Anyone using this browser profile can see it.</small>
+    {saved && <small>{owner ? "Saving keeps your latest summary in your account for 90 days." :
+      <>Anyone using this browser profile can see local saves. Save here first, then <a className="underline" href="/login">sign in</a> to copy the summary to your account.</>}</small>}
     <div role="status">{message}</div>
-    <NextActivity current={result} saved={saved}/>
+    <NextActivity current={result} saved={saved ?? []}/>
   </div>;
 }
 
 export default function Dashboard() {
-  const [saved, setSaved] = useState<Entry[]>();
+  const { owner, email, busy, change, saved, message, local } = useResults();
   const [error, setError] = useState("");
-  useEffect(() => {
-    function refresh() {
-      try { setSaved(read()); } catch { setError("Browser storage is unavailable."); }
-    }
-    refresh();
-    window.addEventListener("storage", refresh);
-    window.addEventListener("pageshow", refresh);
-    return () => {
-      window.removeEventListener("storage", refresh);
-      window.removeEventListener("pageshow", refresh);
-    };
-  }, []);
-  function remove(slug: string) {
+  async function logout() {
     try {
-      localStorage.removeItem(key(slug));
-      setSaved(read());
-    } catch { setError("Couldn’t remove this summary."); }
+      const response = await client.signOut();
+      if (response.error) throw Error();
+      window.location.replace("/login");
+    } catch { setError("Sign out failed. Please try again."); }
   }
   return <>
-    <div role="alert">{error}</div>
+    <div role="status">{message || error}</div>
+    {owner && <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <span className="break-all">{email}</span>
+      <button className="profile-btn" onClick={logout}>Sign out</button>
+    </div>}
     {saved && <>
       <p className="kicker">{saved.length} of {activities.length} saved</p>
       <h1>My <em>profile</em></h1>
-      <p>{saved.length ? "Your latest saved summary for each activity appears here." : "Take a quiz or assessment, then choose “Save in this browser” to keep your result here."} Clearing site data removes these summaries. Anyone using this browser profile can see them.</p>
+      {owner ? <p>Choose “Save to my account” after a test. Your latest summary for each activity is available across devices for 90 days from saving.</p> :
+        <><p>Guest results saved here are visible to anyone using this browser profile. Clearing site data removes them.</p>
+          <div className="my-6 flex flex-wrap items-center gap-6"><a className="action" href="/login">Sign in →</a>
+          <a className="underline" href="/login?mode=register">Create account</a></div></>}
+      {owner && !!local?.length && <details className="my-6 rounded-xl border border-white/20 p-5">
+        <summary className="cursor-pointer">Guest summaries on this device ({local.length})</summary>
+        <p>Only copy your own results. Copying saves a summary for 90 days and leaves the guest copy here.</p>
+        {local.map(entry => <div key={entry.slug} className="my-4 grid gap-2">
+          <strong>{activities.find(a => a.slug === entry.slug)?.title} · {new Date(entry.date).toLocaleDateString()}</strong>
+          <span>{entry.label ?? entry.scores?.join(" · ")}</span>
+          <button className="profile-btn" disabled={busy} onClick={() => change(entry)}>
+            {saved.some(r => r.slug === entry.slug) ? "Replace account summary with this copy" : "Copy to my account"}
+          </button>
+          <button disabled={busy} onClick={() => change(entry,true,true)}>Remove guest copy</button>
+        </div>)}
+      </details>}
       <NextActivity current={saved[0]} saved={saved}/>
       {saved.map(entry => {
         const activity = activities.find(a => a.slug === entry.slug)!;
@@ -207,7 +265,7 @@ export default function Dashboard() {
           <div className="mt-5 flex flex-wrap items-center gap-5">
             <Card key={entry.date} result={entry}/>
             <a href={activity.href}>Take again →</a>
-            <button type="button" className="underline" onClick={() => remove(entry.slug)}>Remove</button>
+            <button type="button" className="underline" disabled={busy} onClick={() => change(entry,true)}>Remove</button>
           </div>
         </article>;
       })}

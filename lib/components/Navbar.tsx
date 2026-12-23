@@ -1,9 +1,11 @@
 "use client";
 
+import { client } from "./auth-client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function Navbar() {
+  const {data, isPending} = client.useSession();
   const path = usePathname();
   return (
     <header className="mast">
@@ -21,6 +23,7 @@ export default function Navbar() {
           if (label === "Profile") return <a key={href} href={href} aria-current={path === href ? "page" : undefined}>{label}</a>;
           return <Link key={href} href={href} aria-current={path === href ? "page" : path.startsWith(href + "/") ? "location" : undefined}>{label}</Link>;
         })}
+        {!isPending && !data && <a className="text-purple-200" aria-current={path === "/login" ? "page" : undefined} href="/login">Sign in</a>}
       </nav>
     </header>
   );
