@@ -1,5 +1,6 @@
 "use client";
 
+import { needsPrivateNavigation } from "./AdSense";
 import { client } from "./auth-client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -45,20 +46,16 @@ export default function Navbar() {
         ].map((label) => {
           const href =
             label === "Quizzes" ? "/quiz" : "/" + label.toLowerCase();
-          if (label === "Profile")
-            return (
-              <a
-                key={href}
-                href={href}
-                aria-current={path === href ? "page" : undefined}
-              >
-                {label}
-              </a>
-            );
           return (
             <Link
               key={href}
               href={href}
+              onNavigate={(event) => {
+                if (href === "/profile" && needsPrivateNavigation()) {
+                  event.preventDefault();
+                  window.location.assign(href);
+                }
+              }}
               aria-current={
                 path === href
                   ? "page"
@@ -71,9 +68,10 @@ export default function Navbar() {
             </Link>
           );
         })}
-        {!isPending && !data && (
+        {!data && (
           <a
             className="text-purple-200 font-bold"
+            style={{ visibility: isPending ? "hidden" : "visible" }}
             aria-current={path === "/login" ? "page" : undefined}
             href="/login"
           >

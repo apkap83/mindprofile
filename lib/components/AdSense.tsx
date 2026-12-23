@@ -11,6 +11,13 @@ type PrivacyWindow = Window & { sp?: PrivacyManager };
 const manager = () => (window as PrivacyWindow).sp;
 const optOutKey = "mindprofile:optional-off";
 
+// Tracking scripts remain active until the document is replaced.
+let trackingStarted = false;
+
+export function needsPrivateNavigation() {
+  return trackingStarted;
+}
+
 function clearTrackingCookies() {
   const names = document.cookie.split(";").map(c => c.trim().split("=")[0]);
   for (const name of names.filter(n => /^(_ga($|_)|_gid$|_gat|_gcl_|__gads$|__gpi$|__eoi$)/.test(n))) {
@@ -46,6 +53,7 @@ export default function PrivacyControls({ publisher }: { publisher: string }) {
         window.location.reload();
         return;
       }
+      if (next.google || next.vercel || next.ads) trackingStarted = true;
       active = next;
       setConsent(next);
     }
