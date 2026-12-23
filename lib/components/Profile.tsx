@@ -1,5 +1,5 @@
 "use client";
-import { navigateToProfile } from "@/lib/components/AdSense";
+import { navigateToProfile, privateNavigation } from "@/lib/components/AdSense";
 
 import { client } from "./auth-client";
 import Link from "next/link";
@@ -16,6 +16,15 @@ const activities = [
 type Summary = { slug: string; label?: string; scores?: number[] };
 type Entry = Summary & { date: number };
 const key = (slug: string) => "mindprofile:summary:v1:" + slug;
+
+function LoginLink({ register, hasResults, className, children }: {
+  register?: boolean; hasResults: boolean; className: string; children: string;
+}) {
+  const href = register
+    ? hasResults ? "/login?mode=register&intent=import" : "/login?mode=register"
+    : hasResults ? "/login?intent=import" : "/login";
+  return <Link className={className} href={href} onNavigate={privateNavigation(href)}>{children}</Link>;
+}
 
 function read() {
   const list: Entry[] = [];
@@ -227,7 +236,7 @@ export function ProfileActions(result: Summary) {
       <Link href="/profile" className="text-purple-200 underline" onNavigate={navigateToProfile}>My profile →</Link>
     </div>
     {saved && <small>{owner ? "Saving keeps your latest summary in your account for 90 days." :
-      <>Anyone using this browser profile can see local saves. Save here first, then <a className="underline" href={saved.some(r => r.slug === result.slug) ? "/login?intent=import" : "/login"}>sign in</a> to copy the summary to your account.</>}</small>}
+      <>Anyone using this browser profile can see local saves. Save here first, then <LoginLink className="underline" hasResults={!!saved.some(r => r.slug === result.slug)}>sign in</LoginLink> to copy the summary to your account.</>}</small>}
     <div role="status">{message}</div>
     <NextActivity current={result} saved={saved ?? []}/>
   </div>;
@@ -366,8 +375,8 @@ export default function Dashboard() {
       {!owner && <aside className="mt-8 border-t border-white/15 pt-6 text-sm leading-relaxed text-slate-300">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <strong className="mr-auto text-base text-white">Keep results across devices</strong>
-          <a className="text-purple-200 underline" href={saved.length ? "/login?intent=import" : "/login"}>Sign in</a>
-          <a className="profile-btn" href={saved.length ? "/login?mode=register&intent=import" : "/login?mode=register"}>Create account</a>
+          <LoginLink className="text-purple-200 underline" hasResults={!!saved.length}>Sign in</LoginLink>
+          <LoginLink className="profile-btn" hasResults={!!saved.length} register>Create account</LoginLink>
         </div>
         <p className="mt-3">Guest saves are visible to anyone using this browser profile. Clearing site data removes them.</p>
       </aside>}

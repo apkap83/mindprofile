@@ -14,14 +14,20 @@ const optOutKey = "mindprofile:optional-off";
 // Tracking scripts remain active until the document is replaced.
 let trackingStarted = false;
 
-export function navigateToProfile(event: { preventDefault(): void }) {
-  if (window.location.pathname === "/profile") {
-    event.preventDefault();
-  } else if (trackingStarted) {
-    event.preventDefault();
-    window.location.assign("/profile");
-  }
+function privateNavigation(href: string) {
+  return (event: { preventDefault(): void }) => {
+    if (window.location.pathname + window.location.search === href) {
+      event.preventDefault();
+    } else if (trackingStarted) {
+      event.preventDefault();
+      window.location.assign(href);
+    }
+  };
 }
+
+export const navigateToProfile = privateNavigation("/profile");
+export const navigateToLogin = privateNavigation("/login");
+export { privateNavigation };
 
 function clearTrackingCookies() {
   const names = document.cookie.split(";").map(c => c.trim().split("=")[0]);

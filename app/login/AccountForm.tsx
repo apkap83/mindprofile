@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { navigateToProfile } from "@/lib/components/AdSense";
 import { useState, type FormEvent } from "react";
@@ -15,6 +16,7 @@ export default function AccountForm({ google, email, token, failed, register, im
   const [mode, change] = useState<Mode>(token ? "reset" : register ? "register" : "login");
   const [message, notify] = useState(failed ? "That link or sign-in attempt failed. Try again." : "");
   const [busy, setBusy] = useState(false);
+  const router = useRouter();
   const account = client.useSession();
   const regular = mode === "login" || mode === "register";
   function switchTo(next: Mode) {
@@ -23,6 +25,7 @@ export default function AccountForm({ google, email, token, failed, register, im
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    let leaving = false;
     const form = new FormData(event.currentTarget);
     const email = String(form.get("email")).trim();
     const password = String(form.get("password"));
@@ -42,13 +45,16 @@ export default function AccountForm({ google, email, token, failed, register, im
         if (response.error) throw Error();
         notify("Check your email to verify your address. If you already have an account, sign in instead.");
       } else {
-        const response = await client.signIn.email({email, password, callbackURL});
+        const response = await client.signIn.email({email, password});
         if (response.error) {
           notify(response.error.code === "EMAIL_NOT_VERIFIED" ? "Check your inbox for a verification link." : "Couldn’t sign in. Check your details or reset your password.");
-        } else window.location.replace(callbackURL);
+        } else {
+          router.replace(callbackURL);
+          leaving = true;
+        }
       }
     } catch { notify("Request failed. Check your details or request a fresh link."); }
-    finally { setBusy(false); }
+    finally { if (!leaving) setBusy(false); }
   }
   async function social() {
     setBusy(true);
@@ -58,7 +64,7 @@ export default function AccountForm({ google, email, token, failed, register, im
     } catch { notify("Couldn’t start Google sign-in. Please try again."); }
     finally { setBusy(false); }
   }
-  if (account.data && !token) return <><h1>Your account</h1><Link className="action" href="/profile" onNavigate={navigateToProfile}>Open my profile →</Link></>;
+  if (account.data && !token && !busy) return <><h1>Your account</h1><Link className="action" href="/profile" onNavigate={navigateToProfile}>Open my profile →</Link></>;
   return <div className="daily-box">
     <p className="kicker">MindProfile.io</p>
     <h1 className="my-5 text-4xl">{titles[mode]}</h1>

@@ -1,6 +1,6 @@
 "use client";
 
-import { navigateToProfile } from "./AdSense";
+import { navigateToLogin, navigateToProfile } from "./AdSense";
 import { client } from "./auth-client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -64,14 +64,15 @@ export default function Navbar() {
           );
         })}
         {!data && (
-          <a
+          <Link
+            onNavigate={navigateToLogin}
             className="text-purple-200 font-bold"
-            style={{ visibility: isPending ? "hidden" : "visible" }}
+            style={{ visibility: isPending && path !== "/login" ? "hidden" : "visible" }}
             aria-current={path === "/login" ? "page" : undefined}
             href="/login"
           >
             Sign in
-          </a>
+          </Link>
         )}
       </nav>
     </header>
