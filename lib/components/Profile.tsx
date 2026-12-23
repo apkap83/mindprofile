@@ -75,7 +75,9 @@ function NextActivity({ current, saved }: { current?: Summary; saved: Entry[] })
   </div> : <Link className="text-purple-200 underline" href="/guides">Explore the reading room →</Link>;
 }
 
-function TraitPlot({ scores, selected }: { scores: number[]; selected: number }) {
+const traitColors = ["#ffda96", "#88e0cf", "#a6caff", "#d4b0ff", "#ffb5cc"];
+
+function TraitPlot({ scores, selected, preview = false }: { scores: number[]; selected: number; preview?: boolean }) {
   function point(i: number, score: number) {
     const angle = 2 * Math.PI * i / 5;
     const r = (score - 10) * 2.5;
@@ -83,18 +85,19 @@ function TraitPlot({ scores, selected }: { scores: number[]; selected: number })
   }
   const polygon = (values: number[]) => values.map((n,i) => point(i,n).join(",")).join(" ");
   return (
-    <svg viewBox="-32 -4 314 252" className="mx-auto w-full max-w-96" aria-hidden="true">
+    <svg viewBox={preview ? "20 15 210 202" : "-32 -4 314 252"} className="mx-auto w-full max-w-96" aria-hidden="true">
       {[20,30,40,50].map(n => <polygon key={n} points={polygon(Array(5).fill(n))} fill="none" stroke={n===30 ? "#9183a8" : "#ffffff35"}/>)}
       <polygon points={polygon(scores)} fill="#d8b4fe33" stroke="#d8b4fe" strokeWidth="2"/>
       {scores.map((n,i) => {
         const [x,y] = point(i,n);
         const [a,b] = point(i,50);
+        const color = preview ? traitColors[i] : i === selected ? "#ffd992" : "#e4d7ff";
         return <g key={i}>
-          <line x1="125" y1="125" x2={a} y2={b} stroke={i===selected ? "#ffd992" : "#ffffff30"}/>
-          <circle cx={x} cy={y} r={i===selected ? 6 : 3} fill={i===selected ? "#ffd992" : "#e4d7ff"}/>
-          <text x={i === 0 ? 125 : i < 3 ? 277 : -27} y={b + (i < 2 || i === 4 ? -12 : 21)}
+          <line x1="125" y1="125" x2={a} y2={b} stroke={i===selected ? color : "#ffffff30"}/>
+          <circle cx={x} cy={y} r={i===selected ? 6 : 3} fill={color}/>
+          {!preview && <text x={i === 0 ? 125 : i < 3 ? 277 : -27} y={b + (i < 2 || i === 4 ? -12 : 21)}
             textAnchor={i === 0 ? "middle" : i < 3 ? "end" : "start"}
-            fill={i === selected ? "#ffd992" : "#e4d7ff"} fontSize="12">{factors[i][0]}</text>
+            fill={i === selected ? "#ffd992" : "#e4d7ff"} fontSize="12">{factors[i][0]}</text>}
         </g>;
       })}
     </svg>
@@ -251,24 +254,30 @@ const startingPoints = {
 function FirstResult() {
   const [trait, setTrait] = useState(0);
   return <>
-    <section className="grid items-center gap-8 md:grid-cols-[1.4fr_1fr]">
+    <section className="guest-preview grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <div>
-        <p className="kicker">My profile</p>
-        <h1 style={{ fontSize: "clamp(42px, 5vw, 68px)" }}>Start with the <em>Big Five</em></h1>
-        <p className="text-lg leading-relaxed text-slate-300">Rate 50 statements about everyday life. See how your answers shape five traits, then save your chart here.</p>
-        <Link className="action" href="/assessments/big-five/start">Start the Big Five →</Link>
-      </div>
-      <figure className="rounded-3xl border border-purple-200/20 bg-linear-to-br from-[#252039] to-[#111d2b] p-5 text-center">
-        <figcaption className="text-xs uppercase tracking-widest text-purple-200">Example profile</figcaption>
-        <TraitPlot scores={[36, 44, 32, 39, 46]} selected={trait}/>
-        <div className="flex flex-wrap justify-center gap-2">
-          {factors.map(([name], i) => <button key={name} type="button" aria-label={name}
-            aria-pressed={i === trait} onClick={() => setTrait(i)}
-            className="min-h-9 px-3 rounded-full border border-white/20 text-sm aria-pressed:bg-[#ffd992] aria-pressed:text-slate-950">{name}</button>)}
+        <p className="kicker">My profile · Big Five</p>
+        <h1>Discover your <em>personality</em></h1>
+        <p className="max-w-md text-lg leading-relaxed text-slate-300">Rate 50 statements about everyday life to see your five personality traits mapped on a chart.</p>
+        <Link className="action" href="/assessments/big-five/start">Take the free assessment →</Link>
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-purple-200">
+          <LoginLink className="underline underline-offset-4" hasResults={false}>Sign in to view your results</LoginLink>
+          <LoginLink className="underline underline-offset-4" hasResults={false} register>Create account</LoginLink>
         </div>
-        <div aria-live="polite" className="mt-4">
-          <strong>{factors[trait][0]}</strong>
-          <p className="mt-1 min-h-20 text-sm leading-5 text-slate-300">{factors[trait][1]}</p>
+      </div>
+      <figure className="w-full max-w-xl justify-self-center rounded-3xl border border-purple-200/20 bg-linear-to-br from-[#252039] to-[#111d2b] p-4 text-center sm:p-6">
+        <figcaption className="text-xs uppercase tracking-widest text-purple-200">Example profile</figcaption>
+        <div className="trait-picker" role="group" aria-label="Select a trait to explore">
+          <TraitPlot scores={[36, 44, 32, 39, 46]} selected={trait} preview/>
+          {factors.map(([name], i) => <button key={name} type="button"
+            aria-pressed={i === trait} onClick={() => setTrait(i)}
+            style={{ color: traitColors[i] }}>
+            <span aria-hidden="true">● </span>{name}
+          </button>)}
+        </div>
+        <div aria-live="polite" className="border-t border-white/15 pt-4">
+          <strong style={{ color: traitColors[trait] }}>{factors[trait][0]}</strong>
+          <p className="mt-1 min-h-16 text-sm leading-5 text-slate-300">{factors[trait][1]}</p>
         </div>
       </figure>
     </section>
@@ -373,11 +382,11 @@ export default function Dashboard() {
         </article>;
       })}
       {!owner && <aside className="mt-8 border-t border-white/15 pt-6 text-sm leading-relaxed text-slate-300">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        {!!saved.length && <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <strong className="mr-auto text-base text-white">Keep results across devices</strong>
           <LoginLink className="text-purple-200 underline" hasResults={!!saved.length}>Sign in</LoginLink>
           <LoginLink className="profile-btn" hasResults={!!saved.length} register>Create account</LoginLink>
-        </div>
+        </div>}
         <p className="mt-3">Guest saves are visible to anyone using this browser profile. Clearing site data removes them.</p>
       </aside>}
     </>}
