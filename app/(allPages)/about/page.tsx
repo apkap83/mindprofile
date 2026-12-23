@@ -1,3 +1,4 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -5,13 +6,14 @@ import { ArrowRight } from "lucide-react";
 
 export const metadata = {
   alternates: alternates("/about"),
-  title: "About our quizzes | MindProfile.io",
-  description: "Learn how MindProfile.io quizzes are scored, what the results mean and how we use research in our guides.",
+  title: "How Our Personality Quizzes Work | MindProfile.io",
+  description: "Learn who creates MindProfile.io quizzes, how we score answers and what you can learn from a result.",
 };
 
 export default function AboutPage() {
   return (
     <main className="wrap reading">
+      <SearchData page={metadata} />
       <p className="kicker">About MindProfile.io</p>
       <h1>A closer look at <em>everyday choices.</em></h1>
       <p className="intro">You might take charge in a meeting and hesitate over a personal decision. Both can be true. Our quizzes give you a way to explore what changes from one situation to the next.</p>

@@ -1,3 +1,4 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 import ContentTextSection from "@/lib/components/ContentTextSection";
@@ -5,14 +6,14 @@ import ContentCardGrid from "@/lib/components/ContentCardGrid";
 
 export const metadata = {
   alternates: alternates("/quiz/emotional-patterns/are-you-emotionally-reactive"),
-  title: "Are You Emotionally Reactive? Signs, Patterns & Growth | MindProfile.io",
-  description:
-    "Learn what emotional reactivity means, why some people react strongly, common signs, hidden strengths, challenges, and healthier ways to respond.",
+  title: "Emotional Reactivity Quiz: How Do You Respond? | MindProfile.io",
+  description: "Explore what happens between an unexpected comment and your reply. Reflect on the intensity and timing of your emotional reactions.",
 };
 
 export default function AreYouEmotionallyReactivePage() {
   return (
     <main className="essay wrap">
+      <SearchData page={metadata} />
       <div className="mx-auto max-w-5xl">
         <QuizLandingHero slug="are-you-emotionally-reactive" />
 

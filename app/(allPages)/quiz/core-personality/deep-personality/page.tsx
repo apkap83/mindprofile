@@ -1,3 +1,4 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 import ContentTextSection from "@/lib/components/ContentTextSection";
@@ -5,13 +6,14 @@ import ContentCardGrid from "@/lib/components/ContentCardGrid";
 
 export const metadata = {
   alternates: alternates("/quiz/core-personality/deep-personality"),
-  title: "Deep Personality Scan | MindProfile.io",
-  description: "Reflect on five personality traits through 50 statements about everyday situations.",
+  title: "Personality Quiz on Five Everyday Traits | MindProfile.io",
+  description: "Explore social energy, discipline, openness, empathy and emotional sensitivity in 50 statements. Compare this exploratory quiz with the IPIP Big Five.",
 };
 
 export default function DeepPersonalityPage() {
   return (
     <main className="essay wrap">
+      <SearchData page={metadata} />
       <div className="mx-auto max-w-5xl">
         <QuizLandingHero slug="deep-personality" />
         <ContentTextSection

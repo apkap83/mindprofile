@@ -1,17 +1,17 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
   alternates: alternates("/quiz/relationships-and-social-energy/introvert-extrovert-or-ambivert"),
-  title:
-    "Introvert, Extrovert, or Ambivert? Social Energy Explained | MindProfile.io",
-  description:
-    "Discover the differences between introverts, extroverts, and ambiverts. Learn how social energy, solitude, communication, and relationships shape your personality.",
+  title: "Introvert, Extrovert or Ambivert? Free Quiz | MindProfile.io",
+  description: "How do you feel after a busy gathering? Explore your preferences for conversation, time alone and meeting new people.",
 };
 
 export default function IntrovertExtrovertAmbivertPage() {
   return (
     <main className="essay wrap">
+      <SearchData page={metadata} />
       <div className="mx-auto max-w-5xl">
         <QuizLandingHero slug="introvert-extrovert-or-ambivert" />
 

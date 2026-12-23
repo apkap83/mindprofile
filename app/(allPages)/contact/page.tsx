@@ -1,14 +1,16 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import config from "@/lib/config";
 export const metadata = {
   alternates: alternates("/contact"),
-  title: "Contact | MindProfile.io",
-  description: "Send feedback about a quiz or ask about MindProfile.io. All tests are free and we do not process subscriptions.",
+  title: "Contact MindProfile | MindProfile.io",
+  description: "Ask a question about a test, report a problem or suggest a correction to the MindProfile.io team.",
 };
 
 export default function ContactPage() {
   return (
     <main className="relative min-h-screen overflow-hidden px-6 py-20 text-white">
+      <SearchData page={metadata} />
       <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px]" />
 
       <section className="relative z-10 mx-auto max-w-4xl rounded-3xl border border-white/20 bg-white/10 p-10 shadow-2xl backdrop-blur-xl">

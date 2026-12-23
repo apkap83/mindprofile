@@ -32,6 +32,7 @@ const publisher = "ca-pub-5898197140093966";
 export async function generateMetadata(): Promise<Metadata> {
   const locale = localeOf((await headers()).get("x-mp-locale"));
   return {
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
     metadataBase: new URL("https://mindprofile.io"),
     title: "MindProfile.io | " + copy(locale, "Free personality quizzes"),
     description:

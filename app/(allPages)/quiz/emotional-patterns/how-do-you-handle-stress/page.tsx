@@ -1,16 +1,17 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
   alternates: alternates("/quiz/emotional-patterns/how-do-you-handle-stress"),
-  title: "How Do You Handle Stress? Emotional Patterns Explained | MindProfile.io",
-  description:
-    "Explore how different people handle stress, pressure, conflict, uncertainty, and emotional overload. Learn your stress response style and how to manage it better.",
+  title: "How Do You Handle Stress? Coping Style Quiz | MindProfile.io",
+  description: "What do you do first when pressure builds? Explore your habits around problem solving, overthinking, expressing feelings and stepping away.",
 };
 
 export default function HowDoYouHandleStressPage() {
   return (
     <main className="essay wrap">
+      <SearchData page={metadata} />
       <div className="mx-auto max-w-5xl">
         <QuizLandingHero slug="how-do-you-handle-stress" />
 

@@ -1,7 +1,7 @@
 import { alternates } from "@/lib/i18n/locale";
 import { facets } from "./assessments/facets";
 import { quizzes } from "@/lib/components/catalog";
-import { guides } from "./guides/data";
+import { allGuides } from "./guides/data";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/", "/science", "/assessments", "/assessments/big-five", "/quiz", "/guides", "/editorial-policy", "/about", "/contact", "/privacy-policy", "/terms-of-service",
     ...facets.map(f => "/assessments/" + f.slug),
     ...quizzes.map(q => q.href),
-    ...guides.map(g => "/guides/" + g.slug),
+    ...allGuides.map(g => "/guides/" + g.slug),
   ];
   return paths.flatMap(path => {
     const { languages } = alternates(path);

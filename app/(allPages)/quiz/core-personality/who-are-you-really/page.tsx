@@ -1,3 +1,4 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 import QuizInfoCards from "@/lib/components/QuizInfoCards";
@@ -6,14 +7,14 @@ import ContentTextSection from "@/lib/components/ContentTextSection";
 
 export const metadata = {
   alternates: alternates("/quiz/core-personality/who-are-you-really"),
-  title: "Who Are You Really? Personality Test | MindProfile.io",
-  description:
-    "Discover the hidden patterns behind your personality. Take our free personality assessment and uncover whether you are a Free Spirit, Emotional Navigator, Deep Thinker, or Builder.",
+  title: "Who Are You Really? A 20-Question Personality Quiz | MindProfile.io",
+  description: "Explore how intuition, analysis, emotions and action shape your choices in 20 everyday situations. Read your profile for free.",
 };
 
 export default function WhoAreYouReallyLandingPage() {
   return (
     <main className="essay wrap">
+      <SearchData page={metadata} />
       <div className="mx-auto max-w-5xl">
         <QuizLandingHero slug="who-are-you-really" />
 

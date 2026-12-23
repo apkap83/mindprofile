@@ -1,17 +1,19 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { facets } from "./facets";
 
 export const metadata = {
-  title: "Free IPIP personality assessments | MindProfile.io",
-  description: "Choose the 50-item Big Five questionnaire or explore assertiveness, self-efficacy or adventurousness in ten statements.",
+  title: "IPIP Personality Tests and Short Scales | MindProfile.io",
+  description: "Choose the 50-item Big Five questionnaire or try a 10-item test of assertiveness, self-efficacy or adventurousness.",
   alternates: alternates("/assessments"),
 };
 
 export default function Assessments() {
   return (
     <main className="wrap library" data-art="core-personality">
+      <SearchData page={metadata} />
       <p className="kicker">International Personality Item Pool</p>
       <h1>Personality <em>assessments</em></h1>
       <p className="intro">Start with a broad profile or look closely at one tendency. Each assessment is free and scored in your browser.</p>

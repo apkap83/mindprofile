@@ -1,23 +1,29 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import { Marginalia } from "../Marginalia";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getQuiz, topics } from "@/lib/components/catalog";
-import { guides } from "../data";
+import { bigFiveGuides } from "../bigFive";
+import { guides, allGuides } from "../data";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return guides.map(({ slug }) => ({ slug }));
+  return allGuides.map(({ slug }) => ({ slug }));
 }
 
 async function findGuide({ params }: Props) {
   const { slug } = await params;
-  return guides.find(g => g.slug === slug) ?? notFound();
+  return allGuides.find(g => g.slug === slug) ?? notFound();
 }
 
 export async function generateMetadata(props: Props) {
   const guide = await findGuide(props);
+  return pageInfo(guide);
+}
+
+function pageInfo(guide: Awaited<ReturnType<typeof findGuide>>) {
   return {
     title: guide.title + " | MindProfile.io",
     description: guide.intro,
@@ -29,10 +35,13 @@ export default async function Guide(props: Props) {
   const guide = await findGuide(props);
   const words = [guide.intro, ...guide.sections.flat()].join(" ").trim().split(/\s+/).length;
   const minutes = Math.ceil(words / 210);
-  const quiz = getQuiz(guide.quiz);
-  const related = guides.filter(g => g !== guide && getQuiz(g.quiz).topic === quiz.topic);
+  const quiz = guide.quiz ? getQuiz(guide.quiz) : null;
+  const related = quiz
+    ? guides.filter(g => g !== guide && getQuiz(g.quiz).topic === quiz.topic)
+    : bigFiveGuides.filter(g => g !== guide);
   return (
-    <main className="wrap reading guide" data-art={topics[quiz.topic].id}>
+    <main className="wrap reading guide" data-art={topics[quiz?.topic ?? 0].id}>
+      <SearchData page={pageInfo(guide)} />
       <Link href="/guides" className="kicker">All guides</Link>
       <h1>{guide.title}</h1>
       <p className="intro">{guide.intro}</p>
@@ -47,9 +56,16 @@ export default async function Guide(props: Props) {
       <aside className="reflect">
         <p className="kicker">Research behind this guide</p>
         <a className="block my-4 underline underline-offset-4" href={guide.url}>{guide.source}</a>
-        <small>The scenarios and exercises are illustrative. The study did not evaluate our quiz.</small>
+        {quiz ? <small>The scenarios and exercises are illustrative. The study did not evaluate our quiz.</small> : <small>These examples illustrate the scale. Individual scores have no diagnostic use.</small>}
       </aside>
-      <Link className="action" href={quiz.href}>Related quiz · {quiz.title}</Link>
+      {quiz ? (
+        <Link className="action" href={quiz.href}>Related quiz · {quiz.title}</Link>
+      ) : (
+        <Link className="action" href="/assessments/big-five">Take the Big Five test →</Link>
+      )}
+      {guide.slug === "big-five-openness" && (
+        <p><Link href="/assessments/adventurousness">Explore adventurousness →</Link></p>
+      )}
       <nav className="mt-12" aria-label="Related guides">
         <h2>More on this topic</h2>
         {related.map(g => <Link className="entry" key={g.slug} href={"/guides/" + g.slug}>{g.title} →</Link>)}

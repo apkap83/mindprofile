@@ -1,18 +1,21 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
+import { bigFiveGuides } from "../../guides/bigFive";
 import { factors } from "./instrument";
 
 export const metadata = {
-  title: "Free Big Five personality assessment | MindProfile.io",
-  description: "Complete the 50-item IPIP questionnaire and explore five personality tendencies. No account required. Scores calculated in your browser.",
+  title: "Free Big Five Personality Test (50 IPIP Questions) | MindProfile.io",
+  description: "Rate 50 statements and see your five trait scores on a chart. Learn how the IPIP scoring key works and what your results mean. No account required.",
   alternates: alternates("/assessments/big-five"),
 };
 
 export default function BigFive() {
   return (
     <main className="wrap reading guide" data-art="core-personality">
+      <SearchData page={metadata} />
       <p className="kicker">Published questionnaire · IPIP · v1.0</p>
-      <h1>The Big Five <em>personality assessment</em></h1>
+      <h1>Big Five personality test</h1>
       <p className="intro">You might enjoy meeting strangers and still prefer to listen at dinner. Fifty short statements let you describe those differences across five separate scales.</p>
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Start a fresh document without Auto ads. */}
       <a className="action" href="/assessments/big-five/start">Start the assessment →</a>
@@ -31,6 +34,12 @@ export default function BigFive() {
         <p>Think of a few ordinary days. If you speak up every morning at work but rarely in a group of new people, give both settings a place in your answer. You can go back and change a rating before finishing.</p>
         <p>The International Personality Item Pool supplies the statements and scoring key. MindProfile.io supplies a reflection question for each result. This is a self-report exercise with no diagnostic interpretation or independent review of our implementation.</p>
         <p><Link href="/science">Read the evidence, scoring rules and limitations →</Link></p>
+      </section>
+      <section>
+        <h2>Understanding your Big Five results</h2>
+        {bigFiveGuides.map(guide => (
+          <p key={guide.slug}><Link href={"/guides/" + guide.slug}>{guide.title} →</Link></p>
+        ))}
       </section>
     </main>
   );

@@ -1,3 +1,4 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import Daily from "@/lib/components/Daily";
 import { guides } from "./guides/data";
@@ -7,8 +8,9 @@ import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { topics, getQuiz } from "@/lib/components/catalog";
 
 export const metadata = {
+  title: "Free Personality Tests and Quizzes | MindProfile.io",
   alternates: alternates("/"),
-  description: "Explore your personality with the free 50-item IPIP Big Five assessment, three short IPIP scales, nine exploratory quizzes and guides to the research behind everyday behaviour.",
+  description: "Take the free Big Five personality test or explore shorter quizzes about habits, emotions and relationships. See your results without signing up.",
 };
 
 export default function Home() {
@@ -16,6 +18,7 @@ export default function Home() {
   const first = getQuiz("builder-or-dreamer");
   return (
     <main>
+      <SearchData page={metadata} />
       <section className="cover" style={{ position: "relative" }}>
         <Image src="/img/landing-background-image.webp" alt="" fill priority sizes="100vw" />
         <div className="wrap">

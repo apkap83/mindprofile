@@ -1,15 +1,17 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Editorial policy | MindProfile.io",
-  description: "How we write our guides, use AI, select sources and handle corrections.",
+  title: "Editorial Policy and Corrections | MindProfile.io",
+  description: "See how we choose research, write guides, use AI and respond to requests for corrections.",
   alternates: alternates("/editorial-policy"),
 };
 
 export default function EditorialPolicy() {
   return (
     <main className="wrap reading">
+      <SearchData page={metadata} />
       <p className="kicker">MindProfile.io</p>
       <h1>Editorial policy</h1>
       <p>MindProfile.io publishes free quizzes and essays about everyday behaviour. We use the project name as our byline. It identifies the publisher and makes no claim to a professional qualification.</p>

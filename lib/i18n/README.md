@@ -7,3 +7,9 @@ Run `pnpm run i18n` after source or dictionary edits during development. Install
 Run `node --experimental-strip-types --test lib/i18n/locales.test.mjs` after generation. Check both localizations on desktop and mobile, including sign-in callbacks and previously saved profiles. Switching languages reloads the current URL and restarts in-progress tests after confirmation.
 
 The 50-item Big Five uses IPIP translations by [Maria Vakola](https://www.ipip.ori.org/Greek50-itemBigFiveFactorMarkers.htm) and [Rodrigo de Oliveira](https://www.ipip.ori.org/SpanishBig-FiveFactorMarkers.htm). Keep item ordering, scoring and saved identifiers stable. Other copy includes machine-assisted drafts using Argos translation models. Arrange native-language review, especially for legal copy and assessment wording. Scoring parity tests do not establish psychometric validity.
+
+## Search checks
+
+With the production server running locally, run `node lib/i18n/check-search.mjs http://localhost:3000`. The check reads the sitemap, visits every public URL and checks internal links, metadata, structured data and the noindex routes. It does not measure indexing or rankings.
+
+For optional Google Search Console URL-prefix verification, set `GOOGLE_SITE_VERIFICATION` to the content value of the HTML tag supplied by Google and redeploy. Keep it configured after verification. Existing DNS verification needs no change. Submit https://mindprofile.io/sitemap.xml once and monitor impressions, clicks and test landing pages by country and language path.

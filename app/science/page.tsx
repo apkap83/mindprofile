@@ -1,3 +1,4 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import { facets, source } from "../assessments/facets";
 import Link from "next/link";
@@ -6,14 +7,15 @@ import { guides } from "../guides/data";
 import { getQuiz } from "@/lib/components/catalog";
 
 export const metadata = {
-  title: "Science and methodology | MindProfile.io",
-  description: "Inspect the Big Five scoring key and see where our exploratory quizzes and guides draw on published research.",
+  title: "Big Five Scoring and Research Methods | MindProfile.io",
+  description: "Check the IPIP scoring key, see how reverse scoring works and explore the evidence and limits of our personality tests.",
   alternates: alternates("/science"),
 };
 
 export default function Science() {
   return (
     <main className="wrap reading guide" data-art="core-personality">
+      <SearchData page={metadata} />
       <p className="kicker">Science &amp; methodology</p>
       <h1>What goes into <em>a score?</em></h1>
       <p className="intro">A questionnaire, its scoring rules and the story you read afterwards can have three different authors. Here is how to trace each part on MindProfile.io.</p>
@@ -43,6 +45,7 @@ export default function Science() {
             </div>
           ))}
         </details>
+        <p><Link href="/guides/big-five-scores">How to read your Big Five scores →</Link></p>
         <p>Compare the <a href="https://ipip.ori.org/newBigFive5broadKey.htm">five 10-item keys</a> and <a href="https://ipip.ori.org/newScoringInstructions.htm">IPIP scoring instructions</a>. Reliability estimates reported there describe responses in the source samples. We have no corresponding estimate for MindProfile.io users.</p>
       </section>
       <section id="facets">

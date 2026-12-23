@@ -1,3 +1,4 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -6,13 +7,14 @@ import { quizzes, topics } from "@/lib/components/catalog";
 
 export const metadata = {
   alternates: alternates("/quiz"),
-  title: "Free personality quizzes | MindProfile.io",
-  description: "Browse nine quizzes on personality, emotions, habits and relationships. Compare question counts and choose a topic.",
+  title: "9 Free Personality Quizzes on Habits and Relationships | MindProfile.io",
+  description: "Compare nine quizzes by topic and length. Explore how you make decisions, respond to stress and spend time with friends.",
 };
 
 export default function QuizDirectory() {
   return (
     <main className="wrap library" data-art="relationships-and-social-energy">
+      <SearchData page={metadata} />
       <p className="kicker">Exploratory quizzes</p>
       <h1>What are you <em>curious about?</em></h1>
       <p className="intro">Choose a topic or start with a shorter, 20-question quiz. All {quizzes.length} quizzes are free, with results on completion.</p>

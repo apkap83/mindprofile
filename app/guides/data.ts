@@ -1,8 +1,10 @@
+import { bigFiveGuides } from "./bigFive";
+
 export const guides = [
   {
     slug: "personality-and-context",
     quiz: "deep-personality",
-    title: "Why you speak up in one room and stay quiet in another",
+    title: "Why You Speak Up in Some Groups and Stay Quiet in Others",
     intro: "You lead a project meeting on Monday. At dinner on Friday, you barely speak. Which version of you should answer a personality quiz?",
     sections: [
       ["An average can hide a pattern",
@@ -23,7 +25,7 @@ export const guides = [
   {
     slug: "reading-a-short-message",
     quiz: "are-you-emotionally-reactive",
-    title: "The story you add to a two-word message",
+    title: "Why You Overthink Short Text Messages",
     intro: "A colleague replies “Let’s talk.” In the time it takes to close the chat, you have already imagined the meeting. How much of that meeting was in the message?",
     sections: [
       ["Reconstruct the first minute",
@@ -44,7 +46,7 @@ export const guides = [
   {
     slug: "making-a-plan-you-can-start",
     quiz: "how-disciplined-are-you",
-    title: "Give a good intention a starting point",
+    title: "How to Turn a Good Intention into a Plan",
     intro: "“I’ll work on the portfolio this weekend” sounds specific until Saturday arrives. What would count as starting, and how will you recognise the moment?",
     sections: [
       ["Look at the abandoned plan",
@@ -66,7 +68,7 @@ export const guides = [
   {
     slug: "responding-to-good-news",
     quiz: "what-kind-of-friend-are-you",
-    title: "What do you say after “That’s great”?",
+    title: "How to Respond When a Friend Shares Good News",
     intro: "A friend tells you their first exhibition is confirmed. You immediately offer to help hang the pictures. They go quiet. What happened between the news and the offer?",
     sections: [
       ["The practical reply",
@@ -88,7 +90,7 @@ export const guides = [
   {
     slug: "the-missing-hours",
     quiz: "thinker-or-doer",
-    title: "Where did the other three hours go?",
+    title: "Why You Underestimate How Long Tasks Take",
     intro: "You allow an hour to put together a slide deck. Four hours later you are still chasing a chart. Before blaming your concentration, take a look at what you counted.",
     sections: [
       ["Two clocks for one task",
@@ -109,7 +111,7 @@ export const guides = [
   {
     slug: "a-word-for-pressure",
     quiz: "how-do-you-handle-stress",
-    title: "What do you mean by “stressed” today?",
+    title: "How to Describe What Makes You Feel Stressed",
     intro: "Two people leave the same meeting saying they feel stressed. One has been given a deadline. The other has just watched someone else take credit for their work.",
     sections: [
       ["Start with the sentence you almost said",
@@ -130,7 +132,7 @@ export const guides = [
   {
     slug: "after-a-first-conversation",
     quiz: "introvert-extrovert-or-ambivert",
-    title: "The conversation that sounded worse on the way home",
+    title: "Why You Replay Conversations After Meeting Someone",
     intro: "You remember forgetting a name. The person you met may remember that you were the only one who asked about their new job. How much can you infer from your own replay?",
     sections: [
       ["One evening, two records",
@@ -151,7 +153,7 @@ export const guides = [
   {
     slug: "progress-without-a-streak",
     quiz: "how-disciplined-are-you",
-    title: "What a broken streak leaves out",
+    title: "How to Track a Habit After Missing a Day",
     intro: "A calendar shows an empty square on Wednesday. It cannot tell you whether Thursday’s return took five minutes or five months.",
     sections: [
       ["Two very different weeks",
@@ -171,7 +173,7 @@ export const guides = [
   {
     slug: "intentions-and-evidence",
     quiz: "who-are-you-really",
-    title: "Do you answer for the person you hope to be?",
+    title: "How to Answer Personality Test Questions Honestly",
     intro: "A quiz asks whether you keep in touch with friends. You immediately think of three people you have been meaning to call. Which answer fits?",
     sections: [
       ["Listen to the verb",
@@ -192,7 +194,7 @@ export const guides = [
   {
     slug: "after-the-tutorial",
     quiz: "builder-or-dreamer",
-    title: "Can you start the project with the tutorial closed?",
+    title: "How to Check What You Learned from a Tutorial",
     intro: "The instructor finishes a beautiful sketch. Every step made sense. Then you turn to a blank page and discover that you have no idea where the first line goes.",
     sections: [
       ["Find the first missing step",
@@ -211,3 +213,5 @@ export const guides = [
     url: "https://pubmed.ncbi.nlm.nih.gov/16507066/",
   },
 ];
+
+export const allGuides = [...guides, ...bigFiveGuides];

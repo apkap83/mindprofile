@@ -1,17 +1,17 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
   alternates: alternates("/quiz/relationships-and-social-energy/what-kind-of-friend-are-you"),
-  title:
-    "What Kind of Friend Are You? Friendship Style Explained | MindProfile.io",
-  description:
-    "Discover your friendship style. Learn how loyalty, emotional support, honesty, social energy, and communication shape the kind of friend you naturally are.",
+  title: "What Kind of Friend Are You? Friendship Quiz | MindProfile.io",
+  description: "When a friend needs support, do you listen, offer advice or lighten the mood? Explore your friendship style through everyday choices.",
 };
 
 export default function WhatKindOfFriendAreYouPage() {
   return (
     <main className="essay wrap">
+      <SearchData page={metadata} />
       <div className="mx-auto max-w-5xl">
         <QuizLandingHero slug="what-kind-of-friend-are-you" />
 

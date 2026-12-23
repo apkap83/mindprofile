@@ -1,10 +1,11 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
   alternates: alternates("/quiz/mindset-and-growth/builder-or-dreamer"),
-  title: "Builder or Dreamer? A 20-question project style quiz | MindProfile.io",
-  description: "Follow a neighbourhood recording project through four different first moves. Take the quiz and learn how to read a close result.",
+  title: "Builder or Dreamer? A Project Style Quiz | MindProfile.io",
+  description: "Follow a neighbourhood recording project through 20 decisions. See whether you tend to imagine possibilities, test ideas or organise the next step.",
 };
 
 const approaches = [
@@ -17,6 +18,7 @@ const approaches = [
 export default function BuilderOrDreamerPage() {
   return (
     <main className="essay wrap">
+      <SearchData page={metadata} />
       <div className="mx-auto max-w-5xl">
         <QuizLandingHero slug="builder-or-dreamer" />
         <section className="project-study">

@@ -1,13 +1,15 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 export const metadata = {
   alternates: alternates("/terms-of-service"),
-  title: "Terms of service | MindProfile.io",
+  title: "Terms of Service | MindProfile.io",
   description: "Read the terms for using MindProfile.io and its free self-reflection quizzes.",
 };
 
 export default function TermsOfServicePage() {
   return (
     <main className="relative min-h-screen overflow-hidden px-4 py-24 text-white">
+      <SearchData page={metadata} />
       <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px]" />
 
       <section className="relative z-10 mx-auto max-w-4xl rounded-3xl border border-white/20 bg-white/10 p-8 shadow-2xl backdrop-blur-xl md:p-12">

@@ -1,16 +1,18 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import config from "@/lib/config";
 import { retentionDays } from "@/app/api/retention/policy";
 
 export const metadata = {
   alternates: alternates("/privacy-policy"),
-  title: "Privacy policy | MindProfile.io",
-  description: "What stays in your browser, how to control sharing and cookies, and how to request access or deletion.",
+  title: "Privacy Policy and Data Controls | MindProfile.io",
+  description: "Learn what stays in your browser, how to manage cookies and sharing, and how to request access to your data.",
 };
 
 export default function PrivacyPolicyPage() {
   return (
     <main className="wrap reading guide">
+      <SearchData page={metadata} />
       <p className="kicker">MindProfile.io · Privacy</p>
       <h1>Privacy policy</h1>
       <p className="intro">You can see your results without creating an account, sharing your answers or accepting optional tracking.</p>

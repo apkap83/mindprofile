@@ -1,3 +1,4 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 import ContentTextSection from "@/lib/components/ContentTextSection";
@@ -6,14 +7,14 @@ import ContentListSection from "@/lib/components/ContentListSection";
 
 export const metadata = {
   alternates: alternates("/quiz/core-personality/thinker-or-doer"),
-  title: "Thinker or Doer: Which Personality Style Are You? | MindProfile.io",
-  description:
-    "Explore the difference between thinkers and doers. Learn how reflection, action, planning, decision-making, and personal growth shape your personality style.",
+  title: "Thinker or Doer? Decision-Making Style Quiz | MindProfile.io",
+  description: "Do you research a choice or try a small experiment first? Answer 40 questions about your approach to decisions and action.",
 };
 
 export default function ThinkerOrDoerPage() {
   return (
     <main className="essay wrap">
+      <SearchData page={metadata} />
       <div className="mx-auto max-w-5xl">
         <QuizLandingHero slug="thinker-or-doer" />
 

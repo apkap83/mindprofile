@@ -1,17 +1,17 @@
+import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
 export const metadata = {
   alternates: alternates("/quiz/mindset-and-growth/how-disciplined-are-you"),
-  title:
-    "How Disciplined Are You? Understanding Self-Control & Consistency | MindProfile.io",
-  description:
-    "Discover what discipline really means, the habits of highly disciplined people, common obstacles to consistency, and how to strengthen your self-control over time.",
+  title: "Self-Discipline Quiz on Habits and Consistency | MindProfile.io",
+  description: "How do you keep a habit going after a missed day? Explore your routines, follow-through and approach to distractions.",
 };
 
 export default function HowDisciplinedAreYouPage() {
   return (
     <main className="essay wrap">
+      <SearchData page={metadata} />
       <div className="mx-auto max-w-5xl">
         <QuizLandingHero slug="how-disciplined-are-you" />
 

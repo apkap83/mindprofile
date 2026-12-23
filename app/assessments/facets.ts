@@ -1,6 +1,6 @@
 export const facets = [
   {
-    slug: "assertiveness", name: "Assertiveness", code: "E3", domain: "Extraversion",
+    slug: "assertiveness", name: "Assertiveness", code: "E3", guide: "big-five-extraversion", domain: "Extraversion",
     art: "relationships-and-social-energy",
     intro: "When a group needs direction, do you step in, voice an opinion or leave room for someone else to lead?",
     scene: "The train is cancelled. Six friends stand under the departures board. You know a bus route, but the person who organised the trip is on the phone. Saying “There’s a bus at four” and getting everyone to the bus stop are two different moves.",
@@ -12,7 +12,7 @@ export const facets = [
     practice: "At your next group decision, write down your preference privately. Afterwards compare it with what you said aloud and what the group chose. Which gap mattered most?",
   },
   {
-    slug: "self-efficacy", name: "Self-efficacy", code: "C1", domain: "Conscientiousness",
+    slug: "self-efficacy", name: "Self-efficacy", code: "C1", guide: "big-five-conscientiousness", domain: "Conscientiousness",
     art: "mindset-and-growth",
     intro: "How capable do you feel when a task calls for judgement, a solution and a finished piece of work?",
     scene: "You’ve fixed the same problem three times for a colleague. Today you have to explain the fix to a room of strangers. The technical work is familiar, but the audience changes how certain you feel about doing it well.",
@@ -24,7 +24,7 @@ export const facets = [
     practice: "Before a small task, predict the step that will take the longest. Afterwards record what actually slowed you down and what you solved without help. Use that comparison to plan the next attempt.",
   },
   {
-    slug: "adventurousness", name: "Adventurousness", code: "O4", domain: "Openness",
+    slug: "adventurousness", name: "Adventurousness", code: "O4", guide: "big-five-openness", domain: "Openness",
     art: "emotional-patterns",
     intro: "Where do you welcome variety, and when do you prefer a familiar way of doing things?",
     scene: "You book a weekend in a town you’ve never seen. On the first morning you order the same breakfast you eat at home. A new place and a familiar ritual can be part of the very same choice.",
