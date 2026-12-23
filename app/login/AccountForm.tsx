@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import { navigateToProfile } from "@/lib/components/AdSense";
 import { useState, type FormEvent } from "react";
 import { client } from "@/lib/components/auth-client";
 
@@ -56,7 +58,7 @@ export default function AccountForm({ google, email, token, failed, register, im
     } catch { notify("Couldn’t start Google sign-in. Please try again."); }
     finally { setBusy(false); }
   }
-  if (account.data && !token) return <><h1>Your account</h1><a className="action" href="/profile">Open my profile →</a></>;
+  if (account.data && !token) return <><h1>Your account</h1><Link className="action" href="/profile" onNavigate={navigateToProfile}>Open my profile →</Link></>;
   return <div className="daily-box">
     <p className="kicker">MindProfile.io</p>
     <h1 className="my-5 text-4xl">{titles[mode]}</h1>

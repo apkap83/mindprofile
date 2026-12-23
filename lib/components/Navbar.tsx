@@ -1,6 +1,6 @@
 "use client";
 
-import { needsPrivateNavigation } from "./AdSense";
+import { navigateToProfile } from "./AdSense";
 import { client } from "./auth-client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -50,12 +50,7 @@ export default function Navbar() {
             <Link
               key={href}
               href={href}
-              onNavigate={(event) => {
-                if (href === "/profile" && needsPrivateNavigation()) {
-                  event.preventDefault();
-                  window.location.assign(href);
-                }
-              }}
+              onNavigate={href === "/profile" ? navigateToProfile : undefined}
               aria-current={
                 path === href
                   ? "page"

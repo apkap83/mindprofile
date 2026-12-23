@@ -1,4 +1,5 @@
 "use client";
+import { navigateToProfile } from "@/lib/components/AdSense";
 
 import { client } from "./auth-client";
 import Link from "next/link";
@@ -185,7 +186,11 @@ function useResults() {
       }
     }
     refresh();
-    const reload = () => update(v => v + 1);
+    function reload(event: StorageEvent | PageTransitionEvent) {
+      if ("persisted" in event && !event.persisted) return;
+      if ("key" in event && event.key !== null && !event.key.startsWith(key(""))) return;
+      update(v => v + 1);
+    }
     window.addEventListener("storage", reload);
     window.addEventListener("pageshow", reload);
     return () => {
@@ -219,7 +224,7 @@ export function ProfileActions(result: Summary) {
     <div className="flex flex-wrap items-center gap-3">
       <button type="button" className="profile-btn" disabled={!saved || busy} onClick={() => change(result)}>{saved?.some(r => r.slug === result.slug) ? "Replace saved summary" : owner ? "Save to my account" : "Save in this browser"}</button>
       <Card result={result}/>
-      <a href="/profile" className="text-purple-200 underline">My profile →</a>
+      <Link href="/profile" className="text-purple-200 underline" onNavigate={navigateToProfile}>My profile →</Link>
     </div>
     {saved && <small>{owner ? "Saving keeps your latest summary in your account for 90 days." :
       <>Anyone using this browser profile can see local saves. Save here first, then <a className="underline" href={saved.some(r => r.slug === result.slug) ? "/login?intent=import" : "/login"}>sign in</a> to copy the summary to your account.</>}</small>}
@@ -275,16 +280,16 @@ function ShortTests() {
     </section>;
 }
 
-function AccountOverview({ name, saved }: { name?: string; saved: Entry[] }) {
+function AccountOverview({ name, saved }: { name?: string; saved?: Entry[] }) {
   const displayName = name?.trim();
-  const assessments = saved.filter(row => row.scores).length;
+  const assessments = saved?.filter(row => row.scores).length ?? 0;
   return <>
     <p className="kicker">My profile</p>
     <h1 className="wrap-anywhere" style={{ fontSize: "clamp(40px, 5vw, 64px)" }}>
       {displayName && displayName !== "Member" ? <>Welcome, <em>{displayName}</em></> : <>Your <em>results</em></>}
     </h1>
     <section aria-label="Saved results overview" className="rounded-3xl border border-purple-200/20 bg-linear-to-br from-[#252039] to-[#111d2b] p-6 sm:p-9">
-      {saved.length ? <>
+      {!saved ? <ProfilePlaceholder/> : saved.length ? <>
         <dl className="grid grid-cols-2 divide-x divide-white/15">
           {([["Assessments", assessments], ["Quizzes", saved.length - assessments]] as const).map(([label, count]) =>
             <div key={label} className="last:pl-6">
@@ -302,6 +307,15 @@ function AccountOverview({ name, saved }: { name?: string; saved: Entry[] }) {
   </>;
 }
 
+function ProfilePlaceholder() {
+  return <div role="status" className="min-h-60">
+    <span className="sr-only">Loading your profile…</span>
+    <div className="h-8 w-1/2 rounded bg-white/10"/>
+    <div className="mt-8 h-4 rounded bg-white/5"/>
+    <div className="mt-3 h-4 w-3/4 rounded bg-white/5"/>
+  </div>;
+}
+
 export default function Dashboard() {
   const { owner, name, email, busy, change, saved, message, local } = useResults();
   const [error, setError] = useState("");
@@ -314,7 +328,9 @@ export default function Dashboard() {
   }
   return <>
     <div role="status">{message || error}</div>
-    {!saved && !message && <p role="status">Loading your profile…</p>}
+    {!saved && !message && <div className="min-h-[75svh]">
+      {owner ? <AccountOverview name={name}/> : <ProfilePlaceholder/>}
+    </div>}
     {saved && <>
       {owner ? <AccountOverview name={name} saved={saved}/> : saved.length ? <>
         <p className="kicker">{saved.length} of {activities.length} saved</p>
@@ -356,7 +372,7 @@ export default function Dashboard() {
         <p className="mt-3">Guest saves are visible to anyone using this browser profile. Clearing site data removes them.</p>
       </aside>}
     </>}
-    {owner && <aside aria-label="Account settings" className="mt-8 border-t border-white/15 pt-6 text-sm text-slate-300">
+    {owner && (saved || message) && <aside aria-label="Account settings" className="mt-8 border-t border-white/15 pt-6 text-sm text-slate-300">
       <p className="kicker mb-4">Account settings</p>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="break-all">{email}</span>

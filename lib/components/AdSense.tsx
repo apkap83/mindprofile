@@ -14,8 +14,13 @@ const optOutKey = "mindprofile:optional-off";
 // Tracking scripts remain active until the document is replaced.
 let trackingStarted = false;
 
-export function needsPrivateNavigation() {
-  return trackingStarted;
+export function navigateToProfile(event: { preventDefault(): void }) {
+  if (window.location.pathname === "/profile") {
+    event.preventDefault();
+  } else if (trackingStarted) {
+    event.preventDefault();
+    window.location.assign("/profile");
+  }
 }
 
 function clearTrackingCookies() {

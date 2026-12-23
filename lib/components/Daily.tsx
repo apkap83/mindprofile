@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import { navigateToProfile } from "@/lib/components/AdSense";
 
 import { useEffect, useState } from "react";
 import { days } from "./questionsOfDay";
@@ -20,7 +22,7 @@ export default function Daily() {
   return <section className="daily-box">
     <div className="flex flex-wrap justify-between gap-3">
       <p className="kicker">Question of the day</p>
-      <a href="/profile" className="text-purple-200">My profile →</a>
+      <Link href="/profile" className="text-purple-200" onNavigate={navigateToProfile}>My profile →</Link>
     </div>
     {day !== undefined ? <Choice key={day} day={day}/> : <p>Loading today’s question…</p>}
   </section>;
