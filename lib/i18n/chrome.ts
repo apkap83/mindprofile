@@ -8,17 +8,22 @@ export function copy(locale: Locale, key: string) {
 }
 
 const cookieKeys = [
-  "Using your saved cookie settings again.",
-  "Optional tracking is off in this browser.",
-  "This browser blocks preference storage. Optional tracking stays off.",
-  "Use saved cookie choices again",
-  "Turn off optional tracking",
-  "Optional tracking is off.",
-  "Analytics and ads require your consent.",
   "Cookie settings",
-  "Secure Privacy couldn’t open its settings. You can still control optional tracking in this browser.",
-  "Retry settings",
-  "Close"
+  "Close",
+  "Your privacy choices",
+  "We use essential cookies to run this site. With your permission, we also use analytics and advertising.",
+  "We use essential cookies to run this site. With your permission, we also measure how people use it.",
+  "Learn more",
+  "Customize",
+  "Reject all",
+  "Accept all",
+  "Save choices",
+  "This browser blocks preference storage. Optional tracking stays off.",
+  "Essential storage keeps you signed in and remembers your preferences. Optional services are off until you choose them.",
+  "Measure visits and how people use the site.",
+  "Count page views and referral sources.",
+  "Show and measure advertising.",
+  "Change your choices anytime in the footer."
 ];
 
 export function cookieMessages(locale: Locale) {

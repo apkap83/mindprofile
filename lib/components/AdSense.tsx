@@ -5,11 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
-import { blocked, openSettings, permissionsFor, type PrivacyManager } from "./consent";
-
-type PrivacyWindow = Window & { sp?: PrivacyManager };
-const manager = () => (window as PrivacyWindow).sp;
-const optOutKey = "mindprofile:optional-off";
+import { blocked, privatePage, readConsent, writeConsent, type Choices } from "./consent";
 
 // Tracking scripts remain active until the document is replaced.
 let trackingStarted = false;
@@ -38,106 +34,137 @@ function clearTrackingCookies() {
   }
 }
 
-export default function PrivacyControls({ publisher, messages }: { publisher: string; messages: Record<string,string> }) {
+type Props = {
+  publisher: string;
+  messages: Record<string, string>;
+  privacyUrl: string;
+  offerAds: boolean;
+};
+
+export default function PrivacyControls({ publisher, messages, privacyUrl, offerAds }: Props) {
   const t = (key: string) => messages[key] || key;
-  const fallback = useRef<HTMLDialogElement>(null);
-  const path = usePathname().replace(/^\/(el|es)(?=\/|$)/, "") || "/";
-  const [consent, setConsent] = useState(blocked);
-  const [off, setOff] = useState(false);
-  const [message, setMessage] = useState("");
+  const dialog = useRef<HTMLDialogElement>(null);
+  const path = usePathname();
+  const [choices, setChoices] = useState(blocked);
+  const [draft, setDraft] = useState(blocked);
+  const [prompt, setPrompt] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const active = useRef(blocked);
+
   useEffect(() => {
-    const session = path === "/profile" || path === "/login" || /\/start\/?$/.test(path);
-    let active = blocked;
-    let closing = false;
+    let timer: number;
     function sync() {
-      if (closing) return;
-      let next = blocked;
+      clearTimeout(timer);
+      let saved = null;
       try {
-        const disabled = !!localStorage.getItem(optOutKey);
-        setOff(disabled);
-        if (!disabled && !session) next = permissionsFor(manager());
-      } catch { /* No persistent preferences available. */ }
-      if (active.google === next.google && active.vercel === next.vercel && active.ads === next.ads) return;
-      // A loaded third-party library survives a React unmount.
-      if ((active.google && !next.google) || (active.vercel && !next.vercel) || (active.ads && !next.ads)) {
-        closing = true;
-        clearTrackingCookies();
-        window.location.reload();
-        return;
+        saved = readConsent(window.localStorage);
+      } catch { /* No access to browser storage. */ }
+      setPrompt(!saved);
+      const next = saved ? { google: saved.google, vercel: saved.vercel, ads: offerAds && saved.ads } : blocked;
+      setChoices(next);
+      if (saved && Number.isFinite(saved.expires)) {
+        timer = window.setTimeout(sync, Math.max(1, Math.min(2147483647, saved.expires - Date.now())));
       }
-      if (next.google || next.vercel || next.ads) trackingStarted = true;
-      active = next;
-      setConsent(next);
-    }
-    function withdraw() {
-      clearTrackingCookies();
-      try { localStorage.setItem(optOutKey, "1"); } catch { /* blocked storage */ }
-      sync();
     }
     sync();
-    // The CMP initializes asynchronously and can save changes inside its iframe.
-    const timer = window.setInterval(sync, 1000);
-    window.addEventListener("sp_consent_withdrawn", withdraw);
     window.addEventListener("storage", sync);
     window.addEventListener("pageshow", sync);
+    window.addEventListener("mp-consent", sync);
     return () => {
-      clearInterval(timer);
-      window.removeEventListener("sp_consent_withdrawn", withdraw);
+      clearTimeout(timer);
       window.removeEventListener("storage", sync);
       window.removeEventListener("pageshow", sync);
+      window.removeEventListener("mp-consent", sync);
     };
-  }, [path]);
+  }, [offerAds]);
 
-  function toggle() {
+  const allowed = privatePage(path) ? blocked : choices;
+  useEffect(() => {
+    const previous = active.current;
+    active.current = allowed;
+    if (allowed.google || allowed.vercel || allowed.ads) trackingStarted = true;
+    if ((previous.google && !allowed.google) || (previous.vercel && !allowed.vercel) ||
+        (previous.ads && !allowed.ads)) {
+      if (!privatePage(path)) clearTrackingCookies();
+      window.location.reload();
+    }
+  }, [allowed, path]);
+
+  function save(next: Choices) {
+    dialog.current?.close();
+    if (!next.google || !next.ads) clearTrackingCookies();
     try {
-      if (off) {
-        localStorage.removeItem(optOutKey);
-        setOff(false);
-        setMessage(t("Using your saved cookie settings again."));
-      } else {
-        localStorage.setItem(optOutKey, "1");
-        setOff(true);
-        clearTrackingCookies();
-        setMessage(t("Optional tracking is off in this browser."));
-        if (consent.ads || consent.google || consent.vercel) window.location.reload();
-      }
+      writeConsent(window.localStorage, next);
+      setUnavailable(false);
+      setDismissed(false);
+      window.dispatchEvent(new Event("mp-consent"));
     } catch {
-      setMessage(t("This browser blocks preference storage. Optional tracking stays off."));
+      setChoices(blocked);
+      setUnavailable(true);
+      setDismissed(true);
     }
   }
 
-  function preferences() {
-    setMessage("");
-    fallback.current?.close();
-    if (!openSettings(manager())) fallback.current?.showModal();
+  function settings() {
+    setDraft(choices);
+    dialog.current?.showModal();
   }
 
-  const toggleLabel = off ? t("Use saved cookie choices again") : t("Turn off optional tracking");
-
+  const services = [
+    ["google", "Google Analytics", "Measure visits and how people use the site."],
+    ["vercel", "Vercel Web Analytics", "Count page views and referral sources."],
+    ...(offerAds ? [["ads", "Google AdSense", "Show and measure advertising."] as const] : []),
+  ] as const;
+  const accept = () => save({ google: true, vercel: true, ads: offerAds });
   return (
     <>
-      <button type="button" onClick={preferences}>{t("Cookie settings")}</button>
-      <button type="button" onClick={toggle}>{toggleLabel}</button>
-      {message && <span role="status">{message}</span>}
-      <dialog ref={fallback} aria-labelledby="cookie-title"
-        className="m-auto w-[min(90vw,26rem)] rounded-2xl border border-white/15 bg-[#151d28] p-6 text-left text-sm leading-relaxed text-white backdrop:bg-black/70">
-        <h2 id="cookie-title" className="text-xl font-semibold">{t("Cookie settings")}</h2>
-        <p className="my-4">{t("Secure Privacy couldn’t open its settings. You can still control optional tracking in this browser.")}</p>
-        <p role="status">{message || (off ? t("Optional tracking is off.") : t("Analytics and ads require your consent."))}</p>
-        <div className="mt-5 flex flex-wrap gap-4">
-          <button type="button" className="w-full rounded-lg bg-purple-200 p-3 text-slate-950" onClick={toggle}>{toggleLabel}</button>
-          <button type="button" className="underline" onClick={preferences}>{t("Retry settings")}</button>
-          <button type="button" className="ml-auto" onClick={() => fallback.current?.close()}>{t("Close")}</button>
+      <button type="button" onClick={settings}>{t("Cookie settings")}</button>
+      {prompt && !dismissed && (
+        <aside className="cookie-banner" aria-labelledby="cookie-heading">
+          <div>
+            <h2 id="cookie-heading">{t("Your privacy choices")}</h2>
+            <p>{t(offerAds
+              ? "We use essential cookies to run this site. With your permission, we also use analytics and advertising."
+              : "We use essential cookies to run this site. With your permission, we also measure how people use it.")}{" "}
+              <a href={privacyUrl}>{t("Learn more")}</a>
+            </p>
+          </div>
+          <div className="cookie-actions">
+            <button type="button" onClick={settings}>{t("Customize")}</button>
+            <button type="button" onClick={() => save(blocked)}>{t("Reject all")}</button>
+            <button type="button" onClick={accept}>{t("Accept all")}</button>
+          </div>
+        </aside>
+      )}
+      {unavailable && <p className="cookie-alert" role="status">{t("This browser blocks preference storage. Optional tracking stays off.")}
+        <button type="button" onClick={() => setUnavailable(false)}>{t("Close")}</button>
+      </p>}
+      <dialog className="cookie-panel" ref={dialog} aria-labelledby="cookie-title">
+        <div className="cookie-line">
+          <h2 id="cookie-title">{t("Cookie settings")}</h2>
+          <button type="button" aria-label={t("Close")} onClick={() => dialog.current?.close()}>×</button>
+        </div>
+        <p>{t("Essential storage keeps you signed in and remembers your preferences. Optional services are off until you choose them.")}{" "}
+          <a href={privacyUrl} onClick={() => dialog.current?.close()}>{t("Learn more")}</a>
+        </p>
+        {services.map(([id, name, detail]) => (
+          <label className="cookie-line" key={id}>
+            <span><strong>{name}</strong><small>{t(detail)}</small></span>
+            <input type="checkbox" checked={draft[id]}
+              onChange={event => setDraft({ ...draft, [id]: event.target.checked })} />
+          </label>
+        ))}
+        <p>{t("Change your choices anytime in the footer.")}</p>
+        <div className="cookie-actions">
+          <button type="button" onClick={() => save(blocked)}>{t("Reject all")}</button>
+          <button type="button" onClick={() => save(draft)}>{t("Save choices")}</button>
         </div>
       </dialog>
-      {path !== "/profile" && path !== "/login" && !path.endsWith("/start") && (
-        <>
-          {consent.google && <GoogleAnalytics gaId="G-CQHQEWRYQW" />}
-          {consent.vercel && <Analytics />}
-          {consent.ads && <Script async crossOrigin="anonymous" strategy="afterInteractive"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisher}`} />}
-        </>
-      )}
+      {allowed.google && <GoogleAnalytics gaId="G-CQHQEWRYQW" />}
+      {allowed.vercel && <Analytics />}
+      {allowed.ads && offerAds && <Script async crossOrigin="anonymous" strategy="afterInteractive"
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisher}`} />}
     </>
   );
 }

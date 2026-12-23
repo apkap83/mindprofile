@@ -33,8 +33,8 @@ export default function PrivacyPolicyPage() {
       <section id="cookies">
         <h2>Cookies and your choices</h2>
         <p>When you choose a language, a first-party cookie (mp_language) remembers your selection for one year. You can change it in the menu or clear the cookie in your browser.</p>
-        <p>Secure Privacy manages consent preferences and may store a consent identifier and choices in your browser. We use necessary storage to remember your decisions and meet our compliance obligations. Use “Cookie settings” in the footer to change your choices or withdraw consent.</p>
-        <p>“Turn off optional tracking” overrides saved choices for this browser until you undo it or clear site storage. It applies to future activity. You can also clear cookies in your browser. Withdrawing consent does not affect the lawfulness of processing before withdrawal.</p>
+        <p>MindProfile.io stores your choices in this browser for 180 days. Use “Cookie settings” in the footer to change them or withdraw permission at any time. Clearing site data removes your choices.</p>
+        <p>You can choose each optional service separately. Advertising is available only in some regions. Changing your choices affects future activity. You can also remove existing cookies in your browser.</p>
         <p>With permission, Google Analytics and Vercel Web Analytics measure page visits and usage. With separate advertising permission, Google AdSense may serve and measure ads. These providers may receive page URLs, IP addresses, device information and online identifiers. We exclude these optional services from questionnaires and personal results. Refusing them does not affect your scores.</p>
         <p>Optional analytics and advertising rely on consent under Article 6(1)(a). Provider storage durations vary by service and settings. See <a href="https://policies.google.com/technologies/partner-sites">Google’s partner site notice</a>, <a href="https://policies.google.com/technologies/cookies">Google’s cookie information</a> and <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel’s analytics privacy information</a>.</p>
       </section>

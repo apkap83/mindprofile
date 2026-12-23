@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { getSessionCookie } from "better-auth/cookies";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
+import { canOfferAds } from "@/lib/components/consent";
 import Link from "next/link";
 
 
@@ -57,12 +57,6 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body>
-        {process.env.NODE_ENV === "production" && (
-          <Script
-            src="https://app.secureprivacy.ai/script/6a0f27606a5afce30b671bd5.js"
-            strategy="beforeInteractive"
-          />
-        )}
         <a className="skip" href="#content">{t("Skip to content")}</a>
         <Navbar locale={locale} labels={["Assessments","Quizzes","Guides","Science","About","Contact","Profile","Sign in","Main"].map(t)} hasSessionCookie={Boolean(getSessionCookie(request))} />
         <SharingProvider enabled={sharingEnabled()}>
@@ -75,7 +69,9 @@ export default async function RootLayout({
           <Link href={localPath(locale, "/editorial-policy")}>{t("Editorial policy")}</Link>
           <Link href={localPath(locale, "/privacy-policy")}>{t("Privacy")}</Link>
           <Link href={localPath(locale, "/terms-of-service")}>{t("Terms")}</Link>
-          <PrivacyControls messages={cookieMessages(locale)} publisher={publisher} />
+          <PrivacyControls messages={cookieMessages(locale)} publisher={publisher}
+            privacyUrl={localPath(locale, "/privacy-policy#cookies")}
+            offerAds={canOfferAds(request.get("x-vercel-ip-country"))} />
         </footer>
       </body>
     </html>

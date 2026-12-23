@@ -1,52 +1,35 @@
-type Service = { ComplianceType: string; IsBlockEnabled: boolean };
-type Category = { ComplianceTypeID: number; ConsentGiven: boolean; PluginPreferences?: Service[] };
-export type PrivacyManager = {
-  hasConsent?: () => boolean;
-  subConsents?: Category[];
-  preferenceCenterDialog?: HTMLDialogElement;
-  cookieBannerDialog?: HTMLDialogElement;
-  preferenceCenterInitialized?: boolean;
-  openPreferenceCenter?: () => void;
-  spPrefCenterEnabled?: boolean;
-  showCookieBanner?: () => void;
-};
+export type Choices = { google: boolean; vercel: boolean; ads: boolean };
+export const blocked: Choices = { google: false, vercel: false, ads: false };
+export const key = "mindprofile:consent:v1";
+export const oldOptOut = "mindprofile:optional-off";
+export const lifetime = 180 * 24 * 60 * 60 * 1000;
 
-export const blocked = { google: false, vercel: false, ads: false };
-
-// Secure Privacy v2 category IDs. Missing or unfamiliar settings fail closed.
-// Per-service refusals take precedence over a category selection.
-export function permissionsFor(manager?: PrivacyManager) {
-  try {
-    if (manager?.hasConsent?.() !== true) return blocked;
-    function allows(id: number, names: string[]) {
-      const group = manager?.subConsents?.find(c => Number(c.ComplianceTypeID) === id);
-      if (group?.ConsentGiven !== true) return false;
-      const matching = group.PluginPreferences?.filter(s => names.includes(s.ComplianceType.trim().toLowerCase()));
-      return !!matching?.length && matching.every(s => s.IsBlockEnabled === false);
-    }
-    return {
-      google: allows(13, ["google analytics", "google analytics 4", "google"]),
-      vercel: allows(13, ["vercel analytics", "vercel web analytics", "vercel"]),
-      ads: allows(11, ["google", "google adsense"]),
-    };
-  } catch {
-    return blocked;
-  }
+// No certified CMP. Suppress AdSense in the EEA, UK and Switzerland.
+const restricted = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB UK CH".split(" "));
+export function canOfferAds(country: string | null) {
+  return !!country && /^[A-Z]{2}$/.test(country) && !restricted.has(country)
+    && new Intl.DisplayNames("en", { type: "region", fallback: "none" }).of(country) !== undefined
+    && country !== "ZZ";
 }
 
-// Secure Privacy can expose its methods before either dialog exists.
-export function openSettings(cmp?: PrivacyManager) {
-  if (!cmp) return false;
+export function readConsent(storage: Storage, now = Date.now()) {
   try {
-    if (cmp.spPrefCenterEnabled !== false && cmp.preferenceCenterInitialized) {
-      cmp.openPreferenceCenter?.();
-      if (cmp.preferenceCenterDialog?.open) return true;
-    }
-  } catch { /* Try the banner when the preference center fails. */ }
-  try {
-    cmp.showCookieBanner?.();
-    return !!cmp.cookieBannerDialog?.open;
-  } catch {
-    return false;
-  }
+    if (storage.getItem(oldOptOut)) return { ...blocked, expires: Infinity };
+    const value = JSON.parse(storage.getItem(key) ?? "null");
+    if (!value || !Number.isSafeInteger(value.expires) || value.expires <= now ||
+        value.expires > now + lifetime || typeof value.google !== "boolean" ||
+        typeof value.vercel !== "boolean" || typeof value.ads !== "boolean") return null;
+    return { google: value.google, vercel: value.vercel, ads: value.ads, expires: Number(value.expires) };
+  } catch { return null; }
+}
+
+export function writeConsent(storage: Storage, choices: Choices) {
+  // A failed update must not leave the previous grant in storage.
+  storage.removeItem(key);
+  storage.setItem(key, JSON.stringify({ ...choices, expires: Date.now() + lifetime }));
+  storage.removeItem(oldOptOut);
+}
+
+export function privatePage(path: string) {
+  return /\/(login|profile|start)\/?$/.test(path);
 }
