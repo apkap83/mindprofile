@@ -242,26 +242,21 @@ export function ProfileActions(result: Summary) {
 
 function CompletedSummary({ result }: { result: Summary }) {
   const { owner, isPending, sessionError, saved } = useResults();
-  const [status, setStatus] = useState<"saving" | "saved" | "failed">("saving");
+  const [status, setStatus] = useState<"saving" | "save-complete" | "failed">("saving");
   const [attempt, retry] = useState(0);
-  const started = useRef<{ owner?: string; attempt: number; task: Promise<void> } | null>(null);
+  const started = useRef<{ owner?: string; attempt: number } | null>(null);
   const [destination, setDestination] = useState<string | null>();
 
   useEffect(() => {
     if (isPending || sessionError) return;
     // Bind this completion to one identity, including across tab sign-in changes.
-    if (started.current && started.current.owner !== owner) return;
-    if (started.current?.attempt !== attempt) {
-      started.current = { owner, attempt, task: saveSummary(owner, result) };
-    }
-    let active = true;
-    function finish(state: "saved" | "failed") {
-      if (!active) return;
+    if (started.current && (started.current.owner !== owner || started.current.attempt === attempt)) return;
+    started.current = { owner, attempt };
+    function finish(state: "save-complete" | "failed") {
       setDestination(owner ?? null);
       setStatus(state);
     }
-    started.current.task.then(() => finish("saved"), () => finish("failed"));
-    return () => { active = false; };
+    saveSummary(owner, result).then(() => finish("save-complete"), () => finish("failed"));
   }, [isPending, sessionError, owner, result, attempt]);
 
   const changed = destination !== undefined && destination !== (owner ?? null);
