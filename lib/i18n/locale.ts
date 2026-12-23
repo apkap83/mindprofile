@@ -1,4 +1,4 @@
-export const languages = { en: "English", el: "Ελληνικά", es: "Español" };
+export const languages = { en: "🇬🇧 English", el: "🇬🇷 Ελληνικά", es: "🇪🇸 Español" };
 export type Locale = keyof typeof languages;
 export function localeOf(value?: string | null): Locale {
   return value === "el" || value === "es" ? value : "en";

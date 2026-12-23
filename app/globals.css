@@ -309,6 +309,7 @@ body { isolation: isolate }
 @media (max-width: 520px) {
   .mast nav { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 8px }
   .mast .brand { grid-column: 1 / -1 }
+  .mast .language { grid-column: 1 / -1; justify-self: center }
 }
 
 .home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 34px }
