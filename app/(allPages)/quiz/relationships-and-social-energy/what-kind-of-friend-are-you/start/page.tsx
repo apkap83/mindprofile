@@ -1,6 +1,7 @@
 "use client";
 
 import SaveNotice from "@/lib/components/SaveNotice";
+import { leadingResult } from "@/lib/components/leader";
 import ResultSummary from "@/lib/components/ResultSummary";
 import ResultPrompt from "@/lib/components/ResultPrompt";
 import { useMemo, useState } from "react";
@@ -312,17 +313,6 @@ function calculateScores(selectedAnswers: Record<number, Dimension>): Scores {
   return scores;
 }
 
-function getDominantTrait(scores: Scores) {
-  const entries = Object.entries(scores) as [Dimension, number][];
-  const [dimension, score] = entries.sort((a, b) => b[1] - a[1])[0];
-
-  return {
-    dimension,
-    score,
-    label: dimensionLabels[dimension],
-  };
-}
-
 function getResultDescription(dimension: Dimension) {
   const descriptions: Record<Dimension, string> = {
     LOYAL:
@@ -363,7 +353,7 @@ export default function WhatKindOfFriendAreYouQuizPage() {
 
     if (currentQuestionIndex === questions.length - 1) {
       const finalScores = calculateScores(newSelectedAnswers);
-      const finalTrait = getDominantTrait(finalScores);
+      const finalTrait = leadingResult(finalScores, dimensionLabels);
 
       setIsFinished(true);
 

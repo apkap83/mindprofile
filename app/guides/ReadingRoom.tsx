@@ -64,3 +64,21 @@ export function ProjectClock() {
     </figure>
   );
 }
+
+export function Percentile() {
+  const [value, choose] = useState(32);
+  const sample = [18, 22, 24, 26, 28, 30, 32, 32, 38, 41];
+  const below = sample.filter(n => n < value).length;
+  const tied = sample.filter(n => n === value).length;
+  return (
+    <figure className="experiment">
+      <label className="kicker" htmlFor="example-score">Example score</label>
+      <input id="example-score" className="w-full h-11" type="range" min="10" max="50"
+        value={value} onChange={event => choose(event.target.valueAsNumber)} />
+      <output htmlFor="example-score">
+        {value} / 50 · {below} <span>below</span> · {tied} <span>equal</span>
+        <br/><span>Midpoint rank</span> = ({below} + {tied} / 2) × 10 = {(below + tied / 2) * 10}
+      </output>
+    </figure>
+  );
+}

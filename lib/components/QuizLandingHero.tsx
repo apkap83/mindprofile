@@ -1,4 +1,4 @@
-import { guides } from "@/app/guides/data";
+import { allGuides } from "@/app/guides/data";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getQuiz, topics } from "./catalog";
@@ -6,7 +6,7 @@ import { getQuiz, topics } from "./catalog";
 export default function QuizLandingHero({ slug }: { slug: string }) {
   const quiz = getQuiz(slug);
   const topic = topics[quiz.topic];
-  const guide = guides.find(g => g.quiz === slug);
+  const reading = allGuides.filter(g => g.quiz === slug);
   return (
     <header className="quiz-lead" data-art={topic.id}>
       <Link href={`/quiz#${topic.id}`} className="kicker">{topic.name}</Link>
@@ -25,7 +25,7 @@ export default function QuizLandingHero({ slug }: { slug: string }) {
         <p className="mt-4 max-w-prose leading-7 text-slate-300">{quiz.scene}</p>
         <p>{quiz.reflection}</p>
       </aside>
-      {guide && <Link className="block mb-10 text-purple-200 underline underline-offset-4" href={"/guides/" + guide.slug}>Related reading · {guide.title}</Link>}
+      {reading.map(guide => <Link key={guide.slug} className="block my-5 text-purple-200 underline underline-offset-4" href={"/guides/" + guide.slug}>Related reading · {guide.title}</Link>)}
     </header>
   );
 }

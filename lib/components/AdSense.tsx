@@ -1,11 +1,11 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
-import { blocked, privatePage, readConsent, writeConsent, type Choices } from "./consent";
+import { adContent, blocked, privatePage, readConsent, writeConsent, type Choices } from "./consent";
 
 // Tracking scripts remain active until the document is replaced.
 let trackingStarted = false;
@@ -45,6 +45,7 @@ export default function PrivacyControls({ publisher, messages, privacyUrl, offer
   const t = (key: string) => messages[key] || key;
   const dialog = useRef<HTMLDialogElement>(null);
   const path = usePathname();
+  const [inventory, setInventory] = useState(false);
   const [choices, setChoices] = useState(blocked);
   const [draft, setDraft] = useState(blocked);
   const [prompt, setPrompt] = useState(false);
@@ -60,6 +61,8 @@ export default function PrivacyControls({ publisher, messages, privacyUrl, offer
       try {
         saved = readConsent(window.localStorage);
       } catch { /* No access to browser storage. */ }
+      const published = document.querySelector<HTMLElement>("[data-published-page]")?.dataset.publishedPage;
+      setInventory(adContent(path, published));
       setPrompt(!saved);
       const next = saved ? { google: saved.google, vercel: saved.vercel, ads: offerAds && saved.ads } : blocked;
       setChoices(next);
@@ -77,19 +80,21 @@ export default function PrivacyControls({ publisher, messages, privacyUrl, offer
       window.removeEventListener("pageshow", sync);
       window.removeEventListener("mp-consent", sync);
     };
-  }, [offerAds]);
+  }, [offerAds, path]);
 
-  const allowed = privatePage(path) ? blocked : choices;
+  const allowed = useMemo(() => privatePage(path) ? blocked : {
+    ...choices, ads: offerAds && choices.ads && inventory,
+  }, [path, choices, offerAds, inventory]);
   useEffect(() => {
     const previous = active.current;
     active.current = allowed;
     if (allowed.google || allowed.vercel || allowed.ads) trackingStarted = true;
     if ((previous.google && !allowed.google) || (previous.vercel && !allowed.vercel) ||
         (previous.ads && !allowed.ads)) {
-      if (!privatePage(path)) clearTrackingCookies();
+      if (!privatePage(path) && (!choices.google || !choices.ads)) clearTrackingCookies();
       window.location.reload();
     }
-  }, [allowed, path]);
+  }, [allowed, choices, path]);
 
   function save(next: Choices) {
     dialog.current?.close();

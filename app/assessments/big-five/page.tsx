@@ -1,6 +1,7 @@
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
+import { methods } from "../../guides/methods";
 import { bigFiveGuides } from "../../guides/bigFive";
 import { factors } from "./instrument";
 
@@ -37,7 +38,7 @@ export default function BigFive() {
       </section>
       <section>
         <h2>Understanding your Big Five results</h2>
-        {bigFiveGuides.map(guide => (
+        {[...bigFiveGuides, ...methods.filter(g => ["reverse-scoring", "personality-percentiles", "online-test-reliability"].includes(g.slug))].map(guide => (
           <p key={guide.slug}><Link href={"/guides/" + guide.slug}>{guide.title} →</Link></p>
         ))}
       </section>

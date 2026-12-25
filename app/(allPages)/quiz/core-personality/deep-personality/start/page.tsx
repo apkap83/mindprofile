@@ -1,5 +1,6 @@
 "use client";
 
+import { leadingResult } from "@/lib/components/leader";
 import ResultSummary from "@/lib/components/ResultSummary";
 import ResultPrompt from "@/lib/components/ResultPrompt";
 import { useMemo, useState } from "react";
@@ -273,22 +274,12 @@ function calculateScores(answers: number[]): Scores {
 
   answers.forEach((value, index) => {
     const question = questions[index];
+    if (value === 0) return; // Unanswered while moving between steps.
     const finalValue = question.reverse ? 6 - value : value;
     scores[question.dimension] += finalValue;
   });
 
   return scores;
-}
-
-function getDominantTrait(scores: Scores) {
-  const entries = Object.entries(scores) as [Dimension, number][];
-  const [dimension, score] = entries.sort((a, b) => b[1] - a[1])[0];
-
-  return {
-    dimension,
-    score,
-    label: dimensionLabels[dimension],
-  };
 }
 
 function getResultDescription(dimension: Dimension) {
@@ -341,7 +332,7 @@ export default function DeepPersonalityQuizPage() {
 
     const finalAnswers = questions.map((_, index) => answers[index]);
     const finalScores = calculateScores(finalAnswers);
-    const finalTrait = getDominantTrait(finalScores);
+    const finalTrait = leadingResult(finalScores, dimensionLabels);
 
     setIsFinished(true);
 
@@ -380,13 +371,13 @@ export default function DeepPersonalityQuizPage() {
                 <div key={dimension}>
                   <div className="mb-1 flex justify-between text-sm text-slate-300">
                     <span>{dimensionLabels[dimension]}</span>
-                    <span>{score}/20</span>
+                    <span>{score}/50</span>
                   </div>
 
                   <div className="h-2 overflow-hidden rounded-full bg-white/20">
                     <div
                       className="h-full rounded-full bg-purple-300"
-                      style={{ width: `${(score / 20) * 100}%` }}
+                      style={{ width: `${(score / 50) * 100}%` }}
                     />
                   </div>
                 </div>

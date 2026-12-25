@@ -244,6 +244,7 @@ function calculateScores(answers: number[]): Scores {
 
   answers.forEach((value, index) => {
     const question = questions[index];
+    if (value === 0) return; // Unanswered while moving between steps.
     const finalValue = question.reverse ? 6 - value : value;
     scores[question.dimension] += finalValue;
   });

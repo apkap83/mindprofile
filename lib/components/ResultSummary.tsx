@@ -1,3 +1,5 @@
+import { leadingResult } from "./leader";
+
 type Props<Key extends string> = {
   scores: Record<Key, number>;
   labels: Record<Key, string>;
@@ -5,15 +7,13 @@ type Props<Key extends string> = {
 };
 
 export default function ResultSummary<Key extends string>({ scores, labels, describe }: Props<Key>) {
-  const keys = Object.keys(labels) as Key[];
-  const highest = Math.max(...keys.map(key => scores[key]));
-  const leaders = keys.filter(key => scores[key] === highest);
+  const { leaders, score: highest, label } = leadingResult(scores, labels);
   const tied = leaders.length > 1;
 
   return (
     <>
       <h1 className="mb-5 text-4xl font-bold md:text-6xl">
-        {tied ? "A shared lead" : labels[leaders[0]]}
+        {label}
       </h1>
       {tied && (
         <p className="mb-6">

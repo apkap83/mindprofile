@@ -1,5 +1,6 @@
 // Saved summaries retain their original English identifiers across languages.
 const labels: Record<string, string> = {
+  "A shared lead": "A shared lead",
   "A balanced profile": "A balanced profile",
   "A blended profile": "A blended profile",
   "Accountability": "Accountability",

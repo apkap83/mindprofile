@@ -474,3 +474,8 @@ html:not([lang=en]) .trait-picker button { font-size:clamp(11px,1vw,14px) }
   .cookie-panel { padding:18px }
   .cookie-banner { gap:10px; padding-bottom:8px; font-size:14px }
 }
+
+/* Long translated terms must fit the column even at high text zoom. */
+.library .group-row > *, .guide { min-width: 0; overflow-wrap: anywhere }
+.guide h1, .library h2, .library h3 { hyphens: auto }
+.guide :focus-visible, .library :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }

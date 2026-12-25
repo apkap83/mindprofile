@@ -17,7 +17,7 @@ type PageInfo = {
   alternates: { canonical: string; languages: { en: string } };
 };
 
-export default function SearchData({ page }: { page: PageInfo }) {
+export default function SearchData({ page, citation }: { page: PageInfo; citation?: string }) {
   const { canonical, languages } = page.alternates;
   const locale = localeOf(canonical.split("/")[1]);
   const [, section, slug] = languages.en.split("/");
@@ -45,14 +45,15 @@ export default function SearchData({ page }: { page: PageInfo }) {
     {
       "@type": "WebPage", "@id": url + "#page", name, description: page.description,
       url, inLanguage: locale, isPartOf: { "@id": origin + "/#website" },
+      ...(article && { mainEntity: { "@id": url + "#article" } }),
       ...(!home && { breadcrumb: { "@id": url + "#breadcrumbs" } }),
     },
     ...(article ? [{
-      "@type": "Article", headline: name, description: page.description,
+      "@type": "Article", "@id": url + "#article", citation, isAccessibleForFree: true, headline: name, description: page.description,
       mainEntityOfPage: { "@id": url + "#page" }, inLanguage: locale,
       author: organization, publisher: organization, url,
     }] : []),
   ];
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json.replace(/</g, "\\u003c") }} />;
+  return <script data-published-page={canonical} type="application/ld+json" dangerouslySetInnerHTML={{ __html: json.replace(/</g, "\\u003c") }} />;
 }

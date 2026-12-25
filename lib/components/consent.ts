@@ -5,7 +5,7 @@ export const oldOptOut = "mindprofile:optional-off";
 export const lifetime = 180 * 24 * 60 * 60 * 1000;
 
 // No certified CMP. Suppress AdSense in the EEA, UK and Switzerland.
-const restricted = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB UK CH".split(" "));
+const restricted = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB UK CH AX GF GP MQ RE YT MF IC EA EU EZ UN".split(" "));
 export function canOfferAds(country: string | null) {
   return !!country && /^[A-Z]{2}$/.test(country) && !restricted.has(country)
     && new Intl.DisplayNames("en", { type: "region", fallback: "none" }).of(country) !== undefined
@@ -32,4 +32,12 @@ export function writeConsent(storage: Storage, choices: Choices) {
 
 export function privatePage(path: string) {
   return /\/(login|profile|start)\/?$/.test(path);
+}
+
+// A route prefix alone cannot distinguish a real article from a 404.
+export function adContent(path: string, published: string | undefined) {
+  if (published !== path || privatePage(path)) return false;
+  const route = path.replace(/^\/(el|es)(?=\/|$)/, "") || "/";
+  return route === "/" || route === "/science" ||
+    /^\/(guides|quiz|assessments)(\/|$)/.test(route);
 }

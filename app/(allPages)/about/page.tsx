@@ -35,7 +35,7 @@ export default function AboutPage() {
       <p>We start with something a quiz leaves out. A result about social energy, for example, can’t tell you whether you enjoyed last night’s conversation. Our <Link href="/guides/after-a-first-conversation">guide to first conversations</Link> explores how to separate enjoyment, tiredness and your impression of the other person’s experience.</p>
       <p>In each guide we describe what researchers studied and where the comparison ends. A practical exercise is an invitation to observe your own experience. You can try it privately, without sending us your notes.</p>
       <h2>Access and privacy</h2>
-      <p>All quizzes and results are free. We do not require an account or payment details. When you finish, the site sends your score and result to our server. Most quizzes also send your individual answers. Read our <Link href="/privacy-policy">privacy policy</Link> for more information.</p>
+      <p>All quizzes and results are free. Your latest summary saves automatically in your account or, as a guest, in this browser. Sharing quiz data for improvement is a separate choice. Read our <Link href="/privacy-policy">privacy policy</Link> for more information.</p>
       <Link className="action" href="/quiz">Explore quizzes <ArrowRight size={18} /></Link>
     </main>
   );

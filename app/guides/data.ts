@@ -1,3 +1,4 @@
+import { methods } from "./methods";
 import { bigFiveGuides } from "./bigFive";
 
 export const guides = [
@@ -214,4 +215,4 @@ export const guides = [
   },
 ];
 
-export const allGuides = [...guides, ...bigFiveGuides];
+export const allGuides = [...guides, ...bigFiveGuides, ...methods];

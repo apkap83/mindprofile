@@ -1,5 +1,6 @@
 "use client";
 
+import { leadingResult } from "@/lib/components/leader";
 import ResultSummary from "@/lib/components/ResultSummary";
 import ResultPrompt from "@/lib/components/ResultPrompt";
 import { useMemo, useState } from "react";
@@ -249,22 +250,12 @@ function calculateScores(answers: number[]): Scores {
 
   answers.forEach((value, index) => {
     const question = questions[index];
+    if (value === 0) return; // Unanswered while moving between steps.
     const finalValue = question.reverse ? 6 - value : value;
     scores[question.dimension] += finalValue;
   });
 
   return scores;
-}
-
-function getDominantTrait(scores: Scores) {
-  const entries = Object.entries(scores) as [Dimension, number][];
-  const [dimension, score] = entries.sort((a, b) => b[1] - a[1])[0];
-
-  return {
-    dimension,
-    score,
-    label: dimensionLabels[dimension],
-  };
 }
 
 function getResultDescription(dimension: Dimension) {
@@ -320,7 +311,7 @@ export default function StressHandlingQuizPage() {
 
     const finalAnswers = questions.map((_, index) => answers[index]);
     const finalScores = calculateScores(finalAnswers);
-    const finalTrait = getDominantTrait(finalScores);
+    const finalTrait = leadingResult(finalScores, dimensionLabels);
 
     setIsFinished(true);
 
