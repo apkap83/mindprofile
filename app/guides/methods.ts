@@ -16,6 +16,11 @@ export const methods = [
       [
         "Test the interpretation",
         "To claim that this score predicts missed deadlines, a researcher would need independent records of deadlines, a relevant sample and a test of the prediction on new cases. For reflection, try a smaller experiment. Log the next three delays and check whether searching for materials actually cost you time."
+      ],
+      [
+        "How a question earns its place",
+        "Give two volunteers the statement “I keep my desk clear” and ask each to explain their rating. One describes sorting paperwork every afternoon. The other shares a desk and has to empty it after every shift. Both choose 5. Only one describes a habit they chose. A designer can catch this problem by asking people to talk through their answers before collecting hundreds of ratings.",
+        "A second check uses the pattern across respondents. Does the desk item tend to move with keeping track of appointments and organising files, or mainly with other questions about tidiness? If tidiness forms its own cluster, the designer has a decision to make. Reporting a separate score might preserve information that disappears in a broad average. That choice needs checking in another sample."
       ]
     ],
     question: "Which report would you keep?",
@@ -40,6 +45,11 @@ export const methods = [
       [
         "Read each sentence afresh",
         "Watch for a change from often to rarely. In a study of a fatigue questionnaire, reversed wording introduced confusion. That finding concerns a particular instrument. It gives you a reason to slow down, and no basis for assuming every repeated item is a lie detector."
+      ],
+      [
+        "How repetition changes the weight of an answer",
+        "Build a miniature patience scale. Give waiting in traffic a 2 and helping a beginner a 5. Weight the two situations equally and the mean is 3.5. Now add two more traffic questions, both rated 2. The mean falls to 2.75. You have learned nothing new about the beginner, yet the overall impression has changed.",
+        "For a driving study, that emphasis might be useful. For a mentoring programme, it would be hard to defend. Try sorting the questions you remember by setting, person and time period. Repeated wording may conceal a change in setting. Completely different wording can still ask you to recall the same incident."
       ]
     ],
     question: "Do these answers contradict each other?",
@@ -64,6 +74,11 @@ export const methods = [
       [
         "Find the spreadsheet error",
         "Take raw ratings 5, 1, 3, 2. Reverse only positions two and four. The points become 5, 5, 3, 4 for a total of 17. If a spreadsheet gives 11, check whether you imported points and reversed them again. Keep separate columns for answers and points. A blank has no mirror value."
+      ],
+      [
+        "When the same answer changes meaning",
+        "Consider “I worry about small things.” A rating of 5 might contribute five points to a worry scale and one point to a scale of emotional stability. Before comparing two reports, write down what a high score means on each. Reversing a number aligns the direction. It cannot make two different sets of questions interchangeable.",
+        "There is one useful shortcut when every item in the very same scale changes direction. Ten items scored from 1 to 5 contribute ten copies of 6 in the reversal formula. A total of 42 becomes 60 − 42 = 18. Subtracting from 50 would give 8, below the smallest possible total of 10. If only some items change direction, go back to those individual ratings."
       ]
     ],
     question: "Can an error hide in a correct total?",
@@ -88,6 +103,11 @@ export const methods = [
       [
         "Read the scale name carefully",
         "MindProfile’s Intellect/Imagination items ask how you describe your habits around ideas. For a learning decision, keep two records for a week. What did you choose to study when free? What could you demonstrate without notes the next day? The gap suggests where a different practice method might help."
+      ],
+      [
+        "The puzzle nobody chose",
+        "A teacher offers a choice between a word puzzle and a spatial puzzle. Most students who choose words finish quickly. Does the class have stronger verbal skills? We have no word scores for the students who chose shapes. The choice itself has decided whose performance we get to see.",
+        "A better classroom exercise records everyone’s first choice, then gives everyone both tasks. Half start with words and half with shapes so that fatigue does not always fall on the same task. Compare how accurately students predicted their own stronger performance. Even here, an easier word puzzle could give the whole class an apparent verbal advantage. Difficulty matters as much as order."
       ]
     ],
     question: "Would a timer settle the question?",
@@ -112,6 +132,11 @@ export const methods = [
       [
         "Separate opportunity from habit",
         "After a promotion you may lead more meetings by necessity. Check whether you also initiate conversations outside work. Record invitations made per opportunity in comparable weeks. One higher retest score after a busy month could reflect a new role, temporary circumstances or measurement error."
+      ],
+      [
+        "What changed when the children moved out?",
+        "At 48, Elena accepts two dinner invitations out of four. At 51 she accepts six out of twelve. Her diary shows three times as many evenings out. Her acceptance rate stayed at half. She also started a book group that generated eight of the invitations. Which part looks most like a change in initiative?",
+        "Starting the group is easy to miss if you count only evenings out. To follow your own pattern, separate invitations received, plans proposed and enjoyment afterwards. Repeat the record in a comparable season. If you also repeat a questionnaire, keep the version and language constant and note any change in whom you imagined as a typical comparison."
       ]
     ],
     question: "Can an unchanged average hide personal change?",
@@ -136,6 +161,11 @@ export const methods = [
       [
         "Trace the evidence",
         "Find the questionnaire name, item count, language, sample and scoring key. Evidence for a longer scale in another language may travel poorly. MindProfile separates published IPIP keys from exploratory quizzes. Our software checks verify arithmetic. Estimating reliability here would require response data and a study designed for that purpose."
+      ],
+      [
+        "Why a perfect correlation can miss a problem",
+        "Three people score 18, 27 and 36 on Monday. On Friday the same people score 23, 32 and 41. Plot each Monday score against its Friday partner and the points form a perfectly straight line. The correlation is +1. Yet every person gained five points. A reader tracking their own progress would care about that shift.",
+        "For a retest report, look for the average difference between occasions and the spread of individual differences. In this example the differences are 5, 5 and 5. A second group with changes of −5, 5 and 15 has the same average gain, with much less agreement about what happened to each person. Three fictional cases illustrate the calculation. Estimating precision for real users takes a larger, relevant sample."
       ]
     ],
     question: "Is a reliability of 0.90 a personal guarantee?",
@@ -160,6 +190,11 @@ export const methods = [
       [
         "What did the decision cost?",
         "Think about an invitation you declined. If you knew everyone would be welcoming, would you still prefer a quiet evening? Did you miss something important to you? These are prompts for reflection. If persistent fear disrupts work, school or relationships, consider speaking with a qualified mental health professional."
+      ],
+      [
+        "The meeting that looks different from the inside",
+        "Two colleagues both speak once during a meeting. One spends the first half listening, asks the question she prepared and leaves satisfied. The other rehearses a comment repeatedly, misses the chance to raise an important concern and spends the evening worrying about how she sounded. A tally of contributions gives them identical scores.",
+        "To describe an experience like this, divide a page into before, during and afterwards. What did you want to do? What occupied your attention? What, if anything, went unfinished? Add one detail about the setting, such as whether interruptions were common. This account can help you explain a concern to someone you trust without having to decide on a label first."
       ]
     ],
     question: "What would you ask a friend?",
@@ -184,6 +219,11 @@ export const methods = [
       [
         "Make the memory search fairer",
         "Before rating yourself, recall one occasion when you helped and one when you were unavailable. Count opportunities as well as successes. Four calls returned out of four tell a different story from four out of twenty. Keep the questionnaire’s own time frame throughout."
+      ],
+      [
+        "What a change of audience can reveal",
+        "Try describing your punctuality twice. Write one sentence for a close friend and another for a prospective manager. Perhaps you tell the friend about arriving late to dinner and the manager about opening the shop on time for a year. Both accounts can be accurate. Each audience brought a different set of memories to mind.",
+        "Now fix the evidence. Use the same ten appointments and define late as arriving after the agreed time. Count the late arrivals before writing either sentence again. If the stories still differ, underline the words that changed. “Only twice” and “twice already” put a different emphasis on the same record. A rating scale rarely shows that choice of emphasis."
       ]
     ],
     question: "Does an anonymous answer settle the issue?",
@@ -208,6 +248,11 @@ export const methods = [
       [
         "Questions for the recruiter",
         "Ask which skill the test addresses, how results influence the decision and whom to contact about accommodations. A useful follow-up for employers is whether the questionnaire improves prediction beyond the work sample in comparable candidates. MindProfile has no hiring validation or selection cutoffs. Keep its reports for personal reflection."
+      ],
+      [
+        "How a scoring rule changes a shortlist",
+        "Imagine two parts of the dispatch exercise, spotting scheduling errors and explaining the correction. Each has ten possible points. A candidate earns 10 and 4. Another earns 7 and 7. Adding the parts gives both 14. Requiring at least 6 on each part would advance only the second candidate. The same observations support two different decisions because the rules answer different questions.",
+        "Can excellent error detection compensate for a message that sends a driver to the wrong address? To investigate, the team could collect examples of actual dispatch mistakes and ask experienced staff to score anonymised messages independently. If reviewers disagree about what counts as a clear instruction, refine the scoring examples before debating a passing mark. The numbers here are invented for the exercise."
       ]
     ],
     question: "Who is missing from the follow-up?",
@@ -232,6 +277,11 @@ export const methods = [
       [
         "Who belongs in the comparison?",
         "Replace 18 and 22 with 35 and 37. Only four scores now fall below 32, giving 40 by the first rule. Ask how the sample was recruited, when, in which language and with which version. MindProfile reports raw IPIP totals. These invented groups supply no population norms."
+      ],
+      [
+        "Why two reports can disagree about the same person",
+        "Imagine a volunteer survey with 80 members of a public speaking club and 20 members of a reading group. Your score exceeds 20 of the speakers’ scores and 15 of the readers’ scores. Using the strict rule, you rank at 25 within the speaking club and 75 within the reading group. What rank would you expect in the combined survey?",
+        "Averaging 25 and 75 gives 50, which gives each club equal influence. Counting participants gives 35 out of 100. The larger club contributes four times as many observations. Neither calculation tells us where you stand among all adults. To interpret a published rank, check whether the report counted every respondent equally or adjusted the group weights, and which population those weights were meant to represent."
       ]
     ],
     question: "Are equal jumps in rank equally large?",
