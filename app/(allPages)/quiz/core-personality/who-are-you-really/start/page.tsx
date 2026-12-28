@@ -1,5 +1,6 @@
 "use client";
 
+import { measurement } from "@/lib/measurement";
 import SaveNotice from "@/lib/components/SaveNotice";
 import ResultPrompt from "@/lib/components/ResultPrompt";
 import { useState } from "react";
@@ -248,6 +249,7 @@ export default function QuizPage() {
   const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
 
   const handleAnswer = (answer: Answer) => {
+    if (currentQuestionIndex === 0) measurement.start("quiz");
     const next = [...answers, answer];
     setAnswers(next);
     if (next.length !== questions.length) return;

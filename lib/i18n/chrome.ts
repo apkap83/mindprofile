@@ -14,6 +14,8 @@ const cookieKeys = [
   "We use essential cookies to run this site. With your permission, we also use analytics and advertising.",
   "We use essential cookies to run this site. With your permission, we also measure how people use it.",
   "Learn more",
+  "Count test starts, completions and saves without answers or scores.",
+  "Optional measurement includes test starts, completions and saves.",
   "Customize",
   "Reject all",
   "Accept all",

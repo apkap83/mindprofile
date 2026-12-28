@@ -1,5 +1,5 @@
-export type Choices = { google: boolean; vercel: boolean; ads: boolean };
-export const blocked: Choices = { google: false, vercel: false, ads: false };
+export type Choices = { google: boolean; vercel: boolean; ads: boolean; counts: boolean };
+export const blocked: Choices = { google: false, vercel: false, ads: false, counts: false };
 export const key = "mindprofile:consent:v1";
 export const oldOptOut = "mindprofile:optional-off";
 export const lifetime = 180 * 24 * 60 * 60 * 1000;
@@ -19,7 +19,7 @@ export function readConsent(storage: Storage, now = Date.now()) {
     if (!value || !Number.isSafeInteger(value.expires) || value.expires <= now ||
         value.expires > now + lifetime || typeof value.google !== "boolean" ||
         typeof value.vercel !== "boolean" || typeof value.ads !== "boolean") return null;
-    return { google: value.google, vercel: value.vercel, ads: value.ads, expires: Number(value.expires) };
+    return { google: value.google, vercel: value.vercel, ads: value.ads, counts: value.counts === true, expires: Number(value.expires) };
   } catch { return null; }
 }
 

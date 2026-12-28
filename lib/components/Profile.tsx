@@ -1,4 +1,5 @@
 "use client";
+import { measurement } from "@/lib/measurement";
 import { navigateToProfile, privateNavigation } from "@/lib/components/AdSense";
 
 import { client } from "./auth-client";
@@ -248,11 +249,13 @@ function CompletedSummary({ result }: { result: Summary }) {
   const [destination, setDestination] = useState<string | null>();
 
   useEffect(() => {
+    const savedCount = measurement.finish(result.slug === "big-five" ? "big-five" : result.scores ? "short" : "quiz");
     if (isPending || sessionError) return;
     // Bind this completion to one identity, including across tab sign-in changes.
     if (started.current && (started.current.owner !== owner || started.current.attempt === attempt)) return;
     started.current = { owner, attempt };
     function finish(state: "save-complete" | "failed") {
+      if (state === "save-complete") savedCount?.();
       setDestination(owner ?? null);
       setStatus(state);
     }

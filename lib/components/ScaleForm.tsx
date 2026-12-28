@@ -1,3 +1,4 @@
+import { measurement } from "@/lib/measurement";
 import SaveNotice from "@/lib/components/SaveNotice";
 import { Check } from "lucide-react";
 import { getQuiz } from "./catalog";
@@ -124,9 +125,12 @@ export default function ScaleForm({
                         aria-label={question.question + " — " + option.text}
                         title={option.text}
                         aria-pressed={isSelected}
-                        onClick={() =>
-                          handleSelect(questionIndex, option.value)
-                        }
+                        onClick={() => {
+                          if (Object.keys(answers).length === 0) {
+                            measurement.start(scale ? (scale.count === 50 ? "big-five" : "short") : "quiz");
+                          }
+                          handleSelect(questionIndex, option.value);
+                        }}
                         className="flex justify-center"
                       >
                         <span

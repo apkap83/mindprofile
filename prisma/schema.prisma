@@ -102,3 +102,14 @@ model SavedResult {
   @@id([userId, slug])
   @@index([savedAt])
 }
+
+// Aggregate counters only. No account or per-visit rows.
+model ConversionCount {
+  day      DateTime @db.Date
+  locale   String
+  category String
+  stage    String
+  total    Int      @default(0)
+
+  @@id([day, locale, category, stage])
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { measurement } from "@/lib/measurement";
 import SaveNotice from "@/lib/components/SaveNotice";
 import { leadingResult } from "@/lib/components/leader";
 import ResultSummary from "@/lib/components/ResultSummary";
@@ -344,6 +345,7 @@ export default function WhatKindOfFriendAreYouQuizPage() {
   );
 
   const handleAnswer = async (dimension: Dimension) => {
+    if (currentQuestionIndex === 0) measurement.start("quiz");
     const newSelectedAnswers = {
       ...selectedAnswers,
       [currentQuestionIndex]: dimension,

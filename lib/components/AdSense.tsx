@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { measurement } from "@/lib/measurement";
 import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
@@ -64,7 +65,8 @@ export default function PrivacyControls({ publisher, messages, privacyUrl, offer
       const published = document.querySelector<HTMLElement>("[data-published-page]")?.dataset.publishedPage;
       setInventory(adContent(path, published));
       setPrompt(!saved);
-      const next = saved ? { google: saved.google, vercel: saved.vercel, ads: offerAds && saved.ads } : blocked;
+      const next = saved ? { google: saved.google, vercel: saved.vercel, ads: offerAds && saved.ads, counts: saved.counts } : blocked;
+      if (!next.counts || !privatePage(path)) measurement.reset();
       setChoices(next);
       if (saved && Number.isFinite(saved.expires)) {
         timer = window.setTimeout(sync, Math.max(1, Math.min(2147483647, saved.expires - Date.now())));
@@ -105,6 +107,7 @@ export default function PrivacyControls({ publisher, messages, privacyUrl, offer
       setDismissed(false);
       window.dispatchEvent(new Event("mp-consent"));
     } catch {
+      measurement.reset();
       setChoices(blocked);
       setUnavailable(true);
       setDismissed(true);
@@ -117,11 +120,12 @@ export default function PrivacyControls({ publisher, messages, privacyUrl, offer
   }
 
   const services = [
+    ["counts", "MindProfile", "Count test starts, completions and saves without answers or scores."],
     ["google", "Google Analytics", "Measure visits and how people use the site."],
     ["vercel", "Vercel Web Analytics", "Count page views and referral sources."],
     ...(offerAds ? [["ads", "Google AdSense", "Show and measure advertising."] as const] : []),
   ] as const;
-  const accept = () => save({ google: true, vercel: true, ads: offerAds });
+  const accept = () => save({ google: true, vercel: true, ads: offerAds, counts: true });
   return (
     <>
       <button type="button" onClick={settings}>{t("Cookie settings")}</button>
@@ -132,6 +136,7 @@ export default function PrivacyControls({ publisher, messages, privacyUrl, offer
             <p>{t(offerAds
               ? "We use essential cookies to run this site. With your permission, we also use analytics and advertising."
               : "We use essential cookies to run this site. With your permission, we also measure how people use it.")}{" "}
+              {t("Optional measurement includes test starts, completions and saves.")}{" "}
               <a href={privacyUrl}>{t("Learn more")}</a>
             </p>
           </div>
