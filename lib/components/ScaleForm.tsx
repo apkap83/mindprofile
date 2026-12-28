@@ -19,8 +19,8 @@ const defaultOptions = [
   {
     text: "Neutral",
     value: 3,
-    className: "border-white/40 bg-white/10",
-    selectedClassName: "bg-white/60",
+    className: "border-slate-400 bg-slate-400/10",
+    selectedClassName: "bg-slate-200!",
   },
   {
     text: "Agree",
