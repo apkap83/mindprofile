@@ -37,6 +37,7 @@ model User {
   sessions      Session[]
   accounts      Account[]
   results       SavedResult[]
+  purchases     ReportPurchase[]
 }
 
 model Session {
@@ -112,4 +113,18 @@ model ConversionCount {
   total    Int      @default(0)
 
   @@id([day, locale, category, stage])
+}
+
+// One account unlock per Stripe environment.
+model ReportPurchase {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  live      Boolean
+  attempt   String   @unique
+  sessionId String?  @unique
+  state     String   @default("pending")
+  locale    String
+  createdAt DateTime @default(now())
+
+  @@id([userId, live])
 }

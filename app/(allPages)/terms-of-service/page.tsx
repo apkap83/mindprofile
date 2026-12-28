@@ -93,6 +93,7 @@ export default function TermsOfServicePage() {
               Your use of the platform is also governed by our Privacy Policy,
               which explains how information may be collected and processed.
             </p>
+            <p className="leading-8">The optional Big Five report costs €9.99 once per account and includes future retakes. Standard results remain free. You can cancel before paying on Stripe. Contact us for payment or refund questions. Deleting your account removes access.</p>
           </section>
 
           <section>

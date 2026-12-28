@@ -1,0 +1,196 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { createPortal, flushSync } from "react-dom";
+import { factors } from "@/app/assessments/big-five/instrument";
+
+import styles from "./practice.module.css";
+
+import type { practice as makeReport } from "./practice";
+import { preview } from "./preview";
+
+type Rows = NonNullable<ReturnType<typeof makeReport>>;
+type Props = { scores: number[]; owner?: string };
+type Access = { state: string; live?: boolean; rows?: Rows; url?: string };
+
+export default function PracticeReport({ scores, owner }: Props) {
+  return <AccessPanel key={JSON.stringify([owner, scores])} scores={scores} owner={owner} />;
+}
+
+function AccessPanel({ scores, owner }: Props) {
+  const [access, setAccess] = useState<Access>({state: owner ? "checking" : "guest"});
+  const [request, setRequest] = useState({ action: "check" });
+  const [returned, setReturned] = useState("");
+  const expected = JSON.stringify(scores);
+  useEffect(() => {
+    if (!owner) return;
+    const controller = new AbortController();
+    const result = new URLSearchParams(location.search).get("checkout");
+    let timer: number | undefined;
+    async function run(retries: number) {
+      try {
+        const response = await fetch("/api/report", {
+          method: "POST", cache: "no-store", signal: controller.signal,
+          headers: { "Content-Type": "application/json", "X-Profile-Owner": owner! },
+          body: JSON.stringify({ action: request.action, locale: document.documentElement.lang }),
+        });
+        if (!response.ok) throw new Error();
+        const data: Access = await response.json();
+        if (controller.signal.aborted) return;
+        if (data.state === "redirect" && data.url && new URL(data.url).origin === "https://checkout.stripe.com") {
+          location.assign(data.url);
+          return;
+        }
+        if (data.state === "paid" && (!data.rows || data.rows.length !== 5 ||
+            JSON.stringify(data.rows.map(row => row.total)) !== expected)) {
+          setAccess({state:"missing"});
+          return;
+        }
+        setReturned(result ?? "");
+        setAccess(data);
+        if (data.state === "processing" && retries > 0) timer = window.setTimeout(() => run(retries-1), 2000);
+        if (result && (data.state === "paid" || result === "cancel")) {
+          const url = new URL(location.href);
+          url.searchParams.delete("checkout");
+          history.replaceState(history.state, "", url);
+          document.getElementById("practice")?.scrollIntoView();
+        }
+      } catch {
+        if (!controller.signal.aborted) setAccess({state:"unavailable"});
+      }
+    }
+    void run(request.action === "check" ? 3 : 0);
+    return () => { controller.abort(); clearTimeout(timer); };
+  }, [owner, request, expected]);
+
+  function submit(action: string) {
+    setAccess({state:"checking"});
+    setRequest({action});
+  }
+  if (access.state === "paid" && access.rows) {
+    return <FullReport rows={access.rows} show={returned === "success"} />;
+  }
+  const offer = access.state === "offer";
+  return (
+    <div id="practice" className={styles.box}>
+      <p className="kicker">Big Five · Premium</p>
+      <h3 className={styles.title}>Your Big Five in practice</h3>
+      <p>Explore five everyday situations, choose a seven-day experiment and keep a printable copy.</p>
+      <div className={styles.preview}>
+        <strong>Preview</strong> · {factors[0][0]}
+        <p>{preview(scores[0])}</p>
+      </div>
+      <div role="status">
+        {access.state === "checking" && <p>Checking access…</p>}
+        {access.state === "guest" && <p>To check premium access, sign in and copy your Big Five summary to your account.</p>}
+        {access.state === "disabled" && <p>Checkout is currently unavailable. Your standard results are free.</p>}
+        {access.state === "processing" && <p>Waiting for payment confirmation. Check again before paying.</p>}
+        {access.state === "missing" && <p>Open your latest saved Big Five result in your profile.</p>}
+        {access.state === "revoked" && <p>Access is paused after a refund or dispute. Please contact support.</p>}
+        {access.state === "unavailable" && <p>We could not verify access. Please try again.</p>}
+        {offer && returned === "cancel" && <p>Checkout cancelled. Your saved results are still available.</p>}
+      </div>
+      {access.state === "guest" && <a className="profile-btn" href="/login?intent=import">Sign in</a>}
+      {access.state === "revoked" && <a className="profile-btn" href="/contact">Contact</a>}
+      {["processing","unavailable"].includes(access.state) &&
+        <button type="button" className="profile-btn" onClick={() => submit("check")}>Check again</button>}
+      {offer && <>
+        <p>One payment unlocks this report and future Big Five retakes on this account. No subscription.</p>
+        <p><a className="underline" href="/terms-of-service" target="_blank" rel="noreferrer">Terms</a> · <a className="underline" href="/privacy-policy" target="_blank" rel="noreferrer">Privacy</a></p>
+        <button type="button" className="profile-btn" onClick={() => submit("buy")}>
+          {access.live ? "Continue to Stripe · €9.99" : "Test checkout · €9.99 · No real payment"}
+        </button>
+      </>}
+    </div>
+  );
+}
+
+function FullReport({ rows, show }: { rows: Rows; show: boolean }) {
+
+  const id = useId();
+  const opener = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(show);
+  const [printing, setPrinting] = useState(false);
+  const [focus, select] = useState(0);
+  const chosen = rows[focus];
+
+  function print() {
+    // Print only this report. Other results and account information stay off the page.
+    flushSync(() => setPrinting(true));
+    window.addEventListener("afterprint", () => setPrinting(false), { once: true });
+    window.print();
+  }
+
+  const title = <h3 className={styles.title}>Your Big Five in practice</h3>;
+  const body = (
+    <>
+      <h4>Five situations to explore</h4>
+      {rows.map(({ heading, total, reflection, exercise }, i) => (
+        <div className={styles.row} key={heading}>
+          <div className={styles.scale}><span>{factors[i][0]}</span><b>{total} / 50</b></div>
+          <div className={styles.track} aria-hidden="true"><i style={{left: (total-10)*2.5+"%"}} /></div>
+          <h5>{heading}</h5>
+          <p>{reflection}</p>
+          <p><strong>Try this</strong> · {exercise}</p>
+        </div>
+      ))}
+      <div className={styles.plan}>
+        <h4>Your seven-day experiment</h4>
+        <div className={styles.controls}>
+          <label htmlFor={id+"-focus"}>Choose your focus</label>
+          <select id={id+"-focus"} value={focus} onChange={event => select(Number(event.target.value))}>
+            {rows.map((row,i) => <option key={row.heading} value={i}>{row.heading}</option>)}
+          </select>
+        </div>
+        <h5 aria-live="polite">{chosen.heading}</h5>
+        <strong>Days 1–2 · Observe</strong>
+        <p>Pick one real situation. Write down what you usually do, what you expect to happen and one outcome you could actually observe.</p>
+        <strong>Days 3–5 · Try one change</strong>
+        <p>{chosen.exercise}</p>
+        <strong>Days 6–7 · Compare</strong>
+        <p>Repeat the exercise in a different setting. What helped both times? What depended on the people involved? Choose one thing to keep and one to drop.</p>
+        <div className={styles.notes}>
+          <h5>Your notes</h5>
+          <p>What happened? What would you change next time?</p>
+          <hr/><hr/><hr/>
+        </div>
+      </div>
+      <div className={styles.limit}>
+        <strong>How to read this report</strong>
+        <p>Each total runs from 10 to 50. We use 27–33 as a practical middle band to choose examples. These editorial prompts use only five totals. They do not measure ability, diagnose conditions or rank you against other people.</p>
+        <p>If you chose the same answer throughout, review the questions before interpreting any pattern.</p>
+      </div>
+    </>
+  );
+
+  return (
+    <div id="practice" className={styles.box}>
+      <p className="kicker">Big Five · Premium</p>
+      {title}
+      <p>Explore five everyday situations, choose a seven-day experiment and keep a printable copy.</p>
+      {!open && <div className={styles.preview}>
+        <strong>Preview</strong> · {chosen.heading}
+        <p>{chosen.reflection}</p>
+      </div>}
+      <button ref={opener} type="button" className="profile-btn" aria-expanded={open}
+        aria-controls={id} onClick={() => setOpen(!open)}>
+        {open ? "Close report" : "Open full report"}
+      </button>
+      <div id={id} hidden={!open}>
+        {open && <>
+          {body}
+          <div className="flex flex-wrap gap-4">
+            <button type="button" className="profile-btn" onClick={print}>Print report or save PDF</button>
+            <button type="button" className="underline" onClick={() => {
+              setOpen(false);
+              opener.current?.focus();
+            }}>Close report</button>
+          </div>
+        </>}
+      </div>
+      {printing && createPortal(<div className={styles.paper}>
+        <strong>MindProfile.io · IPIP</strong>{title}{body}
+      </div>, document.body)}
+    </div>
+  );
+}

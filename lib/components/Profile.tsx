@@ -3,6 +3,7 @@ import { measurement } from "@/lib/measurement";
 import { navigateToProfile, privateNavigation } from "@/lib/components/AdSense";
 
 import { client } from "./auth-client";
+import PracticeReport from "@/lib/components/PracticeReport";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { displayLabel } from "./resultLabels";
@@ -236,12 +237,12 @@ function useResults() {
     message: sessionError ? "Unable to check your sign-in. Please refresh." : message };
 }
 
-export function ProfileActions(result: Summary) {
+export function ProfileActions({showPractice, ...result}: Summary & { showPractice?: boolean }) {
   // A new report starts a new save. Repainting the chart must not repeat it.
-  return <CompletedSummary key={JSON.stringify([result.slug, result.label, result.scores])} result={result}/>;
+  return <CompletedSummary key={JSON.stringify([result.slug, result.label, result.scores])} result={result} showPractice={showPractice}/>;
 }
 
-function CompletedSummary({ result }: { result: Summary }) {
+function CompletedSummary({ result, showPractice }: { result: Summary; showPractice?: boolean }) {
   const { owner, isPending, sessionError, saved } = useResults();
   const [status, setStatus] = useState<"saving" | "save-complete" | "failed">("saving");
   const [attempt, retry] = useState(0);
@@ -285,6 +286,8 @@ function CompletedSummary({ result }: { result: Summary }) {
       <Card result={result}/>
       <Link href="/profile" className="text-purple-200 underline" onNavigate={navigateToProfile}>My profile →</Link>
     </div>
+    {showPractice && result.scores && !changed && !sessionError && !isPending && status === "save-complete" &&
+      <PracticeReport scores={result.scores} owner={owner}/>}
     <NextActivity current={result} saved={saved ?? []}/>
   </div>;
 }
@@ -418,6 +421,7 @@ export default function Dashboard() {
           <small>{new Date(entry.date).toLocaleDateString()}</small>
           <h2>{activity.title}</h2>
           {entry.scores?.length === 5 ? <Radar scores={entry.scores}/> : <p className="intro">{displayLabel(entry.label) ?? entry.scores![0]+" / 50 · IPIP raw score"}</p>}
+          {entry.slug === "big-five" && entry.scores && <PracticeReport owner={owner} key={entry.date} scores={entry.scores} />}
           <div className="mt-5 flex flex-wrap items-center gap-5">
             <Card key={entry.date} result={entry}/>
             <a href={activity.href}>Take again →</a>

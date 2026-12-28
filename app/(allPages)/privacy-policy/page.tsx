@@ -31,6 +31,7 @@ export default function PrivacyPolicyPage() {
         <p>Use “Withdraw and delete” on the result page to remove your shared record, or email us with your private reference later. Keep that reference safe because it allows deletion. For older results, give the quiz name and approximate completion time. We may be unable to identify a specific record. Please do not send answers or medical information.</p>
       </section>
       <section id="cookies">
+            <p className="leading-8">Stripe processes payments. We send a product identifier and a random checkout reference. We do not send your scores or answers to Stripe. We store the checkout reference, session ID, language, date and purchase status with your account until account deletion.</p>
         <h2>Cookies and your choices</h2>
         <p>When you choose a language, a first-party cookie (mp_language) remembers your selection for one year. You can change it in the menu or clear the cookie in your browser.</p>
         <p>MindProfile.io stores your choices in this browser for 180 days. Use “Cookie settings” in the footer to change them or withdraw permission at any time. Clearing site data removes your choices.</p>

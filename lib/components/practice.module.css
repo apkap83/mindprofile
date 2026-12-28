@@ -1,0 +1,44 @@
+.box {
+  margin-block: 2rem;
+  padding: clamp(16px,4vw,36px);
+  border: 1px solid #d8c1f744;
+  border-radius: 20px;
+  background: linear-gradient(135deg,#242039,#111a28);
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: var(--paper);
+}
+.box .title, .paper .title { font: 400 clamp(30px,4vw,48px)/1.1 var(--serif); letter-spacing: -.03em; margin: 14px 0 }
+.box h4, .paper h4 { font: 400 30px/1.2 var(--serif); margin: 28px 0 16px }
+.box h5, .paper h5 { font: 400 24px/1.25 var(--serif); margin: 16px 0 }
+.box p:not(:global(.kicker)), .paper p { line-height: 1.65; color: #d1d6de; margin: 8px 0 16px }
+.box strong, .scale b { color: var(--accent) }
+.preview { border-left: 2px solid var(--accent); padding-left: 16px; margin-block: 22px }
+.row { border-top: 1px solid var(--rule); padding-block: 22px 10px }
+.scale { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; font-size: 15px }
+.track { position: relative; margin: 14px 6px 20px; height: 4px; background: #5b556b }
+.track::before, .track i { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); content: ""; height: 12px; border-left: 1px solid var(--muted) }
+.track i { width: 12px; border: 6px solid var(--accent); border-radius: 50% }
+.box .plan { background: #0c111988; padding: clamp(14px,3vw,26px); border-radius: 14px }
+.plan h4 { margin-top: 0 }
+.controls select { display: block; width: 100%; padding: 12px; background: var(--ink); border: 1px solid var(--accent); border-radius: 8px; margin-top: 8px }
+.box :focus-visible { outline: 3px solid #ffda92; outline-offset: 3px }
+.limit { margin-block: 24px; font-size: 14px }
+.paper, .notes { display: none }
+@media print {
+  .box { display: none }
+  :global(body):has(> .paper) > :not(.paper) { display: none !important }
+  :global(body):has(> .paper) { display: block !important; height: auto !important; background: white !important }
+  .paper, .notes { display: block }
+  .paper, .paper * { color: black !important; border-color: #444 !important; overflow-wrap: anywhere }
+  .paper { font: 11pt/1.4 sans-serif }
+  .paper p { line-height: 1.4; margin: 6pt 0 10pt }
+  .paper .title { font-size: 24pt }
+  .paper h4 { break-after: avoid; font-size: 18pt }
+  .paper h5 { font-size: 15pt; margin: 8pt 0 }
+  .paper .row, .limit, .notes { break-inside: avoid }
+  .paper .track { border-bottom: 1px solid }
+  .plan { break-before: page }
+  .controls { display: none }
+  .notes hr { margin-top: 24pt }
+}

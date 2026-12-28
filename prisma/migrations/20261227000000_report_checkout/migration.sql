@@ -1,0 +1,10 @@
+CREATE TABLE "ReportPurchase" (
+  "userId" TEXT NOT NULL REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+  "live" BOOLEAN NOT NULL,
+  "attempt" TEXT NOT NULL UNIQUE,
+  "sessionId" TEXT UNIQUE,
+  "state" TEXT NOT NULL DEFAULT 'pending',
+  "locale" TEXT NOT NULL,
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY ("userId", "live")
+);
