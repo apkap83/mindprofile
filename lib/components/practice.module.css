@@ -42,3 +42,42 @@
   .controls { display: none }
   .notes hr { margin-top: 24pt }
 }
+
+.benefits { display:grid; gap:12px; margin-top:22px }
+.benefits li { display:flex; gap:12px; align-items:center; line-height:1.4 }
+.benefits svg { flex:none; width:19px; color:var(--accent) }
+.box .preview { padding:18px; background:#0b0f1b88; border-radius:0 12px 12px 0 }
+.box .preview p:last-child { margin-bottom:0 }
+.box .primary {
+  display:block;
+  width:100%;
+  border-radius:12px;
+  padding:15px;
+  background:var(--accent);
+  color:var(--ink);
+  font-weight:600;
+  line-height:1.4;
+}
+.box .primary:hover { background:#ebdfff }
+.box .unlocked { display:block; color:#88e0cf; margin-block:14px }
+@media(prefers-reduced-motion:no-preference) {
+  .checking::before {
+    content:"";
+    display:inline-block;
+    width:12px;
+    height:12px;
+    margin-right:10px;
+    border:2px solid var(--accent);
+    border-right-color:transparent;
+    border-radius:50%;
+    animation:spin .85s linear infinite;
+  }
+  @keyframes spin { to { transform:rotate(360deg) } }
+}
+@media print {
+  .paper .row { padding-block:10pt 4pt }
+  .paper .scale { font-size:11pt }
+  .paper .track i { border-color:black }
+  .paper .plan { background:none; padding:0 }
+  .paper h5 { break-after:avoid }
+}

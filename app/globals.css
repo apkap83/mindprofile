@@ -551,3 +551,29 @@ html:not([lang=en]) .trait-picker button { font-size:clamp(11px,1vw,14px) }
 .score-list small { color:var(--muted); font-weight:400 }
 .score-track { grid-column:1/-1; height:5px; background:#ffffff24; border-radius:5px }
 .score-track span { display:block; height:100%; border-radius:inherit }
+
+.saved-totals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,4vw,48px) }
+.saved-totals dt { color:var(--muted); font-size:14px; overflow-wrap:anywhere }
+.saved-totals dd { font-size:14px; font-variant-numeric:tabular-nums }
+.saved-totals b { color:var(--accent); font-size:32px; font-weight:500 }
+.saved-totals .score-track { display:block; margin-top:8px }
+.saved-totals .score-track span { background:var(--accent) }
+.saved-totals div + div .score-track span { background:#88e0cf }
+.report-link { display:flex; align-items:center; min-height:48px; margin-top:22px; border-bottom:1px solid var(--rule); color:var(--accent); font-weight:600 }
+.report-link:hover { text-decoration:underline }
+.result-index { max-height:16rem; overflow:auto }
+.result-index a { display:flex; align-items:center; gap:14px; padding:14px 4px; border-bottom:1px solid var(--rule) }
+.result-index a:focus-visible { outline-offset:-2px }
+.result-index a:hover,.result-index a span:last-child { color:var(--accent) }
+.result-index time { margin-left:auto; color:var(--muted); font-size:13px }
+.saved-result { scroll-margin-top:24px }
+.reading .saved-result h2 { margin-top:10px }
+.trait-reflection { text-align:left; line-height:1.6 }
+.trait-reflection blockquote { margin:16px 0; border-left:2px solid var(--accent); padding-left:16px; font:italic 21px/1.4 var(--serif); color:var(--accent) }
+.trait-reflection small { color:var(--muted) }
+@media(prefers-reduced-motion:no-preference) {
+  .score-track span { transform-origin:left; animation:score-fill .45s ease-out }
+  .score-list button { transition:background-color .2s,border-color .2s }
+  .trait-radar circle { transition:r .2s ease-out }
+  @keyframes score-fill { from { transform:scaleX(0) } }
+}

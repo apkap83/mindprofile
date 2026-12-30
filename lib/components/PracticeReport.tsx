@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { BookOpen, CalendarDays, Printer } from "lucide-react";
 import { createPortal, flushSync } from "react-dom";
 import { factors } from "@/app/assessments/big-five/instrument";
 
@@ -75,13 +76,18 @@ function AccessPanel({ scores, owner }: Props) {
     <div id="practice" className={styles.box}>
       <p className="kicker">Big Five · Premium</p>
       <h3 className={styles.title}>Your Big Five in practice</h3>
-      <p>Explore five everyday situations, choose a seven-day experiment and keep a printable copy.</p>
+      <ul className={styles.benefits}>
+        <li><BookOpen aria-hidden="true"/>Five situations to explore</li>
+        <li><CalendarDays aria-hidden="true"/>Your seven-day experiment</li>
+        <li><Printer aria-hidden="true"/>Print report or save PDF</li>
+      </ul>
       <div className={styles.preview}>
-        <strong>Preview</strong> · {factors[0][0]}
+        <div className={styles.scale}><strong>Preview</strong><span>{factors[0][0]} · {scores[0]}/50</span></div>
+        <div className={styles.track} aria-hidden="true"><i style={{left: (scores[0]-10)*2.5+"%"}} /></div>
         <p>{preview(scores[0])}</p>
       </div>
       <div role="status">
-        {access.state === "checking" && <p>Checking access…</p>}
+        {access.state === "checking" && <p className={styles.checking}>Checking access…</p>}
         {access.state === "guest" && <p>To check premium access, sign in and copy your Big Five summary to your account.</p>}
         {access.state === "disabled" && <p>Checkout is currently unavailable. Your standard results are free.</p>}
         {access.state === "processing" && <p>Waiting for payment confirmation. Check again before paying.</p>}
@@ -97,7 +103,7 @@ function AccessPanel({ scores, owner }: Props) {
       {offer && <>
         <p>One payment unlocks this report and future Big Five retakes on this account. No subscription.</p>
         <p><a className="underline" href="/terms-of-service" target="_blank" rel="noreferrer">Terms</a> · <a className="underline" href="/privacy-policy" target="_blank" rel="noreferrer">Privacy</a></p>
-        <button type="button" className="profile-btn" onClick={() => submit("buy")}>
+        <button type="button" className={styles.primary} onClick={() => submit("buy")}>
           {access.live ? "Continue to Stripe · €9.99" : "Test checkout · €9.99 · No real payment"}
         </button>
       </>}
@@ -110,9 +116,28 @@ function FullReport({ rows, show }: { rows: Rows; show: boolean }) {
   const id = useId();
   const opener = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(show);
+  useEffect(() => {
+    function reveal() {
+      if (location.hash === "#practice") {
+        setOpen(true);
+        document.getElementById("practice")?.scrollIntoView();
+      }
+    }
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, []);
   const [printing, setPrinting] = useState(false);
   const [focus, select] = useState(0);
   const chosen = rows[focus];
+
+  function closeReport() {
+    setOpen(false);
+    if (location.hash === "#practice") {
+      history.replaceState(history.state, "", location.pathname + location.search);
+    }
+    opener.current?.focus();
+  }
 
   function print() {
     // Print only this report. Other results and account information stay off the page.
@@ -167,13 +192,14 @@ function FullReport({ rows, show }: { rows: Rows; show: boolean }) {
     <div id="practice" className={styles.box}>
       <p className="kicker">Big Five · Premium</p>
       {title}
+      <strong className={styles.unlocked}>✓ Report unlocked</strong>
       <p>Explore five everyday situations, choose a seven-day experiment and keep a printable copy.</p>
       {!open && <div className={styles.preview}>
         <strong>Preview</strong> · {chosen.heading}
         <p>{chosen.reflection}</p>
       </div>}
-      <button ref={opener} type="button" className="profile-btn" aria-expanded={open}
-        aria-controls={id} onClick={() => setOpen(!open)}>
+      <button ref={opener} type="button" className={open ? "profile-btn" : styles.primary} aria-expanded={open}
+        aria-controls={id} onClick={() => open ? closeReport() : setOpen(true)}>
         {open ? "Close report" : "Open full report"}
       </button>
       <div id={id} hidden={!open}>
@@ -181,10 +207,7 @@ function FullReport({ rows, show }: { rows: Rows; show: boolean }) {
           {body}
           <div className="flex flex-wrap gap-4">
             <button type="button" className="profile-btn" onClick={print}>Print report or save PDF</button>
-            <button type="button" className="underline" onClick={() => {
-              setOpen(false);
-              opener.current?.focus();
-            }}>Close report</button>
+            <button type="button" className="underline" onClick={closeReport}>Close report</button>
           </div>
         </>}
       </div>

@@ -88,7 +88,7 @@ function TraitPlot({ scores, selected, preview = false }: { scores: number[]; se
   }
   const polygon = (values: number[]) => values.map((n,i) => point(i,n).join(",")).join(" ");
   return (
-    <svg viewBox={preview ? "20 15 210 202" : "-32 -4 314 252"} className="mx-auto w-full max-w-96" aria-hidden="true">
+    <svg viewBox={preview ? "20 15 210 202" : "-32 -4 314 252"} className="trait-radar mx-auto w-full max-w-96" aria-hidden="true">
       {[20,30,40,50].map(n => <polygon key={n} points={polygon(Array(5).fill(n))} fill="none" stroke={n===30 ? "#9183a8" : "#ffffff35"}/>)}
       <polygon points={polygon(scores)} fill="#d8b4fe33" stroke="#d8b4fe" strokeWidth="2"/>
       {scores.map((n,i) => {
@@ -108,7 +108,9 @@ function TraitPlot({ scores, selected, preview = false }: { scores: number[]; se
 }
 
 function Radar({ scores }: { scores: number[] }) {
-  const [selected, select] = useState(0);
+  // Start with the score furthest from the scale midpoint, without ranking people.
+  const [selected, select] = useState(() => scores.reduce((best, score, i) =>
+    Math.abs(score - 30) > Math.abs(scores[best] - 30) ? i : best, 0));
   return <div className="my-5 grid items-center gap-4 sm:grid-cols-2">
     <TraitPlot scores={scores} selected={selected}/>
     <div className="score-list" role="group" aria-label="Select a trait to explore">
@@ -122,9 +124,10 @@ function Radar({ scores }: { scores: number[] }) {
         </button>
       ))}
     </div>
-    <div className="sm:col-span-2" aria-live="polite">
+    <div className="trait-reflection sm:col-span-2" aria-live="polite">
       <strong>{factors[selected][0]} · {scores[selected]}/50</strong>
-      <p>{factors[selected][1]} {factors[selected][2]}</p>
+      <p>{factors[selected][1]}</p>
+      <blockquote>{factors[selected][2]}</blockquote>
       <small>Centre 10 · middle ring 30 · outer edge 50. Raw scores, not percentiles.</small>
     </div>
   </div>;
@@ -362,20 +365,22 @@ function AccountOverview({ name, saved }: { name?: string; saved?: Entry[] }) {
   const assessments = saved?.filter(row => row.scores).length ?? 0;
   return <>
     <p className="kicker">My profile</p>
-    <h1 className="wrap-anywhere" style={{ fontSize: "clamp(40px, 5vw, 64px)" }}>
+    <h1 className="wrap-anywhere" style={{ fontSize: "clamp(32px, 4vw, 48px)" }}>
       {displayName && displayName !== "Member" ? <>Welcome, <em>{displayName}</em></> : <>Your <em>results</em></>}
     </h1>
     <section aria-label="Saved results overview" className="rounded-3xl border border-purple-200/20 bg-linear-to-br from-[#252039] to-[#111d2b] p-6 sm:p-9">
       {!saved ? <ProfilePlaceholder/> : saved.length ? <>
-        <dl className="grid grid-cols-2 divide-x divide-white/15">
-          {([["Assessments", assessments], ["Quizzes", saved.length - assessments]] as const).map(([label, count]) =>
-            <div key={label} className="last:pl-6">
-              <dt className="text-sm text-slate-300">{label}</dt>
-              <dd className="mt-2 text-purple-200"><span className="text-4xl">{count}</span> saved</dd>
+        <dl className="saved-totals">
+          {([["Assessments", assessments, facets.length + 1], ["Quizzes", saved.length - assessments, quizzes.length]] as const).map(([label, count, total]) =>
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd><b>{count}</b> / {total} saved
+                <span className="score-track" aria-hidden="true"><span style={{ width: count / total * 100 + "%" }}/></span>
+              </dd>
             </div>)}
         </dl>
         {saved.some(entry => entry.slug === "big-five") && (
-          <a className="profile-btn mt-6 inline-block" href="#practice">Go to my Big Five report ↓</a>
+          <a className="report-link" href="#practice">Big Five · Premium ↓</a>
         )}
         <NextActivity current={saved[0]} saved={saved}/>
       </> : <>
@@ -430,9 +435,18 @@ export default function Dashboard() {
         </div>)}
       </details>}
       {owner && (saved.length ? <h2>Saved results</h2> : <ShortTests/>)}
+      {saved.length > 1 && <nav className="result-index" aria-label="Saved results">
+        {saved.map(entry => (
+          <a key={entry.slug} href={"#result-" + entry.slug}>
+            <span>{activities.find(a => a.slug === entry.slug)?.title}</span>
+            <time>{new Date(entry.date).toLocaleDateString()}</time>
+            <span aria-hidden="true">↓</span>
+          </a>
+        ))}
+      </nav>}
       {saved.map(entry => {
         const activity = activities.find(a => a.slug === entry.slug)!;
-        return <article className="daily-box mt-8" key={entry.slug}>
+        return <article id={"result-" + entry.slug} className="daily-box mt-8 saved-result" key={entry.slug}>
           <small>{new Date(entry.date).toLocaleDateString()}</small>
           <h2>{activity.title}</h2>
           {entry.scores?.length === 5 ? <Radar scores={entry.scores}/> : <p className="intro">{displayLabel(entry.label) ?? entry.scores![0]+" / 50 · IPIP raw score"}</p>}
