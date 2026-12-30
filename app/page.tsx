@@ -33,7 +33,6 @@ export default function Home() {
             <Link className="action" href="/assessments/big-five">Explore the Big Five <ArrowRight size={19} /></Link>
             <Link href="/quiz">Browse quizzes <ArrowUpRight size={17} /></Link>
           </div>
-          <p className="assurance"><Check size={17} /> Free personality tests. Optional premium report. No subscription.</p>
         </div>
       </section>
       <section className="wrap shelf">

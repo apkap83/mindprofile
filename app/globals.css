@@ -22,7 +22,7 @@ button:enabled { cursor:pointer }
 .mast nav,.foot { display:flex; align-items:center; gap:clamp(20px,3vw,48px); font-size:15px; color:#d5dae2 }
 .mast nav { min-height:82px }
 .brand { display:flex; align-items:center; gap:10px; margin-right:auto; font-size:24px; font-weight:650; letter-spacing:-.05em; color:white }
-.brand svg,.mast a[aria-current],.mast a:hover,.foot a:hover,em,.assurance svg,.topics svg,.entry svg { color:var(--accent) }
+.brand svg,.mast a[aria-current],.mast a:hover,.foot a:hover,em,.topics svg,.entry svg { color:var(--accent) }
 .foot { padding:34px 0; border-top:1px solid var(--rule); font-size:14px; flex-wrap:wrap }
 .foot a:first-child { margin-right:auto; font-weight:600 }
 .cover { isolation:isolate; position:relative; border-bottom:1px solid var(--rule); overflow:hidden }
@@ -38,8 +38,7 @@ h1,.shelf h2,.topics h3,.library :is(h2,h3),.reading h2,.essay h2,.reflect p:las
 .action { display:inline-flex; align-items:center; justify-content:center; gap:26px; padding:16px 25px; border-radius:8px; background:#decbf8; color:#181225; font-weight:600; transition:background .2s }
 .action:hover { background:#eee2ff }
 .cover .action,.reading .action { margin-top:34px }
-.assurance,.begin { display:flex; align-items:center; gap:9px; color:#d3d5df; font-size:14px; margin-top:20px }
-.assurance svg { flex:none }
+.begin { display:flex; align-items:center; gap:9px; color:#d3d5df; font-size:14px; margin-top:20px }
 .shelf,.library,.reading,.essay { padding-block:clamp(58px,6vw,104px) }
 .shelf h2,.library h2,.reading h2,.essay h2 { font-size:clamp(32px,3.25vw,50px); margin-block:18px 34px }
 .topics { display:grid; grid-template-columns:repeat(4,1fr); border-block:1px solid var(--rule) }
@@ -102,7 +101,6 @@ main>section.backdrop-blur-xl h1,.assessment h1 { font-size:clamp(34px,4vw,56px)
   .cover::before { background:linear-gradient(0deg,#0c1119 26%,#0c1119d9 53%,#0c111925 100%) }
   .cover h1 { font-size:clamp(40px,11.4vw,68px); margin:20px 0 }
   .cover .intro { max-width:100% }
-  .assurance { font-size:13px; align-items:flex-start }
   .kicker { font-size:11px }
   .foot { gap:18px }
   .foot a:first-child { width:100% }
