@@ -2,16 +2,13 @@ import Stripe from "stripe";
 import type { ReportPurchase } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { paymentState } from "./payment";
+import { paymentConfig } from "./config";
 
 export function payments() {
-  const { STRIPE_SECRET_KEY: key, STRIPE_WEBHOOK_SECRET: secret, STRIPE_MODE: mode, BETTER_AUTH_URL: base } = process.env;
-  if (!base || !secret?.startsWith("whsec_") || (mode !== "test" && mode !== "live") ||
-      !key || !(key.startsWith("sk_" + mode + "_") || key.startsWith("rk_" + mode + "_"))) return null;
-  const url = new URL(base);
-  if (mode === "live" && (url.protocol !== "https:" ||
-      (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"))) return null;
-  return { stripe: new Stripe(key, { timeout: 8000, maxNetworkRetries: 1 }),
-    live: mode === "live", origin: url.origin, secret };
+  const config = paymentConfig(process.env);
+  if (!config) return null;
+  const { key, ...settings } = config;
+  return { ...settings, stripe: new Stripe(key, { timeout: 8000, maxNetworkRetries: 1 }) };
 }
 
 export async function reconcile(stripe: Stripe, order: ReportPurchase) {
