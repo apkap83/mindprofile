@@ -29,7 +29,7 @@ export default function Home() {
             <Link className="action" href="/assessments/big-five">Explore the Big Five <ArrowRight size={19} /></Link>
             <Link href="/quiz">Browse quizzes <ArrowUpRight size={17} /></Link>
           </div>
-          <p className="assurance"><Check size={17} /> Free personality tests. No subscriptions. No recurring charges.</p>
+          <p className="assurance"><Check size={17} /> Free personality tests. Optional premium report. No subscription.</p>
         </div>
       </section>
       <section className="wrap shelf">
@@ -80,6 +80,39 @@ export default function Home() {
             <h2>{first.title}</h2><p>{first.description}</p></div>
           <Link className="action" href={first.href}>Preview quiz <ArrowRight size={18} /></Link>
         </aside>
+        <section className="home-science home-premium" aria-labelledby="premium-title">
+          <div>
+            <p className="kicker">Big Five Premium</p>
+            <h2 id="premium-title">Put your results into practice</h2>
+            <p className="intro">See how each of your five traits can shape an everyday situation, from joining a conversation to planning a busy week.</p>
+            <ul>
+              <li><Check aria-hidden="true" size={18} />Get practical suggestions based on your scores.</li>
+              <li><Check aria-hidden="true" size={18} />Choose one small change to try for seven days.</li>
+              <li><Check aria-hidden="true" size={18} />Print your report or save it as a PDF.</li>
+            </ul>
+            <p className="font-semibold">€9.99 once · No subscription</p>
+            <Link href="/assessments/big-five" className="mt-4">Start with the free Big Five test <ArrowRight size={17} /></Link>
+          </div>
+          <aside aria-labelledby="payments-title">
+            <h3 id="payments-title">Tests and payments</h3>
+            <details>
+              <summary>Are the tests free?</summary>
+              <p>Yes. All assessments, quizzes and standard results are free. You can see your scores without an account.</p>
+            </details>
+            <details>
+              <summary>Do I need a subscription?</summary>
+              <p>No. Big Five Premium is an optional report you can buy after saving your results to a verified account.</p>
+            </details>
+            <details>
+              <summary>Will I pay again if I retake the test?</summary>
+              <p>No. Your purchase covers updated reports every time you retake the Big Five on the same account. There are no recurring charges.</p>
+            </details>
+            <details>
+              <summary>How do I pay?</summary>
+              <p>Stripe processes your card payment. We never send your scores or answers to Stripe.</p>
+            </details>
+          </aside>
+        </section>
         <section className="editor-pick">
           <Image src="/dinner.svg" alt="Six people around a dinner table beside a window" width={640} height={410} />
           <div>

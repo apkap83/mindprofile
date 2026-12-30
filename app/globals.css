@@ -479,3 +479,14 @@ html:not([lang=en]) .trait-picker button { font-size:clamp(11px,1vw,14px) }
 .library .group-row > *, .guide { min-width: 0; overflow-wrap: anywhere }
 .guide h1, .library h2, .library h3 { hyphens: auto }
 .guide :focus-visible, .library :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+
+.home-premium { margin-top: clamp(44px, 6vw, 88px) }
+.home-premium ul { display: grid; gap: 12px; margin-block: 24px }
+.home-premium li { display: flex; gap: 10px; line-height: 1.55 }
+.home-premium svg { flex: none; color: var(--accent) }
+.home-premium li svg { margin-top: 3px }
+.home-premium h3 { margin-top: 0 }
+.home-premium details { border-top: 1px solid var(--rule) }
+.home-premium summary { cursor: pointer; padding-block: 16px; font-weight: 600 }
+.home-premium summary::marker { color: var(--accent) }
+.home-premium details p { padding-bottom: 18px }
