@@ -6,7 +6,7 @@ import { paymentState } from "./payment";
 export function payments() {
   const { STRIPE_SECRET_KEY: key, STRIPE_WEBHOOK_SECRET: secret, STRIPE_MODE: mode, BETTER_AUTH_URL: base } = process.env;
   if (!base || !secret?.startsWith("whsec_") || (mode !== "test" && mode !== "live") ||
-      !key?.startsWith("sk_" + mode + "_")) return null;
+      !key || !(key.startsWith("sk_" + mode + "_") || key.startsWith("rk_" + mode + "_"))) return null;
   const url = new URL(base);
   if (mode === "live" && (url.protocol !== "https:" ||
       (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"))) return null;

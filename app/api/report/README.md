@@ -7,3 +7,5 @@ Set server-only STRIPE_MODE=test, STRIPE_SECRET_KEY (sk_test_...), STRIPE_WEBHOO
 With a verified account and saved Big Five scores, cancel and retry, complete a test payment, revisit the profile, retake the test and try printing. Check a second account remains locked. Replay the completion event, then issue a sandbox full refund and verify access is revoked on reload. Monitor failed deliveries. Disputes and full refunds pause access until manual review. Partial refunds retain access. Dispute resolution does not automatically reinstate access.
 
 Before launch review pricing, tax, receipts, digital delivery terms, refund process and support details. Configure a separate live webhook at https://mindprofile.io/api/report/webhook and matching live keys with STRIPE_MODE=live on production only. Test purchases do not grant live access. Removing configuration disables access checks for existing buyers too. Keep webhooks running for existing orders.
+
+Restricted keys must match the configured mode (rk_live_ or rk_test_) and allow Checkout Sessions write, Payment Intents read and Charges read.
