@@ -20,14 +20,29 @@ export default function Home() {
   return (
     <main>
       <SearchData page={metadata} />
-      <section className="cover" style={{ position: "relative" }}>
-        <Image src="/img/landing-background-image.webp" alt="" fill priority sizes="100vw" />
+      <section className="cover">
+        <div className="portrait" aria-hidden="true">
+          <Image src="/img/landing-background-image.webp" alt="" fill priority sizes="100vw" />
+          <svg viewBox="0 0 480 320" preserveAspectRatio="xMidYMin slice" fill="none">
+            <g stroke="currentColor" strokeWidth=".38">
+              <ellipse cx="214" cy="122" rx="136" ry="55" transform="rotate(-27 214 122)" />
+              <ellipse cx="214" cy="122" rx="136" ry="55" transform="rotate(27 214 122)" />
+              <circle cx="214" cy="122" r="112" strokeDasharray="1 3" />
+            </g>
+            <g fill="currentColor">
+              <circle cx="335" cy="60" r="1.8" />
+              <circle cx="93" cy="184" r="1.8" />
+              <circle cx="335" cy="184" r="1.8" />
+              <path d="M214 3Q214 10 221 10Q214 10 214 17Q214 10 207 10Q214 10 214 3" />
+            </g>
+          </svg>
+        </div>
         <div className="wrap">
           <p className="kicker">Personality &amp; self-reflection</p>
           <h1>How well do you<br /><em>know yourself?</em></h1>
-          <p className="intro">Explore the patterns behind the decisions you make, the way you handle pressure and how you connect with others.</p>
+          <p className="intro">Discover how you make decisions, handle pressure and connect with others.</p>
           <div className="home-actions">
-            <Link className="action" href="/assessments/big-five">Explore the Big Five <ArrowRight size={19} /></Link>
+            <Link className="action" href="/assessments/big-five/start">Take the Big Five test <ArrowRight size={19} /></Link>
             <Link href="/quiz">Browse quizzes <ArrowUpRight size={17} /></Link>
           </div>
         </div>

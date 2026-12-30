@@ -25,16 +25,27 @@ button:enabled { cursor:pointer }
 .brand svg,.mast a[aria-current],.mast a:hover,.foot a:hover,em,.topics svg,.entry svg { color:var(--accent) }
 .foot { padding:34px 0; border-top:1px solid var(--rule); font-size:14px; flex-wrap:wrap }
 .foot a:first-child { margin-right:auto; font-weight:600 }
-.cover { isolation:isolate; position:relative; border-bottom:1px solid var(--rule); overflow:hidden }
-.cover img { object-fit:cover; object-position:50% 46%; z-index:-2 }
-.cover::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#070e17fa 0%,#080e17ed 23%,#080e178c 47%,transparent 77%),linear-gradient(0deg,#0c1119b8,transparent 36%) }
-.cover .wrap { padding-block:clamp(85px,8.5vw,150px) }
+.cover { isolation:isolate; position:relative; overflow:hidden; background:linear-gradient(115deg,#100f20,var(--ink) 55%) }
+.portrait {
+  position:absolute; inset:0 -6% 0 auto; width:82%; z-index:-2;
+  mask-image:linear-gradient(90deg,transparent,#000 45%);
+}
+.portrait img { object-fit:cover; object-position:50% top }
+.portrait svg { position:absolute; inset:0; width:100%; height:100%; color:#ffe2ab }
+.portrait g:first-child { opacity:.42 }
+.portrait g + g { filter:drop-shadow(0 0 2px #ffc063) }
+.cover::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,#0c1119cc 30%,#0c111978 51%,transparent 67%),linear-gradient(0deg,var(--ink),transparent 25%);
+}
+.cover .wrap { padding-block:clamp(74px,8vw,140px) clamp(92px,10vw,170px) }
+.cover h1 em { color:#dec7fa }
 .kicker,.entry span { display:flex; align-items:center; gap:14px; color:var(--accent); text-transform:uppercase; font:500 12px/1.6 var(--font-geist-mono),monospace; letter-spacing:.14em }
 .kicker:before { content:""; width:32px; height:1px; background:currentColor }
 h1,.shelf h2,.topics h3,.library :is(h2,h3),.reading h2,.essay h2,.reflect p:last-child { font-family:var(--serif); font-weight:400; line-height:1.07; letter-spacing:-.035em; text-wrap:balance }
 .cover h1 { margin:28px 0; font-size:clamp(62px,6.65vw,104px); line-height:1.01 }
 .intro,.feature div>p:last-child,.reading>p:not(.kicker) { max-width:58ch; font-size:clamp(17px,1.35vw,20px); color:#d1d6de; line-height:1.7 }
-.cover .intro { max-width:min(47%,48ch) }
+.cover .intro { max-width:min(43%,42ch); text-wrap:pretty }
 .action { display:inline-flex; align-items:center; justify-content:center; gap:26px; padding:16px 25px; border-radius:8px; background:#decbf8; color:#181225; font-weight:600; transition:background .2s }
 .action:hover { background:#eee2ff }
 .cover .action,.reading .action { margin-top:34px }
@@ -91,14 +102,14 @@ main>section.backdrop-blur-xl h1,.assessment h1 { font-size:clamp(34px,4vw,56px)
   .topics a:nth-child(3) { border-left:none }
   .topics a:nth-child(n+3) { border-top:1px solid var(--rule) }
   .cover .intro { max-width:58% }
-  .cover img { object-position:58% center }
+  .portrait { right:-12%; width:90% }
 }
 @media(max-width:720px) {
   .brand { font-size:20px; gap:6px }
   .brand svg { width:26px }
-  .cover .wrap { padding-block:184px 52px }
-  .cover img { object-position:66% top; height:76%!important }
-  .cover::before { background:linear-gradient(0deg,#0c1119 26%,#0c1119d9 53%,#0c111925 100%) }
+  .cover .wrap { padding-block:clamp(200px,55vw,318px) 28px }
+  .portrait { inset:0 auto auto -5%; width:110%; height:min(82vw,475px); mask-image:none }
+  .cover::before { background:linear-gradient(180deg,transparent min(30vw,160px),#0c1119cc min(55vw,318px),var(--ink) min(80vw,460px)) }
   .cover h1 { font-size:clamp(40px,11.4vw,68px); margin:20px 0 }
   .cover .intro { max-width:100% }
   .kicker { font-size:11px }
@@ -296,7 +307,14 @@ body { isolation: isolate }
   box-shadow: 0 0 0 4px var(--ink);
 }
 .home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 34px }
-.cover .home-actions .action { margin: 0 }
+.cover .home-actions .action { margin:0; border-radius:12px; box-shadow:0 6px 32px #c099ff18 }
+.home-actions a { min-height:46px }
+.home-actions svg { flex:none; transition:transform .2s ease }
+.home-actions a:is(:hover,:focus-visible) svg { transform:translateX(4px) }
+@media(max-width:540px) {
+  .home-actions { display:grid; gap:6px; margin-top:24px }
+  .home-actions a { justify-content:center }
+}
 .home-actions a + a, .home-science a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600 }
 .home-actions a + a:hover, .home-science a:hover { text-decoration: underline; text-underline-offset: 5px }
 .home-science {
