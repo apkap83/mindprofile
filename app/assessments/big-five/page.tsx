@@ -1,3 +1,4 @@
+import ReportSample from "@/lib/components/ReportSample";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
@@ -30,6 +31,7 @@ export default function BigFive() {
           </div>
         ))}</dl>
       </section>
+      <ReportSample />
       <section>
         <h2>Before you begin</h2>
         <p>Think of a few ordinary days. If you speak up every morning at work but rarely in a group of new people, give both settings a place in your answer. You can go back and change a rating before finishing.</p>

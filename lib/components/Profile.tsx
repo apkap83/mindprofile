@@ -198,11 +198,15 @@ function useResults() {
         if (owner) {
           const response = await fetch("/api/results", { cache: "no-store", headers: { "X-Profile-Owner": owner } });
           if (!response.ok) throw Error();
-          rows = await response.json();
+          const results: Entry[] = await response.json();
+          rows = results.filter(row => activities.some(activity => activity.slug === row.slug));
         }
         if (active) setSnapshot({owner, rows, local});
       } catch {
-        if (active) notify("Couldn’t load your results. Refresh to try again.");
+        if (active) {
+          setSnapshot(undefined);
+          notify("Couldn’t load your results. Refresh to try again.");
+        }
       }
     }
     refresh();
@@ -362,6 +366,9 @@ function AccountOverview({ name, saved }: { name?: string; saved?: Entry[] }) {
               <dd className="mt-2 text-purple-200"><span className="text-4xl">{count}</span> saved</dd>
             </div>)}
         </dl>
+        {saved.some(entry => entry.slug === "big-five") && (
+          <a className="profile-btn mt-6" href="#practice">Go to my Big Five report ↓</a>
+        )}
         <NextActivity current={saved[0]} saved={saved}/>
       </> : <>
         <h2 style={{ marginTop: 0 }}>No saved results yet</h2>

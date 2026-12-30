@@ -1,3 +1,5 @@
+import { facets } from "./assessments/facets";
+import { Compass, MessageCircle, Target } from "lucide-react";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import Daily from "@/lib/components/Daily";
@@ -6,6 +8,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { topics, getQuiz } from "@/lib/components/catalog";
+
+const facetIcons = { assertiveness: MessageCircle, "self-efficacy": Target, adventurousness: Compass };
 
 export const metadata = {
   title: "Free Personality Tests and Quizzes | MindProfile.io",
@@ -33,6 +37,24 @@ export default function Home() {
         </div>
       </section>
       <section className="wrap shelf">
+        <section className="short-tests" aria-labelledby="short-title">
+          <p className="kicker">Short assessments · 10 statements each</p>
+          <h2 id="short-title">One trait at a time</h2>
+          <div className="short-grid">
+            {facets.map(facet => {
+              const Icon = facetIcons[facet.slug];
+              return (
+                <Link key={facet.slug} href={"/assessments/" + facet.slug}>
+                  <Icon aria-hidden="true" size={30} strokeWidth={1.4} />
+                  <ArrowUpRight aria-hidden="true" size={20} />
+                  <h3>{facet.name}</h3>
+                  <p>{facet.intro}</p>
+                </Link>
+              );
+            })}
+          </div>
+          <Link className="compare-tests" href="/assessments">Compare all four assessments <ArrowRight size={18} /></Link>
+        </section>
         <Daily />
         <section className="home-science" aria-labelledby="science-title">
           <div>
@@ -52,12 +74,6 @@ export default function Home() {
             </dl>
             <p>The second statement runs in the opposite direction, so the key reverses the rating (6 − 4 = 2).</p>
           </aside>
-        </section>
-        <section className="mb-16">
-          <p className="kicker">Short assessments · 10 statements each</p>
-          <h2>One trait at a time</h2>
-          <p className="intro">Explore how you take the lead, approach unfamiliar experiences or judge your ability to get things done.</p>
-          <Link className="action mt-6" href="/assessments">Compare all four assessments <ArrowRight size={18} /></Link>
         </section>
         <p className="kicker">Exploratory quizzes · Four areas of reflection</p>
         <h2>What would you like to understand?</h2>

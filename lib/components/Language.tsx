@@ -4,7 +4,7 @@ import { languages, localPath, type Locale } from "@/lib/i18n/locale";
 
 const flags = { en: "🇬🇧", el: "🇬🇷", es: "🇪🇸" };
 
-export default function Language({ locale }: { locale: Locale }) {
+export default function Language({ locale, onOpen }: { locale: Locale; onOpen: () => void }) {
   const label = { en: "Language", el: "Γλώσσα", es: "Idioma" }[locale];
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -48,7 +48,7 @@ export default function Language({ locale }: { locale: Locale }) {
       }}>
       <button type="button" ref={trigger} className="language-trigger"
         aria-label={label + ", " + languages[locale]}
-        aria-expanded={open} onClick={() => setOpen(!open)}>
+        aria-expanded={open} onClick={() => { if (!open) onOpen(); setOpen(!open); }}>
         <span aria-hidden="true">{flags[locale]}</span>
         {locale.toUpperCase()}
         <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
