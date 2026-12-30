@@ -367,7 +367,7 @@ function AccountOverview({ name, saved }: { name?: string; saved?: Entry[] }) {
             </div>)}
         </dl>
         {saved.some(entry => entry.slug === "big-five") && (
-          <a className="profile-btn mt-6" href="#practice">Go to my Big Five report ↓</a>
+          <a className="profile-btn mt-6 inline-block" href="#practice">Go to my Big Five report ↓</a>
         )}
         <NextActivity current={saved[0]} saved={saved}/>
       </> : <>
