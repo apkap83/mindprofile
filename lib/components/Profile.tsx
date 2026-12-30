@@ -94,13 +94,13 @@ function TraitPlot({ scores, selected, preview = false }: { scores: number[]; se
       {scores.map((n,i) => {
         const [x,y] = point(i,n);
         const [a,b] = point(i,50);
-        const color = preview ? traitColors[i] : i === selected ? "#ffd992" : "#e4d7ff";
+        const color = traitColors[i];
         return <g key={i}>
           <line x1="125" y1="125" x2={a} y2={b} stroke={i===selected ? color : "#ffffff30"}/>
           <circle cx={x} cy={y} r={i===selected ? 6 : 3} fill={color}/>
           {!preview && <text x={i === 0 ? 125 : i < 3 ? 277 : -27} y={b + (i < 2 || i === 4 ? -12 : 21)}
             textAnchor={i === 0 ? "middle" : i < 3 ? "end" : "start"}
-            fill={i === selected ? "#ffd992" : "#e4d7ff"} fontSize="12">{factors[i][0]}</text>}
+            fill={i === selected ? color : "#e4d7ff"} fontSize="12">{factors[i][0]}</text>}
         </g>;
       })}
     </svg>
@@ -111,8 +111,16 @@ function Radar({ scores }: { scores: number[] }) {
   const [selected, select] = useState(0);
   return <div className="my-5 grid items-center gap-4 sm:grid-cols-2">
     <TraitPlot scores={scores} selected={selected}/>
-    <div className="grid gap-1">
-      {factors.map(([name],i) => <button type="button" className="profile-btn" aria-pressed={i===selected} key={name} onClick={() => select(i)}>{name} · {scores[i]}</button>)}
+    <div className="score-list" role="group" aria-label="Select a trait to explore">
+      {factors.map(([name], i) => (
+        <button type="button" aria-pressed={i === selected} key={name} onClick={() => select(i)}>
+          <span>{name}</span>
+          <b>{scores[i]}<small>/50</small></b>
+          <span className="score-track" aria-hidden="true">
+            <span style={{ width: ((scores[i] - 10) / 40 * 100) + "%", background: traitColors[i] }}/>
+          </span>
+        </button>
+      ))}
     </div>
     <div className="sm:col-span-2" aria-live="polite">
       <strong>{factors[selected][0]} · {scores[selected]}/50</strong>

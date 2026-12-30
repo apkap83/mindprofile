@@ -500,7 +500,21 @@ html:not([lang=en]) .trait-picker button { font-size:clamp(11px,1vw,14px) }
   border-radius:16px;
   background:linear-gradient(125deg,#201e31,#121c29);
 }
-.short-grid a { position:relative }
+.short-grid a { position:relative; display:flex; flex-direction:column; min-width:0 }
+.short-grid .trait-art { width:114px; max-width:65% }
+.short-grid p { flex:1; padding-bottom:22px }
+.short-grid .test-meta {
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px;
+  padding-top:14px; border-top:1px solid var(--rule); font-size:14px;
+}
+.short-grid small { margin-top:8px; color:var(--muted); overflow-wrap:anywhere }
+.short-grid a:focus-visible { outline:2px solid var(--accent); outline-offset:4px }
+.assessment-feature .kicker { flex-wrap:wrap }
+.assessment-feature { background:radial-gradient(ellipse at 82% 110%,#39304f,transparent 58%),linear-gradient(115deg,#231f35,#101b29) }
+@media(prefers-reduced-motion:no-preference) {
+  .short-grid svg + svg { transition:transform .2s ease }
+  .short-grid a:is(:hover,:focus-visible) svg + svg { transform:translate(3px,-3px) }
+}
 .short-grid a:nth-child(2) { background:linear-gradient(125deg,#142933,#121c29) }
 .short-grid a:nth-child(3) { background:linear-gradient(125deg,#2c222b,#171c29) }
 .short-grid a:hover { border-color:var(--accent) }
@@ -514,8 +528,8 @@ html:not([lang=en]) .trait-picker button { font-size:clamp(11px,1vw,14px) }
 .compare-tests:hover { text-decoration:underline }
 @media(max-width:900px) {
   .short-grid { grid-template-columns:1fr }
-  .short-grid h3 { margin:0 24px 12px 40px }
-  .short-grid svg:first-child { float:left; width:26px }
+  .short-grid h3 { margin-top:12px }
+  .short-grid .trait-art { width:78px }
 }
 .report-sample { margin-top:48px }
 .reading .report-sample h2 { margin-top:16px }
@@ -524,3 +538,16 @@ html:not([lang=en]) .trait-picker button { font-size:clamp(11px,1vw,14px) }
 .sample-scores button[aria-pressed=true] { background:var(--accent); color:var(--ink); font-weight:650 }
 .report-sample p.sample-copy { color:var(--paper); font:clamp(21px,2vw,26px)/1.4 var(--serif); margin-block:24px; padding-left:18px; border-left:2px solid var(--accent) }
 #practice { scroll-margin-top:24px }
+
+.score-list { display:grid; gap:4px; min-width:0 }
+.score-list button {
+  display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px;
+  padding:10px 14px; border:1px solid transparent; border-radius:12px;
+  text-align:left; font-size:15px; overflow-wrap:anywhere;
+}
+.score-list button:hover { background:#ffffff08 }
+.score-list button[aria-pressed=true] { border-color:#d8b4fe88; background:#d8b4fe12 }
+.score-list b { font-variant-numeric:tabular-nums }
+.score-list small { color:var(--muted); font-weight:400 }
+.score-track { grid-column:1/-1; height:5px; background:#ffffff24; border-radius:5px }
+.score-track span { display:block; height:100%; border-radius:inherit }
