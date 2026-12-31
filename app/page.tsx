@@ -55,7 +55,7 @@ export default function Home() {
           <p className="kicker">Short assessments</p>
           <h2 id="short-title">One trait at a time</h2>
           <FacetCards/>
-          <Link className="compare-tests" href="/assessments">Compare all four assessments <ArrowRight size={18} /></Link>
+          <Link className="compare-tests" href="/assessments">Compare all assessments <ArrowRight size={18} /></Link>
         </section>
         <Daily />
         <section className="home-science" aria-labelledby="science-title">

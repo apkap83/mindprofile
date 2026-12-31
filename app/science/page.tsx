@@ -50,7 +50,7 @@ export default function Science() {
         <p>Compare the <a href="https://ipip.ori.org/newBigFive5broadKey.htm">five 10-item keys</a> and <a href="https://ipip.ori.org/newScoringInstructions.htm">IPIP scoring instructions</a>. Reliability estimates reported there describe responses in the source samples. We have no corresponding estimate for MindProfile.io users.</p>
       </section>
       <section id="facets">
-        <h2>Three short IPIP scales</h2>
+        <h2>Five short IPIP scales</h2>
         <p>A facet describes a narrower tendency within a broad trait. Someone can enjoy talking with strangers and still be reluctant to take charge. The <Link href="/assessments">short assessments</Link> let you look at one tendency without completing a whole inventory.</p>
         {facets.map(f => (
           <p key={f.slug}><Link href={"/assessments/" + f.slug}>{f.name}</Link> · {f.domain} · <a href={source(f.slug)}>IPIP {f.code} scoring key</a><br/>{f.scope}</p>
@@ -72,6 +72,7 @@ export default function Science() {
       </section>
       <section>
         <h2>Version history</h2>
+        <p>Altruism and orderliness · IPIP A3 and C2</p>
         <p>Short scales v1.0 · First English release of E3, C1 and O4. Original IPIP wording and scoring directions, with five statements per screen. Results stay in page memory.</p>
         <p>Big Five v1.0 · First English release. We kept the IPIP sample’s wording, order, five response options and scoring directions. We shortened the instructions and split the form into ten screens of five statements. Answers stay in page memory.</p>
         <p>Found a discrepancy? <Link href="/contact">Send the statement number and version</Link> without your responses. Our <Link href="/editorial-policy">editorial policy</Link> explains how we handle corrections.</p>

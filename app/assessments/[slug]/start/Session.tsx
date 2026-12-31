@@ -63,6 +63,7 @@ function Report({ facet, answers, labels, review, restart }: ReportProps & { fac
           <button className="action" onClick={() => window.print()}>Print or save PDF</button>
           <button onClick={review}>Review answers</button>
           <button onClick={restart}>Clear and restart</button>
+          <Link href={"/guides/" + facet.guide}>Read the guide →</Link>
           <Link href="/assessments">More assessments →</Link>
         </div>
       </section>

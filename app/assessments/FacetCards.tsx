@@ -15,6 +15,16 @@ function TraitArt({ slug }: { slug: typeof facets[number]["slug"] }) {
           <circle key={r} cx="51" cy="43" r={r} opacity={1 - r / 52}/>)}
         <path d="M51 43 112 9m-19 10 5-11 13-6-4 9 10 2-13 7Z"/>
         <circle cx="51" cy="43" r="4" fill="currentColor"/>
+      </> : slug === "altruism" ? <>
+        {[0, 1, 2, 3].map(i => <g key={i} opacity={1 - i * .18}>
+          <circle cx="46" cy="43" r={19+i*5}/>
+          <circle cx="86" cy="43" r={19+i*5}/>
+        </g>)}
+        <circle cx="66" cy="43" r="4" fill="currentColor"/>
+      </> : slug === "orderliness" ? <>
+        {Array.from({ length: 15 }, (_, i) =>
+          <rect key={i} x={8+i%5*24} y={10+Math.floor(i/5)*24} width="17" height="17"
+            rx="4" fill={i === 7 ? "currentColor" : "none"} opacity={i === 7 ? 1 : .65}/>)}
       </> : <>
         <circle cx="80" cy="32" r="24" opacity=".45"/>
         <circle cx="80" cy="32" r="5" fill="currentColor"/>

@@ -4,6 +4,8 @@ import { keys, profile } from "./keys.ts";
 
 // One-based reversed positions after interleaving the IPIP keys.
 for (const [slug, reversed] of Object.entries({
+  altruism: [2, 4, 6, 8, 10],
+  orderliness: [2, 4, 6, 8, 10],
   assertiveness: [2, 4, 6, 8, 10],
   "self-efficacy": [2, 4, 6, 8],
   adventurousness: [2, 4, 6, 8, 9, 10],
@@ -19,6 +21,20 @@ for (const [slug, reversed] of Object.entries({
     }
     for (const bad of [0, undefined, 6, 2.5, "4"]) {
       assert.throws(() => profile(slug, [bad, ...Array(9).fill(3)]));
+    }
+  });
+}
+
+for (const locale of ["el", "es"]) {
+  test(locale + " preserves new scale scoring and translates every statement", async () => {
+    const local = await import("../(translations)/" + locale + "/assessments/keys.ts");
+    for (const slug of ["altruism", "orderliness"]) {
+      const items = local.keys[slug];
+      assert.equal(new Set(items.map(item => item.question)).size, 10);
+      items.forEach((item, index) => {
+        assert.notEqual(item.question, keys[slug][index].question);
+        assert.equal(item.reverse, keys[slug][index].reverse);
+      });
     }
   });
 }

@@ -89,4 +89,28 @@ export const bigFiveGuides = [
     source: "IPIP Big-Five factor markers",
     url: "https://ipip.ori.org/newBigFive5broadKey.htm",
   },
+  {
+    slug: "altruism-in-daily-life", quiz: null,
+    title: "Altruism in everyday life: when is help welcome?",
+    intro: "Your friend is moving. You arrive with boxes, but what they really need is someone to watch the dog.",
+    sections: [
+      ["What did you notice first?", "The empty shelves suggested packing. The dog waiting by the door was another clue. Which detail would you have acted on first, and why?"],
+      ["Make your offer easy to change", "Try asking whether a walk with the dog or an hour of packing would help more. Leave space for a third answer, including a quiet hour alone."],
+      ["Read your score alongside the reply", "The IPIP items ask about your usual behaviour. Your friend’s reply tells you what worked on this particular day. What would you ask before the next move?"],
+    ],
+    source: "IPIP A3",
+    url: "https://ipip.ori.org/newNEOKey.htm#altruism",
+  },
+  {
+    slug: "orderliness-in-daily-life", quiz: null,
+    title: "Orderliness: a tidy desk or a reliable routine?",
+    intro: "Two people share a workbench. One puts every tool away. The other lays out tomorrow’s tools before leaving.",
+    sections: [
+      ["Who uses the bench next?", "If the same person returns, the tools mark where to start. If a colleague arrives first, the same arrangement leaves them nowhere to work."],
+      ["Compare two answers", "The scale asks about both tidying and planning. You can enjoy planning tomorrow while leaving the bench full. Recall which habit you pictured for each rating."],
+      ["Try a handover", "Put tomorrow’s tools in a tray and clear the rest. Ask the next person what they had to move. Did the tray help you restart without slowing them down?"],
+    ],
+    source: "IPIP C2",
+    url: "https://ipip.ori.org/newNEOKey.htm#orderliness",
+  },
 ];

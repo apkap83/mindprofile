@@ -8,11 +8,13 @@ import FacetCards from "./FacetCards";
 
 export const metadata = publicMetadata({
   title: "IPIP Personality Tests and Short Scales | MindProfile.io",
-  description: "Choose the 50-item Big Five questionnaire or try a 10-item test of assertiveness, self-efficacy or adventurousness.",
+  description: "Compare the Big Five with short tests of assertiveness, self-efficacy, adventurousness, altruism and orderliness.",
   alternates: alternates("/assessments"),
 });
 
 const questions = {
+  altruism: "When do I offer help without being asked?",
+  orderliness: "How much structure do I like in daily tasks?",
   assertiveness: "How readily do I speak up when a group needs direction?",
   "self-efficacy": "How confident do I feel about handling difficult tasks?",
   adventurousness: "How often do I choose unfamiliar experiences?",

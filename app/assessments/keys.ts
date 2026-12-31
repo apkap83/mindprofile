@@ -37,6 +37,30 @@ export const keys = {
     { question: "Dislike new foods.", reverse: true },
     { question: "Am attached to conventional ways.", reverse: true },
   ],
+  altruism: [
+    { question: "Make people feel welcome.", reverse: false },
+    { question: "Look down on others.", reverse: true },
+    { question: "Anticipate the needs of others.", reverse: false },
+    { question: "Am indifferent to the feelings of others.", reverse: true },
+    { question: "Love to help others.", reverse: false },
+    { question: "Make people feel uncomfortable.", reverse: true },
+    { question: "Am concerned about others.", reverse: false },
+    { question: "Turn my back on others.", reverse: true },
+    { question: "Have a good word for everyone.", reverse: false },
+    { question: "Take no time for others.", reverse: true },
+  ],
+  orderliness: [
+    { question: "Like order.", reverse: false },
+    { question: "Often forget to put things back in their proper place.", reverse: true },
+    { question: "Like to tidy up.", reverse: false },
+    { question: "Leave a mess in my room.", reverse: true },
+    { question: "Want everything to be \"just right.\"", reverse: false },
+    { question: "Leave my belongings around.", reverse: true },
+    { question: "Love order and regularity.", reverse: false },
+    { question: "Am not bothered by messy people.", reverse: true },
+    { question: "Do things according to a plan.", reverse: false },
+    { question: "Am not bothered by disorder.", reverse: true },
+  ],
 } as const;
 
 export function profile(slug: keyof typeof keys, answers: Record<number, number>) {

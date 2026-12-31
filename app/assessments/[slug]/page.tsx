@@ -39,7 +39,7 @@ export default async function FacetPage(props: Props) {
         <h2>{f.lens}</h2>
         <p>{f.scene}</p>
         <p>{f.scope}</p>
-        <p><Link href={"/guides/" + f.guide}>Big Five · {f.domain} →</Link></p>
+        <p><Link href={"/guides/" + f.guide}>Read the guide →</Link></p>
         <h2>Reading your result</h2>
         <p>You’ll see a total from 10 to 50 and a breakdown of all ten answers. Some statements point in the opposite direction and are scored in reverse. Each answer counts equally.</p>
         <p>We use the <a href={source(f.slug)}>published IPIP {f.code} scale</a> on its own. MindProfile.io wrote the examples and reflection prompts. This version has no independent validation or diagnostic use. <Link href="/science#facets">See the method and limitations.</Link></p>

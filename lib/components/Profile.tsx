@@ -59,6 +59,8 @@ const related: Record<string, string[]> = {
   "builder-or-dreamer": ["adventurousness", "self-efficacy"],
   "introvert-extrovert-or-ambivert": ["assertiveness", "what-kind-of-friend-are-you"],
   "what-kind-of-friend-are-you": ["assertiveness", "introvert-extrovert-or-ambivert"],
+  "orderliness": ["self-efficacy", "how-disciplined-are-you"],
+  "altruism": ["what-kind-of-friend-are-you", "big-five"],
   "assertiveness": ["introvert-extrovert-or-ambivert", "big-five"],
   "self-efficacy": ["how-disciplined-are-you", "big-five"],
   "adventurousness": ["builder-or-dreamer", "big-five"],
@@ -67,7 +69,7 @@ const related: Record<string, string[]> = {
 function NextActivity({ current, saved }: { current?: Summary; saved: Entry[] }) {
   const seen = new Set([...saved.map(r => r.slug), current?.slug]);
   const order = current?.slug === "big-five" && current.scores
-    ? ["assertiveness","what-kind-of-friend-are-you","self-efficacy","how-do-you-handle-stress","adventurousness"]
+    ? ["assertiveness","altruism","orderliness","how-do-you-handle-stress","adventurousness"]
       .map((slug,i) => ({ slug, distance: Math.abs(current.scores![i]-30) }))
       .sort((a,b) => b.distance-a.distance).map(x => x.slug)
     : related[current?.slug ?? ""] ?? [];
@@ -136,6 +138,25 @@ function Radar({ scores }: { scores: number[] }) {
 function Card({ result }: { result: Summary }) {
   const [url, setUrl] = useState("");
   const [error, setError] = useState(false);
+  const [file, setFile] = useState<File>();
+  const [copy, setCopy] = useState<"ready" | "copied" | "manual">("ready");
+  const activity = activities.find(a => a.slug === result.slug)!;
+  // Only public catalogue paths are eligible. Never copy a profile or checkout URL.
+  const testLink = new URL(activity.href, "https://mindprofile.io").href;
+  async function copyTest() {
+    try {
+      await navigator.clipboard.writeText(testLink);
+      setCopy("copied");
+    } catch { setCopy("manual"); }
+  }
+  async function shareImage() {
+    if (!file) return;
+    try {
+      await navigator.share({ files: [file] });
+    } catch (reason) {
+      if (!(reason instanceof DOMException && reason.name === "AbortError")) setFile(undefined);
+    }
+  }
   function preview() {
     const canvas = document.createElement("canvas");
     canvas.width = 1080;
@@ -157,7 +178,7 @@ function Card({ result }: { result: Summary }) {
       ctx!.fillText(text,80,y,920);
     }
     line("MindProfile.io",120,"bold 44px Arial","#dabdf7");
-    line(activities.find(a => a.slug === result.slug)!.title,490,"68px Georgia");
+    line(activity.title,490,"68px Georgia");
     if (result.label) line(displayLabel(result.label)!,720,"84px Georgia","#dabdf7");
     result.scores?.forEach((n,i,arr) => {
       line((arr.length===5 ? factors[i][0] : "My score") + "   " + n + " / 50",610+i*110,"40px Arial");
@@ -167,13 +188,27 @@ function Card({ result }: { result: Summary }) {
       ctx.fillRect(80,640+i*110,920*(n-10)/40,8);
     });
     line(result.label ? "Exploratory quiz · For reflection" : "IPIP · Raw scores from 10 to 50",1240,"32px Arial","#c3cbd9");
+    line(testLink.replace("https://", ""),1300,"27px Arial","#dabdf7");
     setUrl(canvas.toDataURL("image/png"));
+    if (typeof navigator.canShare === "function" && typeof navigator.share === "function") canvas.toBlob(blob => {
+      if (!blob) return;
+      const image = new File([blob], result.slug + ".png", { type:"image/png" });
+      if (navigator.canShare({ files:[image] })) setFile(image);
+    });
   }
   return url ? <div className="my-4 w-full">
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img alt="Preview of the result card" src={url} width="270" height="338" className="mb-3 rounded-xl"/>
-    <a className="underline" href={url} download={result.slug+".png"}>Download PNG</a>
-    <button className="ml-5" type="button" onClick={() => setUrl("")}>Close preview</button>
+    <div className="share-actions">
+      {file && <button className="profile-btn" type="button" onClick={shareImage}>Share result image</button>}
+      <a href={url} download={result.slug+".png"}>Download PNG</a>
+      <button type="button" onClick={copyTest}>Copy test link without scores</button>
+      <button type="button" onClick={() => { setUrl(""); setCopy("ready"); setFile(undefined); }}>Close preview</button>
+    </div>
+    <div role="status">{copy === "copied" && "Link copied"}</div>
+    {copy === "manual" && <label>Copy the link below.
+      <input className="block w-full" readOnly value={testLink} onFocus={event => event.target.select()}/>
+    </label>}
   </div> : <button className="profile-btn" type="button" onClick={preview}>{error ? "Preview unavailable" : "Preview share card"}</button>;
 }
 
@@ -308,6 +343,8 @@ function CompletedSummary({ result, showPractice }: { result: Summary; showPract
 }
 
 const startingPoints = {
+  altruism: "When do I offer help without being asked?",
+  orderliness: "How much structure do I like in daily tasks?",
   assertiveness: "When do you speak up in a group?",
   "self-efficacy": "How confident are you about finishing a difficult task?",
   adventurousness: "How do you feel about breaking a familiar routine?",
