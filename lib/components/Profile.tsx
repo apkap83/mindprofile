@@ -1,4 +1,6 @@
 "use client";
+import ResultHistory from "./ResultHistory";
+import { readEntry, nextEntry, type Entry } from "@/lib/resultHistory";
 import { measurement } from "@/lib/measurement";
 import { navigateToProfile, privateNavigation } from "@/lib/components/AdSense";
 
@@ -17,7 +19,7 @@ const activities = [
   ...quizzes,
 ];
 type Summary = { slug: string; label?: string; scores?: number[] };
-type Entry = Summary & { date: number };
+
 const key = (slug: string) => "mindprofile:summary:v1:" + slug;
 
 function LoginLink({ register, hasResults, className, children }: {
@@ -32,19 +34,9 @@ function LoginLink({ register, hasResults, className, children }: {
 function read() {
   const list: Entry[] = [];
   for (const { slug } of activities) {
-    const raw = localStorage.getItem(key(slug));
-    if (!raw) continue;
-    try {
-      const row = JSON.parse(raw);
-      if (row.slug !== slug || !Number.isFinite(row.date)) continue;
-      if (quizzes.some(q => q.slug === slug)) {
-        if (typeof row.label !== "string") continue;
-        list.push({ slug, label: row.label, date: row.date });
-      } else if (Array.isArray(row.scores) && row.scores.length === (slug === "big-five" ? 5 : 1)
-        && row.scores.every((n: number) => Number.isInteger(n) && n >= 10 && n <= 50)) {
-        list.push({ slug, scores: row.scores, date: row.date });
-      }
-    } catch { /* Leave unreadable entries out of the profile. */ }
+    const entry = readEntry(localStorage.getItem(key(slug)), slug,
+      slug === "big-five" ? 5 : quizzes.some(q => q.slug === slug) ? 0 : 1);
+    if (entry) list.push(entry);
   }
   return list.sort((a,b) => b.date - a.date);
 }
@@ -212,18 +204,20 @@ function Card({ result }: { result: Summary }) {
   </div> : <button className="profile-btn" type="button" onClick={preview}>{error ? "Preview unavailable" : "Preview share card"}</button>;
 }
 
-async function remote(owner: string, method: "PUT" | "DELETE", summary: Summary) {
-  const {slug, scores, label} = summary;
+async function remote(owner: string, method: "PUT" | "DELETE" | "PATCH", body: {slug: string; scores?: number[]; label?: string; enabled?: boolean; date?: number; saveId?: string}) {
   const response = await fetch("/api/results", {
     method, keepalive: true, headers: { "Content-Type": "application/json", "X-Profile-Owner": owner },
-    body: JSON.stringify({slug, scores, label}),
+    body: JSON.stringify(body),
   });
   if (!response.ok) throw Error();
 }
 
-async function saveSummary(owner: string | undefined, result: Summary) {
-  if (owner) return remote(owner, "PUT", result);
-  localStorage.setItem(key(result.slug), JSON.stringify({ ...result, date: Date.now() }));
+async function saveSummary(owner: string | undefined, result: Summary, saveId: string | undefined = crypto.randomUUID?.()) {
+  const { slug, scores, label } = result;
+  const summary = { slug, scores, label, saveId };
+  if (owner) return remote(owner, "PUT", summary);
+  const previous = readEntry(localStorage.getItem(key(slug)), slug, scores?.length ?? 0);
+  localStorage.setItem(key(slug), JSON.stringify(nextEntry(previous, { ...summary, date: Date.now() })));
 }
 
 function useResults() {
@@ -270,12 +264,29 @@ function useResults() {
     };
   }, [owner, isPending, sessionError, version]);
 
+  async function setHistory(entry: Entry, enabled: boolean) {
+    setBusy(true);
+    notify("");
+    try {
+      const { slug, date } = entry;
+      if (owner) await remote(owner, "PATCH", { slug, date, enabled });
+      else {
+        const current = readEntry(localStorage.getItem(key(slug)), slug, entry.scores?.length ?? 0);
+        if (!current || current.date !== date) throw Error();
+        current.history = enabled ? current.history ?? [] : undefined;
+        localStorage.setItem(key(slug), JSON.stringify(current));
+      }
+      notify(enabled ? "History enabled." : "Earlier results deleted. History is off.");
+    } catch { notify("Couldn’t confirm the change. Refresh and try again."); }
+    finally { update(v => v + 1); setBusy(false); }
+  }
+
   async function change(result: Summary, remove = false, localOnly = false) {
     setBusy(true);
     notify("");
     try {
       if (!remove) await saveSummary(owner, result);
-      else if (owner && !localOnly) await remote(owner, "DELETE", result);
+      else if (owner && !localOnly) await remote(owner, "DELETE", { slug: result.slug });
       else localStorage.removeItem(key(result.slug));
       update(v => v + 1);
       notify(remove ? "Summary removed." : owner ? "Saved to your account." : "Saved in this browser.");
@@ -283,7 +294,7 @@ function useResults() {
     finally { setBusy(false); }
   }
   const visible = !isPending && !sessionError && snapshot?.owner === owner ? snapshot : undefined;
-  return { owner, isPending, sessionError, name: data?.user.name, email: data?.user.email, busy, change, saved: visible?.rows, local: visible?.local,
+  return { owner, isPending, sessionError, name: data?.user.name, email: data?.user.email, busy, change, setHistory, saved: visible?.rows, local: visible?.local,
     message: sessionError ? "Unable to check your sign-in. Please refresh." : message };
 }
 
@@ -296,6 +307,7 @@ function CompletedSummary({ result, showPractice }: { result: Summary; showPract
   const { owner, isPending, sessionError, saved } = useResults();
   const [status, setStatus] = useState<"saving" | "save-complete" | "failed">("saving");
   const [attempt, retry] = useState(0);
+  const saveId = useRef<string | undefined>(undefined);
   const started = useRef<{ owner?: string; attempt: number } | null>(null);
   const [destination, setDestination] = useState<string | null>();
 
@@ -310,7 +322,8 @@ function CompletedSummary({ result, showPractice }: { result: Summary; showPract
       setDestination(owner ?? null);
       setStatus(state);
     }
-    saveSummary(owner, result).then(() => finish("save-complete"), () => finish("failed"));
+    saveId.current ??= crypto.randomUUID?.();
+    saveSummary(owner, result, saveId.current).then(() => finish("save-complete"), () => finish("failed"));
   }, [isPending, sessionError, owner, result, attempt]);
 
   const changed = destination !== undefined && destination !== (owner ?? null);
@@ -397,8 +410,26 @@ function ShortTests() {
     </section>;
 }
 
+function Reflection({ entry }: { entry: Entry }) {
+  const { scores, slug, history } = entry;
+  const facet = facets.find(item => item.slug === slug);
+  const quiz = quizzes.find(item => item.slug === slug);
+  const previous = history?.[0]?.scores;
+  const distance = (score: number, i: number) => Math.abs(score - (previous?.[i] ?? 30));
+  const index = scores?.reduce((best, score, i) =>
+    distance(score, i) > distance(scores[best], best) ? i : best, 0) ?? 0;
+  const title = facet?.name ?? quiz?.title ?? factors[index][0];
+  return <details className="personal-reflection">
+    <summary>Reflect on your result · {title}</summary>
+    {quiz && <p>{quiz.scene}</p>}
+    <p>{facet?.practice ?? quiz?.reflection ?? factors[index][2]}</p>
+    <a href={"#result-" + slug}>View result ↓</a>
+  </details>;
+}
+
 function AccountOverview({ name, saved }: { name?: string; saved?: Entry[] }) {
   const displayName = name?.trim();
+  const comparisons = saved?.filter(row => row.history?.length) ?? [];
   const assessments = saved?.filter(row => row.scores).length ?? 0;
   return <>
     <p className="kicker">My profile</p>
@@ -416,9 +447,16 @@ function AccountOverview({ name, saved }: { name?: string; saved?: Entry[] }) {
               </dd>
             </div>)}
         </dl>
+        {!!comparisons.length && <div className="history-links">
+          <strong>Compare retakes</strong>
+          {comparisons.map(row => <a href={"#history-" + row.slug} key={row.slug}>
+            {activities.find(activity => activity.slug === row.slug)?.title} ↓
+          </a>)}
+        </div>}
         {saved.some(entry => entry.slug === "big-five") && (
           <a className="report-link" href="#practice">Big Five · Premium ↓</a>
         )}
+        <Reflection entry={saved[0]}/>
         <NextActivity current={saved[0]} saved={saved}/>
       </> : <>
         <h2 style={{ marginTop: 0 }}>No saved results yet</h2>
@@ -439,7 +477,7 @@ function ProfilePlaceholder() {
 }
 
 export default function Dashboard() {
-  const { owner, name, email, busy, change, saved, message, local } = useResults();
+  const { owner, name, email, busy, change, setHistory, saved, message, local } = useResults();
   const [error, setError] = useState("");
   async function logout() {
     try {
@@ -454,24 +492,23 @@ export default function Dashboard() {
       {owner ? <AccountOverview name={name}/> : <ProfilePlaceholder/>}
     </div>}
     {saved && <>
-      {owner ? <AccountOverview name={name} saved={saved}/> : saved.length ? <>
-        <p className="kicker">{saved.length} of {activities.length} saved</p>
-        <h1>My <em>profile</em></h1>
-        <NextActivity current={saved[0]} saved={saved}/>
-      </> : <FirstResult/>}
+      {owner || saved.length ? <AccountOverview name={name} saved={saved}/> : <FirstResult/>}
       {owner && !!local?.length && <details open={new URLSearchParams(window.location.search).get("intent") === "import"} className="my-6 rounded-xl border border-white/20 p-5">
         <summary className="cursor-pointer">Guest summaries on this device ({local.length})</summary>
         <p>Only copy your own results. The guest copy stays in this browser.</p>
+        <p>Only the latest summary is copied. Guest history stays in this browser.</p>
         {local.map(entry => <div key={entry.slug} className="my-4 grid gap-2">
           <strong>{activities.find(a => a.slug === entry.slug)?.title} · {new Date(entry.date).toLocaleDateString()}</strong>
           <span>{displayLabel(entry.label) ?? entry.scores?.join(" · ")}</span>
           <button className="profile-btn" disabled={busy} onClick={() => change(entry)}>
             {saved.some(r => r.slug === entry.slug) ? "Replace account summary with this copy" : "Copy to my account"}
           </button>
-          <button disabled={busy} onClick={() => change(entry,true,true)}>Remove guest copy</button>
+          <button disabled={busy} onClick={() => {
+            if (!entry.history?.length || window.confirm("Remove this result and all earlier summaries for this test?")) change(entry,true,true);
+          }}>Remove guest copy</button>
         </div>)}
       </details>}
-      {owner && (saved.length ? <h2>Saved results</h2> : <ShortTests/>)}
+      {saved.length ? <h2>Saved results</h2> : owner && <ShortTests/>}
       {saved.length > 1 && <nav className="result-index" aria-label="Saved results">
         {saved.map(entry => (
           <a key={entry.slug} href={"#result-" + entry.slug}>
@@ -487,11 +524,14 @@ export default function Dashboard() {
           <small>{new Date(entry.date).toLocaleDateString()}</small>
           <h2>{activity.title}</h2>
           {entry.scores?.length === 5 ? <Radar scores={entry.scores}/> : <p className="intro">{displayLabel(entry.label) ?? entry.scores![0]+" / 50 · IPIP raw score"}</p>}
-          {entry.slug === "big-five" && entry.scores && <PracticeReport owner={owner} key={entry.date} scores={entry.scores} />}
+          <ResultHistory key={entry.date} entry={entry} busy={busy} setHistory={setHistory}/>
+          {entry.slug === "big-five" && entry.scores && <PracticeReport owner={owner} key={"practice-" + entry.date} scores={entry.scores} />}
           <div className="mt-5 flex flex-wrap items-center gap-5">
             <Card key={entry.date} result={entry}/>
             <a href={activity.href}>Take again →</a>
-            <button type="button" className="underline" disabled={busy} onClick={() => change(entry,true)}>Remove</button>
+            <button type="button" className="underline" disabled={busy} onClick={() => {
+              if (!entry.history?.length || window.confirm("Remove this result and all earlier summaries for this test?")) change(entry,true);
+            }}>Remove</button>
           </div>
         </article>;
       })}
@@ -510,7 +550,7 @@ export default function Dashboard() {
         <span className="break-all">{email}</span>
         <button className="profile-btn" onClick={logout}>Sign out</button>
       </div>
-      <p className="mt-3">Your latest result for each test is saved automatically until you replace it or delete it.</p>
+      <p className="mt-3">Each test saves its latest result. You can enable history separately for each test.</p>
     </aside>}
   </>;
 }

@@ -93,6 +93,8 @@ model RateLimit {
 }
 
 model SavedResult {
+  history Json?
+  saveId  String?
   userId  String
   user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   slug    String
