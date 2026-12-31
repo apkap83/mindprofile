@@ -9,6 +9,6 @@ export default async function Login({ searchParams }: {
   const { token, error, mode, intent } = await searchParams;
   return <main className="wrap reading max-w-lg">
     <AccountForm {...providers()} token={typeof token === "string" ? token : undefined}
-      importGuest={intent === "import"} failed={!!error} register={mode === "register"} />
+      report={intent === "report"} importGuest={intent === "import"} failed={!!error} register={mode === "register"} />
   </main>;
 }

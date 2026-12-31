@@ -479,6 +479,37 @@ function ProfilePlaceholder() {
 export default function Dashboard() {
   const { owner, name, email, busy, change, setHistory, saved, message, local } = useResults();
   const [error, setError] = useState("");
+  const [chosenAccount, chooseAccount] = useState<Entry>();
+  if (owner && saved && local && new URLSearchParams(window.location.search).get("intent") === "report") {
+    const guest = local.find(row => row.slug === "big-five");
+    const account = saved.find(row => row.slug === "big-five");
+    const needsCopy = !account || (account !== chosenAccount && guest?.scores?.join() !== account.scores?.join());
+    return <>
+      <a className="text-purple-200 underline" href="/profile">My profile →</a>
+      <h1 className="mt-6">Big Five · Premium</h1>
+      <div role="status">{message}</div>
+      {guest && needsCopy ? <section className="daily-box mt-6">
+        <h2>Review your scores</h2>
+        <p>Only copy your own results. The guest copy stays in this browser.</p>
+        <table className="my-5 w-full text-sm">
+          <thead><tr><th scope="col" className="text-left">Score</th><th scope="col">This browser</th>
+            {account && <th scope="col">Your account</th>}</tr></thead>
+          <tbody>{factors.map(([name], i) => <tr key={name} className="border-t border-white/15">
+            <th scope="row" className="py-3 text-left font-normal wrap-anywhere">{name}</th>
+            <td className="text-center">{guest.scores?.[i]}</td>
+            {account && <td className="text-center">{account.scores?.[i]}</td>}
+          </tr>)}</tbody>
+        </table>
+        <button className="action" disabled={busy} onClick={() => change(guest)}>
+          {account ? "Replace account summary with this copy" : "Copy to my account"}
+        </button>
+        {account && <button type="button" className="mt-5 block underline" disabled={busy} onClick={() => chooseAccount(account)}>Keep my account scores and continue →</button>}
+      </section> : account?.scores ? <PracticeReport owner={owner} scores={account.scores}/> : <>
+        <p>No Big Five scores found. Open this page in the browser where you took the test.</p>
+        <Link className="action" href="/assessments/big-five/start">Take the free assessment →</Link>
+      </>}
+    </>;
+  }
   async function logout() {
     try {
       const response = await client.signOut();

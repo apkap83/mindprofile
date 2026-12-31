@@ -96,7 +96,7 @@ function AccessPanel({ scores, owner }: Props) {
       </details>}
       <div role="status">
         {access.state === "checking" && <p className={styles.checking}>Checking access…</p>}
-        {access.state === "guest" && <p>To check premium access, sign in and copy your Big Five summary to your account.</p>}
+        {access.state === "guest" && <p>Your account keeps your report available for future retakes. You’ll review your scores before payment.</p>}
         {access.state === "disabled" && <p>Checkout is currently unavailable. Your standard results are free.</p>}
         {access.state === "processing" && <p>Waiting for payment confirmation. Check again before paying.</p>}
         {access.state === "missing" && <p>Open your latest saved Big Five result in your profile.</p>}
@@ -104,7 +104,7 @@ function AccessPanel({ scores, owner }: Props) {
         {access.state === "unavailable" && <p>We could not verify access. Please try again.</p>}
         {offer && returned === "cancel" && <p>Checkout cancelled. Your saved results are still available.</p>}
       </div>
-      {access.state === "guest" && <a className="profile-btn" href="/login?intent=import">Sign in</a>}
+      {access.state === "guest" && <a className={styles.primary + " text-center"} href="/login?intent=report">Continue to Big Five Premium →</a>}
       {access.state === "revoked" && <a className="profile-btn" href="/contact">Contact</a>}
       {["processing","unavailable"].includes(access.state) &&
         <button type="button" className="profile-btn" onClick={() => submit("check")}>Check again</button>}

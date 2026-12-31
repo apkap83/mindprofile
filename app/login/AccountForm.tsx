@@ -8,11 +8,11 @@ import { client } from "@/lib/components/auth-client";
 const titles = { login: "Sign in", register: "Create account", forgot: "Send reset link", reset: "Set new password" };
 type Mode = keyof typeof titles;
 
-export default function AccountForm({ google, email, token, failed, register, importGuest }: {
-  google: boolean; email: boolean; token?: string; failed: boolean; register: boolean; importGuest: boolean;
+export default function AccountForm({ google, email, token, failed, register, report, importGuest }: {
+  google: boolean; email: boolean; token?: string; failed: boolean; register: boolean; report: boolean; importGuest: boolean;
 }) {
-  const callbackURL = importGuest ? "/profile?intent=import" : "/";
-  const loginURL = importGuest ? "/login?intent=import" : "/login";
+  const callbackURL = report ? "/profile?intent=report" : importGuest ? "/profile?intent=import" : "/";
+  const loginURL = report ? "/login?intent=report" : importGuest ? "/login?intent=import" : "/login";
   const [mode, change] = useState<Mode>(token ? "reset" : register ? "register" : "login");
   const [message, notify] = useState(failed ? "That link or sign-in attempt failed. Try again." : "");
   const [busy, setBusy] = useState(false);
@@ -59,16 +59,16 @@ export default function AccountForm({ google, email, token, failed, register, im
   async function social() {
     setBusy(true);
     try {
-      const response = await client.signIn.social({ provider: "google", callbackURL, errorCallbackURL: importGuest ? "/login?intent=import&error=google" : "/login?error=google" });
+      const response = await client.signIn.social({ provider: "google", callbackURL, errorCallbackURL: report ? "/login?intent=report&error=google" : importGuest ? "/login?intent=import&error=google" : "/login?error=google" });
       if (response.error) throw Error();
     } catch { notify("Couldn’t start Google sign-in. Please try again."); }
     finally { setBusy(false); }
   }
-  if (account.data && !token && !busy) return <><h1>Your account</h1><Link className="action" href="/profile" onNavigate={navigateToProfile}>Open my profile →</Link></>;
+  if (account.data && !token && !busy) return <><h1>Your account</h1>{report ? <a className="action" href={callbackURL}>Continue to Big Five Premium →</a> : <Link className="action" href="/profile" onNavigate={navigateToProfile}>Open my profile →</Link>}</>;
   return <div className="daily-box">
     <p className="kicker">MindProfile.io</p>
     <h1 className="my-5 text-4xl">{titles[mode]}</h1>
-    <p>Save your latest results across devices. You can still take every test as a guest.</p>
+    {report && regular ? <p>Sign in or create an account to review your Big Five scores before checkout. Signing in is free.</p> : <p>Save your latest results across devices. You can still take every test as a guest.</p>}
     {regular && google && (
       <button
         type="button"
