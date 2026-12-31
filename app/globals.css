@@ -674,3 +674,17 @@ html:not([lang=en]) .trait-picker button { font-size:clamp(11px,1vw,14px) }
   .retakes th:first-child { width:34% }
   .retakes :is(td,th) { padding-inline:2px }
 }
+.retakes:has(details:not([open])) { padding-block:4px }
+.retakes summary { cursor:pointer; padding-block:12px; color:var(--accent) }
+.score-history li > :is(button,div) {
+  display:grid; grid-template-columns:auto 1fr 2ch; gap:12px; align-items:center;
+  width:100%; padding:8px; border:1px solid transparent; border-radius:10px;
+  font-size:14px; font-variant-numeric:tabular-nums; text-align:left;
+}
+.score-history time { width:12ch }
+.score-history small { display:block; color:var(--muted) }
+.score-history button:hover { background:#ffffff0a }
+.score-history button[aria-pressed=true] { border-color:var(--accent); background:#cab2fc12 }
+.score-history .history-track { height:6px; border-radius:6px; background:#ffffff20 }
+.history-track > span { display:block; height:100%; background:currentColor; border-radius:inherit; position:relative }
+.history-track > span::after { content:""; position:absolute; right:-5px; top:-2px; width:10px; height:10px; border-radius:50%; background:currentColor }
