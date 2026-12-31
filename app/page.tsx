@@ -115,7 +115,7 @@ export default function Home() {
             <h3 id="payments-title">Tests and payments</h3>
             <details>
               <summary>Are the tests free?</summary>
-              <p>Yes. All assessments, quizzes and standard results are free. You can see your scores without an account.</p>
+              <p>Yes. All tests, quizzes and standard results are free. Only the optional Big Five Premium report costs money.</p>
             </details>
             <details>
               <summary>Do I need a subscription?</summary>
@@ -126,8 +126,8 @@ export default function Home() {
               <p>No. Your purchase covers updated reports every time you retake the Big Five on the same account. There are no recurring charges.</p>
             </details>
             <details>
-              <summary>How do I pay?</summary>
-              <p>Stripe processes your card payment. We never send your scores or answers to Stripe.</p>
+              <summary>How do I buy the Big Five Premium report?</summary>
+              <p>After the free Big Five test, open the Premium section of your results. Sign in if needed, save your scores to your account and select “Continue to Stripe” to pay €9.99 once. We never send your scores or answers to Stripe.</p>
             </details>
           </aside>
         </section>
