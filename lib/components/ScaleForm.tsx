@@ -7,32 +7,22 @@ const defaultOptions = [
   {
     text: "Strongly Disagree",
     value: 1,
-    className: "border-red-400 bg-red-400/10",
-    selectedClassName: "bg-red-400/70",
   },
   {
     text: "Disagree",
     value: 2,
-    className: "border-orange-400 bg-orange-400/10",
-    selectedClassName: "bg-orange-400/70",
   },
   {
     text: "Neutral",
     value: 3,
-    className: "border-slate-400 bg-slate-400/10",
-    selectedClassName: "bg-slate-200!",
   },
   {
     text: "Agree",
     value: 4,
-    className: "border-green-400 bg-green-400/10",
-    selectedClassName: "bg-green-400/70",
   },
   {
     text: "Strongly Agree",
     value: 5,
-    className: "border-emerald-400 bg-emerald-400/10",
-    selectedClassName: "bg-emerald-400/70",
   },
 ];
 
@@ -88,25 +78,28 @@ export default function ScaleForm({
           </div>
         </div>
 
-        <div className="mb-8 rounded-2xl border border-white/20 bg-white/10 p-6 text-center shadow-2xl backdrop-blur-xl">
+        <div className="scale-intro">
           <h1 tabIndex={-1}>{quiz.title}</h1>
           <p>{scale?.instruction ?? "Choose how much you agree with each statement based on a typical week."}</p>
           {currentStep === 0 && <SaveNotice/>}
         </div>
 
-        <div className="scale-key grid grid-cols-5 text-center font-medium">
-          {answerOptions.map((option) => (
-            <div
-              key={option.value}
-              className="flex flex-col items-center gap-2"
-            >
-              <span className={`scale-number ${option.className}`}>{option.value}</span>
-              <span>{option.text}</span>
-            </div>
-          ))}
+        <div className="scale-key">
+          <span className="scale-count" role="status">{answered} / {quiz.count} answered</span>
+          <div className="scale-labels">
+            {answerOptions.map((option) => (
+              <div
+                key={option.value}
+                className="scale-label"
+              >
+                <span className="scale-number">{option.value}</span>
+                <span>{option.text}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="grid gap-5">
+        <div className="scale-rows">
           {currentQuestions.map((question, localIndex) => {
             const questionIndex = startIndex + localIndex;
             const selectedValue = answers[questionIndex];
@@ -116,13 +109,13 @@ export default function ScaleForm({
                 key={questionIndex}
                 id={"statement-" + questionIndex}
                 data-answered={selectedValue !== undefined}
-                className="rounded-2xl border border-white/20 bg-white/10 p-6 text-center shadow-xl backdrop-blur-xl"
+                className="scale-row"
               >
-                <p className="mb-6 text-lg font-medium text-white md:text-xl">
+                <p className="scale-question">
                   <span className="statement-index">{questionIndex + 1}.</span> {question.question}
                 </p>
 
-                <div className="grid grid-cols-5 gap-2">
+                <div className="scale-options">
                   {answerOptions.map((option) => {
                     const isSelected = selectedValue === option.value;
 
@@ -141,19 +134,7 @@ export default function ScaleForm({
                         }}
                         className="flex justify-center"
                       >
-                        <span
-                          className={`flex h-12 w-12 items-center justify-center rounded-full border-2 transition hover:scale-110 ${
-                            option.className
-                          } ${
-                            isSelected
-                              ? `scale-110 ring-4 ring-white/30 ${option.selectedClassName}`
-                              : ""
-                          }`}
-                        >
-                          {isSelected ? (
-                            <Check className="h-7 w-7 stroke-4 text-black" />
-                          ) : option.value}
-                        </span>
+                        <span>{option.value}</span>
                       </button>
                     );
                   })}
@@ -164,16 +145,15 @@ export default function ScaleForm({
         </div>
 
         <div className="scale-status">
-          <span role="status">{answered} / {quiz.count} answered</span>
           {allCurrentAnswered ? <span><Check size={16} aria-hidden="true"/> All five answered.</span> :
             <button type="button" onClick={focusMissing}>Jump to unanswered statement</button>}
-        </div>
-        <div className="scale-actions">
-          {handleBack && <button type="button" onClick={handleBack}>Previous five</button>}
-          <button type="button" className="action" onClick={handleNext} disabled={!allCurrentAnswered}>
-            {currentStep === totalSteps - 1 ? "See My Result" : "Next"}
-            <ArrowRight size={18} aria-hidden="true"/>
-          </button>
+          <div className="scale-actions">
+            {handleBack && <button type="button" onClick={handleBack}>Previous five</button>}
+            <button type="button" className="action" onClick={handleNext} disabled={!allCurrentAnswered}>
+              {currentStep === totalSteps - 1 ? "See My Result" : "Next"}
+              <ArrowRight size={18} aria-hidden="true"/>
+            </button>
+          </div>
         </div>
       </section>
     </main>

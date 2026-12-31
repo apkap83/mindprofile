@@ -95,7 +95,7 @@ main>section.backdrop-blur-xl h1,.assessment h1 { font-size:clamp(34px,4vw,56px)
 .assessment button.text-left { border-radius:10px; font-size:17px; padding:16px 20px }
 .assessment button.text-left:hover { border-color:var(--accent); scale:1; background:#d8b4fe14 }
 .assessment button[aria-pressed] span { width:min(12vw,48px); height:min(12vw,48px) }
-.assessment article { padding:24px 14px }
+.assessment:not(.scale-form) article { padding:24px 14px }
 .assessment .grid-cols-5 { overflow-wrap:anywhere; gap:4px }
 @media(max-width:980px) {
   .topics { grid-template-columns:1fr 1fr }
@@ -142,58 +142,49 @@ main>section.backdrop-blur-xl h1,.assessment h1 { font-size:clamp(34px,4vw,56px)
 
 /* Five-point scales: align the legend and each response column. */
 .assessment:has(article) { padding-block: 20px; min-height: auto }
-.assessment section:has(article) {
-  --scale: clamp(340px, 42vw, 390px);
-  max-width: 930px;
-  margin-top: 0;
+.scale-form section {
+  --scale:clamp(420px,50vw,480px);
+  max-width:980px;
+  margin-top:0;
 }
-.assessment section:has(article) > .mb-8 { margin-bottom: 12px }
-.assessment section:has(article) > div:has(h1) {
-  padding: 4px 0;
-  background: transparent;
-  border: none;
-  text-align: left;
+.scale-form section > .mb-8 { margin-bottom:22px }
+.scale-intro { margin-bottom:24px }
+.scale-intro h1 { font-size:clamp(27px,3vw,36px); line-height:1.16; text-wrap:balance }
+.scale-intro h1 + p { max-width:82ch; font-size:16px; line-height:1.55; margin-top:10px; color:#dce1ed }
+.scale-intro p + p { margin:14px 0 0; border-left:2px solid #cdb0ef66; padding-left:12px; color:var(--muted); line-height:1.5 }
+.scale-key,.scale-row {
+  display:grid; grid-template-columns:minmax(0,1fr) var(--scale); gap:16px;
+  align-items:center; padding:10px 18px; border:1px solid var(--rule);
 }
-.assessment section:has(article) h1 { font-size: clamp(27px, 3vw, 35px) }
-.assessment section:has(article) h1 + p { font-size: 14px; line-height: 1.4; margin-top: 6px }
-.assessment section:has(article) > .grid-cols-5 {
-  width: var(--scale);
-  margin: 0 15px 6px auto;
-  padding: 0;
-  background: transparent;
-  border: none;
-  font-size: 12px;
-  line-height: 1.25;
+.scale-key { background:#201f31; border-radius:16px 16px 0 0; font-size:14px }
+.scale-count { color:var(--accent); font-variant-numeric:tabular-nums }
+.scale-labels,.scale-options { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)) }
+.scale-label { align-self:center; text-align:center; font-size:12px; line-height:1.35; color:#e1dbef; padding:0 3px; hyphens:auto; overflow-wrap:anywhere; text-wrap:balance }
+.scale-number { display:none }
+.scale-row { background:#151c27; border-top:0; scroll-margin-top:160px }
+.scale-row:last-child { border-radius:0 0 16px 16px }
+.scale-question { display:flex; gap:10px; line-height:1.45; font-size:16px; text-align:left }
+.scale-options button { min-height:44px; align-items:center; border-radius:10px }
+.scale-form .scale-options button[aria-pressed] span {
+  display:grid; place-items:center; width:34px; height:34px; border:1px solid #777c92;
+  border-radius:50%; font-size:14px; font-weight:500; color:#e4e6f4;
 }
-.assessment section > .scale-key > div { gap: 4px; justify-content: start }
-.assessment section > .grid-cols-5 .rounded-full { width: 10px; height: 10px }
-.assessment section > div:has(> article) { gap: 6px }
-.assessment article {
-  display: grid;
-  grid-template-columns: 1fr var(--scale);
-  align-items: center;
-  gap: 12px;
-  padding: 5px 14px;
-  border-radius: 10px;
+.scale-options button:is(:hover,:focus-visible) span { background:#bda0f626 }
+.scale-form .scale-options button[aria-pressed=true] span { background:var(--accent); color:var(--ink); border-color:var(--accent); font-weight:700 }
+.scale-options button:focus-visible { outline:2px solid var(--accent) }
+@media(max-width:850px) {
+  .scale-key,.scale-row { grid-template-columns:1fr; gap:6px; padding:12px 8px }
+  .scale-question { padding-inline:6px }
+  .scale-count { text-align:center }
+  .scale-number { display:block; font-weight:700; color:var(--accent); margin-bottom:3px }
+  .scale-row { scroll-margin-top:190px }
 }
-.assessment article:hover { background: #1c2533 }
-.assessment article > p { text-align: left; font-size: 16px; line-height: 1.35; margin: 0 }
-.assessment article button { align-items: center; min-height: 44px }
-.assessment article button[aria-pressed] span { width: 26px; height: 26px; border-radius: 50% }
-.assessment article button span svg { width: 16px; height: 16px }
-.assessment article button span.border-white\/10 { border-color: #8892a3 }
-.assessment section:has(article) > p { margin-top: 10px }
-.assessment section:has(article) > button { padding: 10px; margin-top: 8px; font-size: 16px }
-@media (max-width: 760px) {
-  .assessment section:has(article) { --scale: 100% }
-  .assessment section:has(article) > .grid-cols-5 {
-    width: calc(100% - 18px);
-    margin-inline: auto;
-    font-size: clamp(10px, 2.7vw, 12px);
-  }
-  .assessment article { grid-template-columns: 1fr; gap: 3px; padding: 10px 8px 4px }
-  .assessment article > p { text-align: center; font-size: 15px }
-  .assessment article button[aria-pressed] span { width: 30px; height: 30px }
+@media(max-width:510px) {
+  .scale-labels { grid-template-columns:1fr 1fr; gap:5px 8px }
+  .scale-label { display:flex; text-align:left; gap:6px; text-wrap:wrap }
+  .scale-label:nth-child(3) { grid-column:1/-1; grid-row:3 }
+  .scale-label:nth-child(2) { grid-column:1; grid-row:2 }
+  .scale-number { margin:0 }
 }
 
 .guide h1 { font-size:clamp(39px,5vw,68px) }
@@ -604,26 +595,20 @@ html:not([lang=en]) .trait-picker button { font-size:clamp(11px,1vw,14px) }
 .scale-progress { height:6px; border-radius:6px; margin-block:10px 20px; background:#ffffff1a }
 .scale-progress > div { background:linear-gradient(90deg,#bd95f5,#99dcd6) }
 .scale-form .scale-key { position:sticky; top:0; z-index:2 }
-.scale-form section:has(article) > .scale-key.grid-cols-5 {
-  background:var(--ink); padding-block:10px; border-radius:0;
-}
-.scale-number {
-  display:grid; place-items:center; width:24px; height:24px; border-width:1px; border-style:solid;
-  border-radius:50%; font-size:12px;
-}
 .statement-index { color:var(--accent); font-variant-numeric:tabular-nums }
-.scale-form article[data-answered=true] { border-color:#ace9d33d; background:#122028 }
+.scale-form article[data-answered=true] { background:#1c1e30 }
 .scale-form article button { scroll-margin-top:155px }
-.scale-form article button span { font-size:12px; font-weight:600 }
+
 .scale-status { margin-top:12px; min-height:44px }
-.scale-status span:last-child { display:flex; gap:6px; align-items:center; color:#99e0cd }
-.scale-status button,.scale-actions button:first-child:not(.action) {
+.scale-status > span { display:flex; gap:6px; align-items:center; color:#99e0cd }
+.scale-status > button,.scale-actions button:first-child:not(.action) {
   color:var(--accent); text-decoration:underline; text-underline-offset:4px; min-height:44px;
 }
-.scale-actions { margin-top:8px }
+.scale-actions { margin-left:auto }
 .scale-actions .action { margin-left:auto; min-width:min(100%,180px); padding:13px 22px; color:var(--ink) }
 .scale-actions .action:disabled { background:#ffffff1a; color:var(--muted); cursor:not-allowed }
 @media(max-width:540px) {
+  .scale-actions { width:100% }
   .scale-actions .action { width:100%; order:-1 }
   .scale-actions,.scale-status { justify-content:center; gap:0 }
   .scale-status { flex-direction:column; gap:6px }
