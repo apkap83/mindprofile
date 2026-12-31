@@ -1,6 +1,6 @@
 import { measurement } from "@/lib/measurement";
 import SaveNotice from "@/lib/components/SaveNotice";
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { getQuiz } from "./catalog";
 
 const defaultOptions = [
@@ -59,20 +59,28 @@ export default function ScaleForm({
   const answerOptions = scale
     ? defaultOptions.map((option, i) => ({ ...option, text: scale.labels[i] }))
     : defaultOptions;
-  const progress = 100 * Object.keys(answers).length / quiz.count;
+  const answered = Object.keys(answers).length;
+  const progress = 100 * answered / quiz.count;
+  const missing = currentQuestions.findIndex((_, i) => answers[startIndex + i] === undefined);
+
+  function focusMissing() {
+    const row = document.getElementById("statement-" + (startIndex + missing));
+    row?.scrollIntoView({ block: "center" });
+    row?.querySelector("button")?.focus({ preventScroll: true });
+  }
 
   return (
     <main className="assessment scale-form">
       <section className="mx-auto">
         <div className="mb-8">
-          <div className="mb-2 flex justify-between text-sm font-semibold text-white/80">
-            <span>{Math.round(progress)}%</span>
+          <div className="scale-heading">
+            <span>{scale?.count === 50 ? "Big Five" : scale ? "Assessments" : "Quizzes"}</span>
             <span>
               Step {currentStep + 1} of {totalSteps}
             </span>
           </div>
 
-          <div className="h-2 overflow-hidden rounded-full bg-white/20">
+          <div className="scale-progress" role="progressbar" aria-label="Statements answered" aria-valuenow={answered} aria-valuemin={0} aria-valuemax={quiz.count}>
             <div
               className="h-full rounded-full bg-purple-400 transition-all"
               style={{ width: `${progress}%` }}
@@ -81,20 +89,18 @@ export default function ScaleForm({
         </div>
 
         <div className="mb-8 rounded-2xl border border-white/20 bg-white/10 p-6 text-center shadow-2xl backdrop-blur-xl">
-          {currentStep === 0 && <SaveNotice/>}
           <h1 tabIndex={-1}>{quiz.title}</h1>
           <p>{scale?.instruction ?? "Choose how much you agree with each statement based on a typical week."}</p>
+          {currentStep === 0 && <SaveNotice/>}
         </div>
 
-        <div className="mb-8 grid grid-cols-5 gap-2 rounded-2xl border border-white/20 bg-white/10 p-4 text-center text-xs font-semibold text-white/80 shadow-xl backdrop-blur-xl md:text-sm">
+        <div className="scale-key grid grid-cols-5 text-center font-medium">
           {answerOptions.map((option) => (
             <div
               key={option.value}
               className="flex flex-col items-center gap-2"
             >
-              <div
-                className={`h-5 w-5 rounded-full border-2 ${option.className}`}
-              />
+              <span className={`scale-number ${option.className}`}>{option.value}</span>
               <span>{option.text}</span>
             </div>
           ))}
@@ -107,11 +113,13 @@ export default function ScaleForm({
 
             return (
               <article
-                key={question.question}
+                key={questionIndex}
+                id={"statement-" + questionIndex}
+                data-answered={selectedValue !== undefined}
                 className="rounded-2xl border border-white/20 bg-white/10 p-6 text-center shadow-xl backdrop-blur-xl"
               >
                 <p className="mb-6 text-lg font-medium text-white md:text-xl">
-                  {question.question}
+                  <span className="statement-index">{questionIndex + 1}.</span> {question.question}
                 </p>
 
                 <div className="grid grid-cols-5 gap-2">
@@ -126,7 +134,7 @@ export default function ScaleForm({
                         title={option.text}
                         aria-pressed={isSelected}
                         onClick={() => {
-                          if (Object.keys(answers).length === 0) {
+                          if (answered === 0) {
                             measurement.start(scale ? (scale.count === 50 ? "big-five" : "short") : "quiz");
                           }
                           handleSelect(questionIndex, option.value);
@@ -142,9 +150,9 @@ export default function ScaleForm({
                               : ""
                           }`}
                         >
-                          {isSelected && (
+                          {isSelected ? (
                             <Check className="h-7 w-7 stroke-4 text-black" />
-                          )}
+                          ) : option.value}
                         </span>
                       </button>
                     );
@@ -155,21 +163,18 @@ export default function ScaleForm({
           })}
         </div>
 
-        <p className="mt-8 text-center text-sm text-white/70">
-          {allCurrentAnswered
-            ? "All five answered."
-            : "Answer each statement to continue."}
-        </p>
-
-        <button
-          type="button"
-          onClick={handleNext}
-          disabled={!allCurrentAnswered}
-          className="mt-5 w-full rounded-xl bg-white px-6 py-4 text-xl font-bold text-black shadow-lg transition hover:scale-[1.01] hover:bg-purple-100 disabled:cursor-not-allowed disabled:bg-white/30 disabled:text-white/50"
-        >
-          {currentStep === totalSteps - 1 ? "See My Result" : "Next"}
-        </button>
-        {handleBack && <button type="button" className="mt-4 underline" onClick={handleBack}>Previous five</button>}
+        <div className="scale-status">
+          <span role="status">{answered} / {quiz.count} answered</span>
+          {allCurrentAnswered ? <span><Check size={16} aria-hidden="true"/> All five answered.</span> :
+            <button type="button" onClick={focusMissing}>Jump to unanswered statement</button>}
+        </div>
+        <div className="scale-actions">
+          {handleBack && <button type="button" onClick={handleBack}>Previous five</button>}
+          <button type="button" className="action" onClick={handleNext} disabled={!allCurrentAnswered}>
+            {currentStep === totalSteps - 1 ? "See My Result" : "Next"}
+            <ArrowRight size={18} aria-hidden="true"/>
+          </button>
+        </div>
       </section>
     </main>
   );

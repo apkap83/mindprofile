@@ -165,7 +165,7 @@ main>section.backdrop-blur-xl h1,.assessment h1 { font-size:clamp(34px,4vw,56px)
   font-size: 12px;
   line-height: 1.25;
 }
-.assessment section > .grid-cols-5 > div { gap: 4px; justify-content: end }
+.assessment section > .scale-key > div { gap: 4px; justify-content: start }
 .assessment section > .grid-cols-5 .rounded-full { width: 10px; height: 10px }
 .assessment section > div:has(> article) { gap: 6px }
 .assessment article {
@@ -594,4 +594,40 @@ html:not([lang=en]) .trait-picker button { font-size:clamp(11px,1vw,14px) }
   .score-list button { transition:background-color .2s,border-color .2s }
   .trait-radar circle { transition:r .2s ease-out }
   @keyframes score-fill { from { transform:scaleX(0) } }
+}
+
+.scale-heading,.scale-status,.scale-actions {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 18px;
+  font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums;
+}
+.scale-heading span:first-child { color:var(--accent); font-weight:600 }
+.scale-progress { height:6px; border-radius:6px; margin-block:10px 20px; background:#ffffff1a }
+.scale-progress > div { background:linear-gradient(90deg,#bd95f5,#99dcd6) }
+.scale-form .scale-key { position:sticky; top:0; z-index:2 }
+.scale-form section:has(article) > .scale-key.grid-cols-5 {
+  background:var(--ink); padding-block:10px; border-radius:0;
+}
+.scale-number {
+  display:grid; place-items:center; width:24px; height:24px; border-width:1px; border-style:solid;
+  border-radius:50%; font-size:12px;
+}
+.statement-index { color:var(--accent); font-variant-numeric:tabular-nums }
+.scale-form article[data-answered=true] { border-color:#ace9d33d; background:#122028 }
+.scale-form article button { scroll-margin-top:155px }
+.scale-form article button span { font-size:12px; font-weight:600 }
+.scale-status { margin-top:12px; min-height:44px }
+.scale-status span:last-child { display:flex; gap:6px; align-items:center; color:#99e0cd }
+.scale-status button,.scale-actions button:first-child:not(.action) {
+  color:var(--accent); text-decoration:underline; text-underline-offset:4px; min-height:44px;
+}
+.scale-actions { margin-top:8px }
+.scale-actions .action { margin-left:auto; min-width:min(100%,180px); padding:13px 22px; color:var(--ink) }
+.scale-actions .action:disabled { background:#ffffff1a; color:var(--muted); cursor:not-allowed }
+@media(max-width:540px) {
+  .scale-actions .action { width:100%; order:-1 }
+  .scale-actions,.scale-status { justify-content:center; gap:0 }
+  .scale-status { flex-direction:column; gap:6px }
+}
+@media(max-height:500px) {
+  .scale-form .scale-key { position:static }
 }
