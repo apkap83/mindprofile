@@ -43,9 +43,6 @@
   .notes hr { margin-top: 24pt }
 }
 
-.benefits { display:grid; gap:12px; margin-top:22px }
-.benefits li { display:flex; gap:12px; align-items:center; line-height:1.4 }
-.benefits svg { flex:none; width:19px; color:var(--accent) }
 .box .preview { padding:18px; background:#0b0f1b88; border-radius:0 12px 12px 0 }
 .box .preview p:last-child { margin-bottom:0 }
 .box .primary {
@@ -81,3 +78,33 @@
   .paper .plan { background:none; padding:0 }
   .paper h5 { break-after:avoid }
 }
+
+.compare { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:12px; margin-block:24px }
+.compare div { padding:18px; border:1px solid var(--rule); border-radius:14px; background:#0c111955 }
+.compare div + div { border-color:#d8c1f766; background:#d8c1f70a }
+.compare dt { font-weight:650; color:var(--accent); margin-bottom:8px }
+.compare dd { color:#d1d6de; font-size:15px; line-height:1.55 }
+.sample { margin-bottom:20px; border-bottom:1px solid var(--rule) }
+.sample summary { padding-block:14px; color:var(--accent); cursor:pointer }
+.reader .track { margin-block:24px }
+.reader .track i { transition:left .2s ease }
+.reader strong { color:var(--accent) }
+.overview { display:grid; gap:12px; margin-block:22px; font-size:14px }
+.overview > div { display:grid; grid-template-columns:minmax(0,1.4fr) 1fr auto; align-items:center; gap:12px; overflow-wrap:anywhere }
+.overview b { font-variant-numeric:tabular-nums }
+.bar,.bar i { display:block; height:6px; border-radius:8px; background:#ffffff24 }
+.bar i { background:linear-gradient(90deg,var(--accent),#99e0cd) }
+.box .exercise { padding:14px 18px; border-left:2px solid #99e0cd; background:#0b0f1b55 }
+.choose { color:var(--accent); min-height:44px; text-decoration:underline; text-underline-offset:4px }
+.controls select { scroll-margin-block:100px }
+@media print {
+  .mast { border-bottom:1pt solid; padding-bottom:8pt; font: bold 10pt sans-serif; letter-spacing:1pt }
+  .paper .choose { display:none }
+  .paper .overview { break-inside:avoid; gap:5pt; margin-block:12pt }
+  .paper .bar { border-bottom:1px dotted; height:0 }
+  .paper .bar i { border-bottom:3pt solid; height:0; transform:translateY(-1pt) }
+  .paper .exercise { padding-left:10pt; border-left:2pt solid }
+  .paper .scale { font-weight:bold }
+  .paper h4 { margin:12pt 0 6pt }
+}
+.box .preview .prompt { font:italic 20px/1.4 var(--serif); color:var(--accent) }

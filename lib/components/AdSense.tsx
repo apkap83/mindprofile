@@ -120,7 +120,7 @@ export default function PrivacyControls({ publisher, messages, privacyUrl, offer
   }
 
   const services = [
-    ["counts", "MindProfile", "Count test starts, completions and saves without answers or scores."],
+    ["counts", "MindProfile", "Count test starts, completions, saves, Stripe redirects and paid returns without answers or scores."],
     ["google", "Google Analytics", "Measure visits and how people use the site."],
     ["vercel", "Vercel Web Analytics", "Count page views and referral sources."],
     ...(offerAds ? [["ads", "Google AdSense", "Show and measure advertising."] as const] : []),
@@ -136,7 +136,7 @@ export default function PrivacyControls({ publisher, messages, privacyUrl, offer
             <p>{t(offerAds
               ? "We use essential cookies to run this site. With your permission, we also use analytics and advertising."
               : "We use essential cookies to run this site. With your permission, we also measure how people use it.")}{" "}
-              {t("Optional measurement includes test starts, completions and saves.")}{" "}
+              {t("Optional counts cover test activity, saves, Stripe redirects and returns after payment.")}{" "}
               <a href={privacyUrl}>{t("Learn more")}</a>
             </p>
           </div>

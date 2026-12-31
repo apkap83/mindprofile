@@ -2,23 +2,52 @@
 
 import { useState } from "react";
 import { preview } from "./preview";
+import { factors } from "@/app/assessments/big-five/instrument";
+import styles from "./practice.module.css";
+
+// Illustrative examples only. The full report variants stay on the server.
+const examples = [
+  [20, "At the next meeting, ask one question before the group decides."],
+  [30, "Compare a conversation with friends and one with strangers. When did you first speak?"],
+  [40, "Invite two people to share their ideas before you share yours."],
+] as const;
+
+export function SampleReader() {
+  const [index, select] = useState(1);
+  const [total, exercise] = examples[index];
+  return <div className={styles.reader}>
+    <p>Pick a sample extraversion score to see how the reflection changes. This example never changes your results.</p>
+    <div role="group" aria-label="Sample extraversion score" className="sample-scores">
+      {examples.map(([score], i) => (
+        <button type="button" key={score} aria-pressed={i === index} onClick={() => select(i)}>
+          {score} / 50
+        </button>
+      ))}
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <div className={styles.track} aria-hidden="true"><i style={{left: (total-10)*2.5+"%"}} /></div>
+      <p className="sample-copy">{preview(total)}</p>
+      <p><strong>Try this</strong> · {exercise}</p>
+    </div>
+  </div>;
+}
+
+export function Comparison() {
+  return <dl className={styles.compare}>
+    <div><dt>Free results</dt><dd>Five scores, a chart and reflection questions.</dd></div>
+    <div><dt>Premium · €9.99 once</dt><dd>Five everyday situations, practical exercises and a printable seven-day plan.</dd></div>
+  </dl>;
+}
 
 export default function ReportSample() {
-  const [total, select] = useState(30);
   return (
     <section className="report-sample" aria-labelledby="sample-title">
       <p className="kicker">Big Five Premium · €9.99 once</p>
       <h2 id="sample-title">What might your report say?</h2>
-      <p>Pick a sample extraversion score to see how the reflection changes. This example never changes your results.</p>
-      <div role="group" aria-label="Sample extraversion score" className="sample-scores">
-        {[20, 30, 40].map(score => (
-          <button type="button" key={score} aria-pressed={score === total} onClick={() => select(score)}>
-            {score} / 50
-          </button>
-        ))}
-      </div>
-      <p aria-live="polite" aria-atomic="true" className="sample-copy">{preview(total)}</p>
-      <p className="note">Your five scores are free. The optional report includes everyday examples and seven-day exercises for all five traits. Pay once for this account, including future retakes.</p>
+      <h3>{factors[0][0]} · <em>Joining a conversation</em></h3>
+      <SampleReader/>
+      <Comparison/>
+      <p className="note">One payment unlocks this report and future Big Five retakes on this account. No subscription.</p>
     </section>
   );
 }

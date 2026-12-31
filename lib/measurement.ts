@@ -1,10 +1,12 @@
-import { counter } from "./counts";
+import { counter, type Category, type Stage, type PremiumStage } from "./counts";
 import { readConsent } from "./components/consent";
 
-export const measurement = counter(() => {
-  try { return readConsent(window.localStorage)?.counts === true; }
+function allowed(premium = false) {
+  try { return readConsent(window.localStorage, Date.now(), premium)?.counts === true; }
   catch { return false; }
-}, (category, stage) => {
+}
+
+function send(category: Category, stage: Stage) {
   // Never send the page URL, answers, identifiers or session cookies.
   try {
     void fetch("/api/counts", {
@@ -15,4 +17,10 @@ export const measurement = counter(() => {
       body: JSON.stringify({ category, stage, locale: document.documentElement.lang }),
     }).catch(() => {});
   } catch { /* Measurement must never interrupt a test or a save. */ }
-});
+}
+
+export const measurement = counter(allowed, send);
+
+export function measurePremium(stage: PremiumStage) {
+  if (allowed(true)) send("big-five", stage);
+}

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { BookOpen, CalendarDays, Printer } from "lucide-react";
+import { Comparison, SampleReader } from "./ReportSample";
+import { measurePremium } from "@/lib/measurement";
 import { createPortal, flushSync } from "react-dom";
 import { factors } from "@/app/assessments/big-five/instrument";
 
@@ -39,6 +40,7 @@ function AccessPanel({ scores, owner }: Props) {
         const data: Access = await response.json();
         if (controller.signal.aborted) return;
         if (data.state === "redirect" && data.url && new URL(data.url).origin === "https://checkout.stripe.com") {
+          if (data.live) measurePremium("checkout");
           location.assign(data.url);
           return;
         }
@@ -47,6 +49,7 @@ function AccessPanel({ scores, owner }: Props) {
           setAccess({state:"missing"});
           return;
         }
+        if (data.live && data.state === "paid" && result === "success") measurePremium("paid-return");
         setReturned(result ?? "");
         setAccess(data);
         if (data.state === "processing" && retries > 0) timer = window.setTimeout(() => run(retries-1), 2000);
@@ -76,16 +79,21 @@ function AccessPanel({ scores, owner }: Props) {
     <div id="practice" className={styles.box}>
       <p className="kicker">Big Five · Premium</p>
       <h3 className={styles.title}>Your Big Five in practice</h3>
-      <ul className={styles.benefits}>
-        <li><BookOpen aria-hidden="true"/>Five situations to explore</li>
-        <li><CalendarDays aria-hidden="true"/>Your seven-day experiment</li>
-        <li><Printer aria-hidden="true"/>Print report or save PDF</li>
-      </ul>
+      {(offer || access.state === "guest") && <Comparison/>}
       <div className={styles.preview}>
         <div className={styles.scale}><strong>Preview</strong><span>{factors[0][0]} · {scores[0]}/50</span></div>
         <div className={styles.track} aria-hidden="true"><i style={{left: (scores[0]-10)*2.5+"%"}} /></div>
         <p>{preview(scores[0])}</p>
+        <p className={styles.prompt}>{scores[0] < 27
+          ? "When did waiting help you notice something important?"
+          : scores[0] > 33
+            ? "What changed the last time you let someone else speak first?"
+            : "Who makes it easier for you to join a conversation?"}</p>
       </div>
+      {(offer || access.state === "guest") && <details className={styles.sample}>
+        <summary>Explore a fictional example</summary>
+        <SampleReader/>
+      </details>}
       <div role="status">
         {access.state === "checking" && <p className={styles.checking}>Checking access…</p>}
         {access.state === "guest" && <p>To check premium access, sign in and copy your Big Five summary to your account.</p>}
@@ -128,7 +136,8 @@ function FullReport({ rows, show }: { rows: Rows; show: boolean }) {
     return () => window.removeEventListener("hashchange", reveal);
   }, []);
   const [printing, setPrinting] = useState(false);
-  const [focus, select] = useState(0);
+  const [focus, select] = useState(() => rows.reduce((best, row, i) =>
+    Math.abs(row.total - 30) > Math.abs(rows[best].total - 30) ? i : best, 0));
   const chosen = rows[focus];
 
   function closeReport() {
@@ -149,24 +158,37 @@ function FullReport({ rows, show }: { rows: Rows; show: boolean }) {
   const title = <h3 className={styles.title}>Your Big Five in practice</h3>;
   const body = (
     <>
+      <div className={styles.overview}>
+        {rows.map(({ total, heading }, i) => (
+          <div key={heading}>
+            <span>{factors[i][0]}</span>
+            <span className={styles.bar} aria-hidden="true"><i style={{width: (total-10)*2.5+"%"}}/></span>
+            <b>{total}/50</b>
+          </div>
+        ))}
+      </div>
       <h4>Five situations to explore</h4>
       {rows.map(({ heading, total, reflection, exercise }, i) => (
         <div className={styles.row} key={heading}>
           <div className={styles.scale}><span>{factors[i][0]}</span><b>{total} / 50</b></div>
-          <div className={styles.track} aria-hidden="true"><i style={{left: (total-10)*2.5+"%"}} /></div>
-          <h5>{heading}</h5>
+
+          <h5 id={printing ? undefined : id+"-situation-"+i}>{heading}</h5>
           <p>{reflection}</p>
-          <p><strong>Try this</strong> · {exercise}</p>
+          <p className={styles.exercise}><strong>Try this</strong> · {exercise}</p>
+          <button type="button" aria-describedby={id+"-situation-"+i} className={styles.choose} onClick={() => {
+            select(i);
+            document.getElementById(id+"-focus")?.focus();
+          }}>Use this for my week ↓</button>
         </div>
       ))}
       <div className={styles.plan}>
         <h4>Your seven-day experiment</h4>
-        <div className={styles.controls}>
+        {!printing && <div className={styles.controls}>
           <label htmlFor={id+"-focus"}>Choose your focus</label>
           <select id={id+"-focus"} value={focus} onChange={event => select(Number(event.target.value))}>
             {rows.map((row,i) => <option key={row.heading} value={i}>{row.heading}</option>)}
           </select>
-        </div>
+        </div>}
         <h5 aria-live="polite">{chosen.heading}</h5>
         <strong>Days 1–2 · Observe</strong>
         <p>Pick one real situation. Write down what you usually do, what you expect to happen and one outcome you could actually observe.</p>
@@ -212,7 +234,7 @@ function FullReport({ rows, show }: { rows: Rows; show: boolean }) {
         </>}
       </div>
       {printing && createPortal(<div className={styles.paper}>
-        <strong>MindProfile.io · IPIP</strong>{title}{body}
+        <div className={styles.mast}>MindProfile.io · IPIP</div>{title}{body}
       </div>, document.body)}
     </div>
   );

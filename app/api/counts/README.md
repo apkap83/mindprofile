@@ -9,7 +9,9 @@ WITH totals AS (
   SELECT category, locale,
     sum(CASE WHEN stage = 'start' THEN total ELSE 0 END) AS starts,
     sum(CASE WHEN stage = 'finish' THEN total ELSE 0 END) AS finishes,
-    sum(CASE WHEN stage = 'save' THEN total ELSE 0 END) AS saves
+    sum(CASE WHEN stage = 'save' THEN total ELSE 0 END) AS saves,
+    sum(CASE WHEN stage = 'checkout' THEN total ELSE 0 END) AS checkout_redirects,
+    sum(CASE WHEN stage = 'paid-return' THEN total ELSE 0 END) AS paid_returns
   FROM "ConversionCount"
   WHERE day >= (now() AT TIME ZONE 'UTC')::date - 28
     AND day < (now() AT TIME ZONE 'UTC')::date
@@ -17,7 +19,8 @@ WITH totals AS (
 )
 SELECT *,
   round(100.0 * finishes / nullif(starts, 0), 1) AS completion_pct,
-  round(100.0 * saves / nullif(finishes, 0), 1) AS saved_pct
+  round(100.0 * saves / nullif(finishes, 0), 1) AS saved_pct,
+  round(100.0 * paid_returns / nullif(checkout_redirects, 0), 1) AS paid_return_pct
 FROM totals ORDER BY starts DESC;
 ```
 
@@ -27,3 +30,10 @@ Existing consent choices need an explicit update to include counts.
 These are event ratios, not unique visitors or matched cohorts. Requests can be lost,
 replayed or cross midnight. Apply platform rate limits to POST /api/counts before
 relying on totals. Never use these counters for billing.
+
+Premium counts require a consent choice saved after the checkout disclosure was added.
+A checkout counts a live Stripe redirect. A paid return counts a success redirect
+with server-confirmed live entitlement matching the displayed totals. These counts
+exclude sandbox activity. A buyer who closes Stripe before returning may be absent.
+Compare these totals with live Stripe payments for the same window. No user or
+transaction IDs are recorded in the counts, so individual purchases cannot be matched.

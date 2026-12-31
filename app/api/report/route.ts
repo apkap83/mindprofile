@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     }
     if (order?.state === "paid") {
       const language = { en: practice, el: greek, es: spanish }[locale];
-      return reply("paid", { rows: language(saved.scores) });
+      return reply("paid", { live, rows: language(saved.scores) });
     }
     if (order?.state === "revoked") return reply("revoked");
     if (body.action === "check") return reply(checkout?.status === "complete" ? "processing" : "offer", { live });
@@ -66,7 +66,7 @@ export async function POST(request: Request) {
       checkout = await reconcile(stripe, order);
     }
     if (checkout?.status !== "open" || !checkout.url) return reply("processing");
-    return reply("redirect", {url:checkout.url});
+    return reply("redirect", {live, url:checkout.url});
   } catch {
     return reply("unavailable", {}, 503);
   }

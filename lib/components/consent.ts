@@ -12,21 +12,21 @@ export function canOfferAds(country: string | null) {
     && country !== "ZZ";
 }
 
-export function readConsent(storage: Storage, now = Date.now()) {
+export function readConsent(storage: Storage, now = Date.now(), premium = false) {
   try {
     if (storage.getItem(oldOptOut)) return { ...blocked, expires: Infinity };
     const value = JSON.parse(storage.getItem(key) ?? "null");
     if (!value || !Number.isSafeInteger(value.expires) || value.expires <= now ||
         value.expires > now + lifetime || typeof value.google !== "boolean" ||
         typeof value.vercel !== "boolean" || typeof value.ads !== "boolean") return null;
-    return { google: value.google, vercel: value.vercel, ads: value.ads, counts: value.counts === true, expires: Number(value.expires) };
+    return { google: value.google, vercel: value.vercel, ads: value.ads, counts: value.counts === true && (!premium || value.premiumCounts === true), expires: Number(value.expires) };
   } catch { return null; }
 }
 
 export function writeConsent(storage: Storage, choices: Choices) {
   // A failed update must not leave the previous grant in storage.
   storage.removeItem(key);
-  storage.setItem(key, JSON.stringify({ ...choices, expires: Date.now() + lifetime }));
+  storage.setItem(key, JSON.stringify({ ...choices, premiumCounts: choices.counts, expires: Date.now() + lifetime }));
   storage.removeItem(oldOptOut);
 }
 
