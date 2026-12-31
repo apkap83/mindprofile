@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
@@ -12,7 +13,7 @@ async function findFacet({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const f = await findFacet(props);
-  return pageInfo(f);
+  return publicMetadata(pageInfo(f));
 }
 
 function pageInfo(f: Awaited<ReturnType<typeof findFacet>>) {

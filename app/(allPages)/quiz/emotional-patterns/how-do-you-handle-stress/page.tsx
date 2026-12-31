@@ -1,12 +1,13 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
-export const metadata = {
+export const metadata = publicMetadata({
   alternates: alternates("/quiz/emotional-patterns/how-do-you-handle-stress"),
   title: "How Do You Handle Stress? Coping Style Quiz | MindProfile.io",
   description: "What do you do first when pressure builds? Explore your habits around problem solving, overthinking, expressing feelings and stepping away.",
-};
+});
 
 export default function HowDoYouHandleStressPage() {
   return (

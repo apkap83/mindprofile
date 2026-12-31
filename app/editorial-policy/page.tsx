@@ -1,12 +1,13 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
 
-export const metadata = {
+export const metadata = publicMetadata({
   title: "Editorial Policy and Corrections | MindProfile.io",
   description: "See how we choose research, write guides, use AI and respond to requests for corrections.",
   alternates: alternates("/editorial-policy"),
-};
+});
 
 export default function EditorialPolicy() {
   return (

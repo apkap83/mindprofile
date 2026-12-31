@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import FacetCards from "./assessments/FacetCards";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
@@ -8,11 +9,11 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { topics, getQuiz } from "@/lib/components/catalog";
 
-export const metadata = {
+export const metadata = publicMetadata({
   title: "Free Personality Tests and Quizzes | MindProfile.io",
   alternates: alternates("/"),
   description: "Take the free Big Five personality test or explore shorter quizzes about habits, emotions and relationships. See your results without signing up.",
-};
+});
 
 export default function Home() {
   const story = guides.find(g => g.slug === "personality-and-context")!;
@@ -42,7 +43,9 @@ export default function Home() {
           <h1>How well do you<br /><em>know yourself?</em></h1>
           <p className="intro">Discover how you make decisions, handle pressure and connect with others.</p>
           <div className="home-actions">
-            <Link className="action" href="/assessments/big-five/start">Take the Big Five test <ArrowRight size={19} /></Link>
+            {/* Start with a fresh document so public tracking scripts stay off the questionnaire. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a className="action" href="/assessments/big-five/start">Take the Big Five test <ArrowRight size={19} /></a>
             <Link href="/quiz">Browse quizzes <ArrowUpRight size={17} /></Link>
           </div>
         </div>

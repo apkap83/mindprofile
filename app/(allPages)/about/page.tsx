@@ -1,14 +1,15 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 
-export const metadata = {
+export const metadata = publicMetadata({
   alternates: alternates("/about"),
   title: "How Our Personality Quizzes Work | MindProfile.io",
   description: "Learn who creates MindProfile.io quizzes, how we score answers and what you can learn from a result.",
-};
+});
 
 export default function AboutPage() {
   return (

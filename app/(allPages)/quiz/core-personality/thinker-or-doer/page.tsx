@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
@@ -5,11 +6,11 @@ import ContentTextSection from "@/lib/components/ContentTextSection";
 import ContentCardGrid from "@/lib/components/ContentCardGrid";
 import ContentListSection from "@/lib/components/ContentListSection";
 
-export const metadata = {
+export const metadata = publicMetadata({
   alternates: alternates("/quiz/core-personality/thinker-or-doer"),
   title: "Thinker or Doer? Decision-Making Style Quiz | MindProfile.io",
   description: "Do you research a choice or try a small experiment first? Answer 40 questions about your approach to decisions and action.",
-};
+});
 
 export default function ThinkerOrDoerPage() {
   return (

@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
@@ -5,11 +6,11 @@ import { ArrowUpRight } from "lucide-react";
 import { quizzes, topics } from "@/lib/components/catalog";
 
 
-export const metadata = {
+export const metadata = publicMetadata({
   alternates: alternates("/quiz"),
   title: "9 Free Personality Quizzes on Habits and Relationships | MindProfile.io",
   description: "Compare nine quizzes by topic and length. Explore how you make decisions, respond to stress and spend time with friends.",
-};
+});
 
 export default function QuizDirectory() {
   return (

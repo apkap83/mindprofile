@@ -1,12 +1,13 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
-export const metadata = {
+export const metadata = publicMetadata({
   alternates: alternates("/quiz/mindset-and-growth/builder-or-dreamer"),
   title: "Builder or Dreamer? A Project Style Quiz | MindProfile.io",
   description: "Follow a neighbourhood recording project through 20 decisions. See whether you tend to imagine possibilities, test ideas or organise the next step.",
-};
+});
 
 const approaches = [
   ["Visionary Dreamer", "You picture a map where someone can tap a street corner and hear what stood there fifty years ago. That picture changes your opening question. Instead of asking for a life story, you ask which shop your neighbour still calls by its old name."],

@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
@@ -7,11 +8,11 @@ import { bigFiveGuides } from "./bigFive";
 import { methods } from "./methods";
 import { guides } from "./data";
 
-export const metadata = {
+export const metadata = publicMetadata({
   title: "Personality and Big Five Guides | MindProfile.io",
   description: "Learn to read a Big Five score, explore everyday behaviour and try practical exercises with links to the original research.",
   alternates: alternates("/guides"),
-};
+});
 
 export default function Guides() {
   return (

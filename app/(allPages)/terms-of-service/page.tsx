@@ -1,10 +1,11 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
-export const metadata = {
+export const metadata = publicMetadata({
   alternates: alternates("/terms-of-service"),
   title: "Terms of Service | MindProfile.io",
   description: "Read the terms for using MindProfile.io and its free self-reflection quizzes.",
-};
+});
 
 export default function TermsOfServicePage() {
   return (

@@ -1,12 +1,13 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
-export const metadata = {
+export const metadata = publicMetadata({
   alternates: alternates("/quiz/mindset-and-growth/how-disciplined-are-you"),
   title: "Self-Discipline Quiz on Habits and Consistency | MindProfile.io",
   description: "How do you keep a habit going after a missed day? Explore your routines, follow-through and approach to distractions.",
-};
+});
 
 export default function HowDisciplinedAreYouPage() {
   return (

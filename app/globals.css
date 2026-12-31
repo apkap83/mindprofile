@@ -631,3 +631,10 @@ html:not([lang=en]) .trait-picker button { font-size:clamp(11px,1vw,14px) }
 @media(max-height:500px) {
   .scale-form .scale-key { position:static }
 }
+
+.test-choice { margin-top:clamp(48px,7vw,88px); max-width:860px }
+.test-choice p { max-width:65ch; color:var(--muted); line-height:1.75 }
+.test-choice dl { margin-block:24px; border-bottom:1px solid var(--rule) }
+.test-choice dl > div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; padding-block:18px; border-top:1px solid var(--rule) }
+.test-choice a { color:var(--accent); text-decoration:underline; text-underline-offset:4px; overflow-wrap:anywhere }
+.test-choice a:hover { color:var(--paper) }

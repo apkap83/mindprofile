@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import { facets, source } from "../assessments/facets";
@@ -6,11 +7,11 @@ import { factors, items } from "../assessments/big-five/instrument";
 import { guides } from "../guides/data";
 import { getQuiz } from "@/lib/components/catalog";
 
-export const metadata = {
+export const metadata = publicMetadata({
   title: "Big Five Scoring and Research Methods | MindProfile.io",
   description: "Check the IPIP scoring key, see how reverse scoring works and explore the evidence and limits of our personality tests.",
   alternates: alternates("/science"),
-};
+});
 
 export default function Science() {
   return (

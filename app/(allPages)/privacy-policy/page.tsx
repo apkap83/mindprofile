@@ -1,13 +1,14 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import config from "@/lib/config";
 import { retentionDays } from "@/app/api/retention/policy";
 
-export const metadata = {
+export const metadata = publicMetadata({
   alternates: alternates("/privacy-policy"),
   title: "Privacy Policy and Data Controls | MindProfile.io",
   description: "Learn what stays in your browser, how to manage cookies and sharing, and how to request access to your data.",
-};
+});
 
 export default function PrivacyPolicyPage() {
   return (

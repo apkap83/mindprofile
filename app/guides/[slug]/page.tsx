@@ -1,9 +1,11 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import { Marginalia } from "../Marginalia";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getQuiz, topics } from "@/lib/components/catalog";
+import { facets } from "@/app/assessments/facets";
 import { methods } from "../methods";
 import { bigFiveGuides } from "../bigFive";
 import { guides, allGuides } from "../data";
@@ -21,7 +23,7 @@ async function findGuide({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const guide = await findGuide(props);
-  return pageInfo(guide);
+  return publicMetadata(pageInfo(guide));
 }
 
 function pageInfo(guide: Awaited<ReturnType<typeof findGuide>>) {
@@ -38,6 +40,7 @@ export default async function Guide(props: Props) {
   const minutes = Math.ceil(words / 210);
   const quiz = guide.quiz ? getQuiz(guide.quiz) : null;
   const method = methods.find(g => g.slug === guide.slug);
+  const facet = facets.find(f => f.guide === guide.slug);
   const related = quiz
     ? [...guides, ...methods].filter(g => g !== guide && getQuiz(g.quiz).topic === quiz.topic)
     : bigFiveGuides.filter(g => g !== guide);
@@ -75,8 +78,8 @@ export default async function Guide(props: Props) {
         <Link className="action" href="/assessments/big-five">Take the Big Five test →</Link>
       )}
       {method && <p><Link href="/assessments/big-five">Take the Big Five test →</Link></p>}
-      {guide.slug === "big-five-openness" && (
-        <p><Link href="/assessments/adventurousness">Explore adventurousness →</Link></p>
+      {facet && (
+        <p><Link href={"/assessments/" + facet.slug}>{facet.name} · 10 statements →</Link></p>
       )}
       <nav className="mt-12" aria-label="Related guides">
         <h2>More on this topic</h2>

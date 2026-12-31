@@ -1,14 +1,15 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 import ContentTextSection from "@/lib/components/ContentTextSection";
 import ContentCardGrid from "@/lib/components/ContentCardGrid";
 
-export const metadata = {
+export const metadata = publicMetadata({
   alternates: alternates("/quiz/core-personality/deep-personality"),
   title: "Personality Quiz on Five Everyday Traits | MindProfile.io",
   description: "Explore social energy, discipline, openness, empathy and emotional sensitivity in 50 statements. Compare this exploratory quiz with the IPIP Big Five.",
-};
+});
 
 export default function DeepPersonalityPage() {
   return (

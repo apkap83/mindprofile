@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import ReportSample from "@/lib/components/ReportSample";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
@@ -6,11 +7,11 @@ import { methods } from "../../guides/methods";
 import { bigFiveGuides } from "../../guides/bigFive";
 import { factors } from "./instrument";
 
-export const metadata = {
+export const metadata = publicMetadata({
   title: "Free Big Five Personality Test (50 IPIP Questions) | MindProfile.io",
   description: "Rate 50 statements and see your five trait scores on a chart. Learn how the IPIP scoring key works and what your results mean. No account required.",
   alternates: alternates("/assessments/big-five"),
-};
+});
 
 export default function BigFive() {
   return (

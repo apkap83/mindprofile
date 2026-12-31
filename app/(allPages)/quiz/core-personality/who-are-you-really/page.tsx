@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
@@ -5,11 +6,11 @@ import QuizInfoCards from "@/lib/components/QuizInfoCards";
 import ContentCardGrid from "@/lib/components/ContentCardGrid";
 import ContentTextSection from "@/lib/components/ContentTextSection";
 
-export const metadata = {
+export const metadata = publicMetadata({
   alternates: alternates("/quiz/core-personality/who-are-you-really"),
   title: "Who Are You Really? A 20-Question Personality Quiz | MindProfile.io",
   description: "Explore how intuition, analysis, emotions and action shape your choices in 20 everyday situations. Read your profile for free.",
-};
+});
 
 export default function WhoAreYouReallyLandingPage() {
   return (

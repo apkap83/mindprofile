@@ -1,12 +1,13 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import QuizLandingHero from "@/lib/components/QuizLandingHero";
 
-export const metadata = {
+export const metadata = publicMetadata({
   alternates: alternates("/quiz/relationships-and-social-energy/introvert-extrovert-or-ambivert"),
   title: "Introvert, Extrovert or Ambivert? Free Quiz | MindProfile.io",
   description: "How do you feel after a busy gathering? Explore your preferences for conversation, time alone and meeting new people.",
-};
+});
 
 export default function IntrovertExtrovertAmbivertPage() {
   return (

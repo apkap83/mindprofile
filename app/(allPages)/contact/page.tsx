@@ -1,11 +1,12 @@
+import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import config from "@/lib/config";
-export const metadata = {
+export const metadata = publicMetadata({
   alternates: alternates("/contact"),
   title: "Contact MindProfile | MindProfile.io",
   description: "Ask a question about a test, report a problem or suggest a correction to the MindProfile.io team.",
-};
+});
 
 export default function ContactPage() {
   return (
