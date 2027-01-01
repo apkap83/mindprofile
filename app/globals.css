@@ -492,6 +492,10 @@ html:not([lang=en]) .trait-picker button { font-size:clamp(11px,1vw,14px) }
 .home-premium summary::marker { color: var(--accent) }
 .home-premium details p { padding-bottom: 18px }
 
+@media (min-width:1101px) and (max-width:1320px) {
+  .mast nav { width:94%; gap:clamp(10px,1vw,14px); font-size:14px }
+  .mast .brand { font-size:21px }
+}
 .nav-links { display: contents }
 .nav-toggle { display: none }
 @media (max-width: 1100px) {

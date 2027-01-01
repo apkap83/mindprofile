@@ -9,11 +9,15 @@ import { client } from "./auth-client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+const routes = ["/assessments", "/assessments/cognitive", "/quiz", "/guides", "/science", "/about", "/contact", "/profile"];
+
 export default function Navbar({ hasSessionCookie, labels, locale }: { hasSessionCookie: boolean; labels: string[]; locale: Locale }) {
   const { data, isPending } = client.useSession();
   // Cookie presence only guides the first paint. The session determines the final state.
   const showSignIn = isPending ? !hasSessionCookie : !data;
   const path = usePathname();
+  const links = routes.map(route => localPath(locale, route));
+  const active = links.findLast(href => path === href || path.startsWith(href + "/"));
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const navigation = useRef<HTMLElement>(null);
@@ -45,7 +49,7 @@ export default function Navbar({ hasSessionCookie, labels, locale }: { hasSessio
         toggle.current?.focus();
       }
     }}>
-      <nav className="wrap" aria-label={labels[8]}>
+      <nav className="wrap" aria-label={labels[routes.length + 1]}>
         <Link href={localPath(locale, "/")} className="brand" onClick={() => setOpen(false)}>
           <svg
             width="35"
@@ -75,17 +79,16 @@ export default function Navbar({ hasSessionCookie, labels, locale }: { hasSessio
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
         <div className="nav-links" id="primary-links" data-open={open}>
-          {["/assessments", "/quiz", "/guides", "/science", "/about", "/contact", "/profile"].map((route, i) => {
-            const href = localPath(locale, route);
+          {links.map((href, i) => {
             return (
               <Link
                 key={href} onClick={() => setOpen(false)}
                 href={href}
-                onNavigate={route === "/profile" ? privateNavigation(href) : undefined}
+                onNavigate={routes[i] === "/profile" ? privateNavigation(href) : undefined}
                 aria-current={
                   path === href
                     ? "page"
-                    : path.startsWith(href + "/")
+                    : active === href
                       ? "location"
                       : undefined
                 }
@@ -108,7 +111,7 @@ export default function Navbar({ hasSessionCookie, labels, locale }: { hasSessio
               aria-current={path === localPath(locale, "/login") ? "page" : undefined}
               href={localPath(locale, "/login")}
             >
-              {labels[7]}
+              {labels[routes.length]}
             </Link>
           )}
         </div>

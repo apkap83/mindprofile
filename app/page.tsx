@@ -1,3 +1,4 @@
+import CognitivePreview from "./assessments/cognitive/Preview";
 import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import FacetCards from "./assessments/FacetCards";
 import SearchData from "@/lib/i18n/SearchData";
@@ -51,19 +52,13 @@ export default function Home() {
         </div>
       </section>
       <section className="wrap shelf">
+        <CognitivePreview/>
         <section className="short-tests" aria-labelledby="short-title">
           <p className="kicker">Short assessments</p>
           <h2 id="short-title">One trait at a time</h2>
           <FacetCards/>
           <Link className="compare-tests" href="/assessments">Compare all assessments <ArrowRight size={18} /></Link>
         </section>
-        <aside className="feature my-12">
-          <div>
-            <h2>Cognitive challenges</h2>
-            <p>Try 15 free puzzles across five skills. Review every answer and see how you did in each activity.</p>
-          </div>
-          <Link className="action" href="/assessments/cognitive">Explore the puzzles →</Link>
-        </aside>
         <Daily />
         <section className="home-science" aria-labelledby="science-title">
           <div>

@@ -2701,5 +2701,13 @@
   "Review your answers": "Revise suas respostas",
   "Your answer": "Sua resposta",
   "Correct answer": "Resposta correta",
-  "New session": "Nova sessão"
+  "New session": "Nova sessão",
+  "Cognitive": "Desafios",
+  "Try a puzzle": "Experimente um desafio",
+  "Correct! Each arrow turns 45° clockwise.": "Isso mesmo! Cada seta gira 45° no sentido horário.",
+  "Try again. Follow the turn clockwise.": "Tente de novo. Siga o sentido horário.",
+  "Arrow · Up": "Para cima",
+  "Arrow · Right": "Direita",
+  "Arrow · Down": "Para baixo",
+  "Arrow · Left": "Esquerda"
 }

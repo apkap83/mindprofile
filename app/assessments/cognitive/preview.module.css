@@ -1,0 +1,33 @@
+.card {
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  align-items:center;
+  gap:clamp(24px,5vw,76px);
+  margin-bottom:clamp(48px,6vw,80px);
+  padding:clamp(24px,4vw,60px);
+  border:1px solid #d8c1f740;
+  border-radius:24px;
+  background:radial-gradient(ellipse at 92% 5%,#45366580,transparent 58%),linear-gradient(115deg,#171e2b,#161423);
+}
+.card h2[id] { margin:18px 0 }
+.card a { margin-top:26px }
+.puzzle { background:#0c1119cc; border:1px solid var(--rule); border-radius:18px; padding:24px 24px 12px; text-align:center; font-size:18px }
+.label { color:var(--accent); font-size:14px; margin-bottom:6px }
+.sequence,.options,.sequence span,.options button { display:flex; align-items:center; justify-content:center }
+.sequence { gap:clamp(8px,1.5vw,22px); margin:22px 0; color:#ffdf9a }
+.sequence svg { width:clamp(24px,3vw,34px); height:auto }
+.sequence span { width:44px; height:44px; border:1px dashed currentColor; border-radius:50%; font-size:24px }
+.sequence span[data-solved=true] { border-style:solid; color:#86e5cd }
+.options { gap:10px }
+.options button { position:relative; flex:1; max-width:76px; height:54px; border:1px solid #d8c1f75c; border-radius:12px; background:#201f32 }
+.options button:hover { border-color:var(--accent) }
+.options button[aria-pressed=true] { color:#ffa999; border-color:currentColor }
+.options button[aria-disabled=true] { cursor:default }
+.options button[aria-disabled=true][aria-pressed=true] { color:#86e5cd; background:#173137 }
+.options button svg + svg { position:absolute; top:2px; right:2px }
+.feedback { min-height:2.8em; margin-top:12px; color:var(--muted); font-size:14px; line-height:1.4 }
+@media(max-width:850px) {
+  .card { grid-template-columns:1fr; padding:clamp(16px,4vw,32px) }
+  .puzzle { padding:18px 10px 6px }
+  .card a { width:100%; text-align:center }
+}

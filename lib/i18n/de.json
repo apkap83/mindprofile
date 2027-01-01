@@ -2701,5 +2701,13 @@
   "Review your answers": "Antworten prüfen",
   "Your answer": "Ihre Antwort",
   "Correct answer": "Richtige Antwort",
-  "New session": "Neue Runde"
+  "New session": "Neue Runde",
+  "Cognitive": "Denkaufgaben",
+  "Try a puzzle": "Aufgabe ausprobieren",
+  "Correct! Each arrow turns 45° clockwise.": "Richtig! Jeder Pfeil dreht sich um 45° im Uhrzeigersinn.",
+  "Try again. Follow the turn clockwise.": "Versuchen Sie es noch einmal im Uhrzeigersinn.",
+  "Arrow · Up": "Oben",
+  "Arrow · Right": "Rechts",
+  "Arrow · Down": "Unten",
+  "Arrow · Left": "Links"
 }

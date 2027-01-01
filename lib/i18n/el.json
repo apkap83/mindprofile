@@ -2699,5 +2699,13 @@
   "Review your answers": "Έλεγξε τις απαντήσεις σου",
   "Your answer": "Η απάντησή σου",
   "Correct answer": "Σωστή απάντηση",
-  "New session": "Νέα προσπάθεια"
+  "New session": "Νέα προσπάθεια",
+  "Cognitive": "Γρίφοι",
+  "Try a puzzle": "Δοκίμασε έναν γρίφο",
+  "Correct! Each arrow turns 45° clockwise.": "Σωστά! Κάθε βέλος στρίβει 45° δεξιόστροφα.",
+  "Try again. Follow the turn clockwise.": "Ξαναδοκίμασε. Ακολούθησε τη φορά του ρολογιού.",
+  "Arrow · Up": "Πάνω",
+  "Arrow · Right": "Δεξιά",
+  "Arrow · Down": "Κάτω",
+  "Arrow · Left": "Αριστερά"
 }

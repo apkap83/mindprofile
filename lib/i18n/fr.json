@@ -2701,5 +2701,13 @@
   "Review your answers": "Vérifiez vos réponses",
   "Your answer": "Votre réponse",
   "Correct answer": "Bonne réponse",
-  "New session": "Nouvelle séance"
+  "New session": "Nouvelle séance",
+  "Cognitive": "Défis",
+  "Try a puzzle": "Essayez un défi",
+  "Correct! Each arrow turns 45° clockwise.": "Bravo ! Chaque flèche tourne de 45° dans le sens horaire.",
+  "Try again. Follow the turn clockwise.": "Réessayez dans le sens des aiguilles d’une montre.",
+  "Arrow · Up": "Haut",
+  "Arrow · Right": "Droite",
+  "Arrow · Down": "Bas",
+  "Arrow · Left": "Gauche"
 }
