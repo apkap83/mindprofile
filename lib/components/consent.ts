@@ -32,7 +32,7 @@ export function writeConsent(storage: Storage, choices: Choices) {
 }
 
 export function privatePage(path: string) {
-  return /\/(login|profile|start)\/?$/.test(path);
+  return /\/(login|profile|start|insights)\/?$/.test(path);
 }
 
 // A route prefix alone cannot distinguish a real article from a 404.

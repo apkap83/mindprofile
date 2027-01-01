@@ -1,0 +1,43 @@
+.dashboard {padding-block:clamp(36px,6vw,80px);font-variant-numeric:tabular-nums}
+.dashboard header,.dashboard form {display:flex;align-items:end;gap:14px;flex-wrap:wrap}
+.dashboard header {justify-content:space-between;gap:24px}
+.dashboard h1,.dashboard h2 {font-family:var(--serif);line-height:1.12;letter-spacing:-.04em}
+.dashboard h1 {font-size:clamp(36px,5vw,62px);margin:14px 0}
+.dashboard h2 {font-size:clamp(27px,3vw,38px);margin:44px 0 12px}
+.dashboard p,.dashboard label,.dashboard small,.dashboard th {color:var(--muted)}
+.dashboard p {max-width:84ch;line-height:1.6}
+.dashboard label,.dashboard small,.note {font-size:14px}
+.dashboard select,.dashboard button {display:block;border:1px solid var(--rule);background:#161c28;color:white;border-radius:10px;padding:0 12px;height:44px;margin-top:6px}
+.dashboard button {background:var(--accent);color:var(--ink);font-weight:600;padding-inline:22px}
+.metrics {display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:32px 0 14px}
+.metrics div,.flow,.dashboard aside,.dashboard details {border:1px solid var(--rule);border-radius:16px;background:#141b27;padding:22px}
+.metrics div:last-child {background:linear-gradient(130deg,#262338,#191e31)}
+.metrics strong {display:block;font-size:clamp(32px,4vw,48px);font-weight:500;letter-spacing:-.04em}
+.dashboard aside {margin-top:24px;border-left:3px solid var(--accent)}
+.dashboard aside b,.rate,.metrics div:last-child strong {color:var(--accent)}
+.dashboard aside p {margin-top:5px}
+.flow {margin:20px 0 12px;padding-block:0}
+.flow section {display:grid;grid-template-columns:1.15fr 1fr 1fr 1.4fr;align-items:center;gap:12px;padding:20px 0}
+.flow section+section,.dashboard td,.dashboard th {border-top:1px solid var(--rule)}
+.flow h3 {font-weight:600;font-size:17px}
+.flow section>div:not(.rate) {font-size:14px;color:var(--muted)}
+.flow b {display:block;font-size:21px;color:var(--paper);font-weight:500}
+.rate {font-size:20px}
+.rate small {display:block}
+.rate span,.rate i {display:block;height:6px;background:#ffffff1a;border-radius:5px;margin-top:8px}
+.rate i {background:var(--accent)}
+.scroll {overflow:auto;margin-top:16px;max-height:520px}
+.dashboard table {width:100%;text-align:right;font-size:15px;white-space:nowrap}
+.dashboard th,.dashboard td {padding:13px 10px;font-weight:400}
+.dashboard th:first-child {text-align:left}
+.dashboard thead {position:sticky;top:0;background:#161c28}
+.dashboard details {margin:24px 0}
+.dashboard summary {cursor:pointer;font-weight:600}
+@media(max-width:850px){
+  .metrics,.flow section {grid-template-columns:1fr 1fr}
+  .flow h3,.rate {grid-column:1/-1}
+  .metrics div,.dashboard details {padding:14px}
+  .dashboard form {gap:8px}
+  .dashboard select,.dashboard button {padding-inline:8px}
+}
+@media(max-width:420px){.metrics {grid-template-columns:1fr}}
