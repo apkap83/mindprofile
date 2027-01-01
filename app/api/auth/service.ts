@@ -1,5 +1,7 @@
 import { localeOf } from "@/lib/i18n/locale";
 import { betterAuth } from "better-auth";
+import { customSession } from "better-auth/plugins";
+import { isOwner } from "@/app/insights/summary";
 import { prismaAdapter } from "@better-auth/prisma-adapter";
 import { prisma } from "@/lib/db";
 
@@ -37,6 +39,10 @@ function createAuth() {
   const enabled = providers();
   return betterAuth({
     appName: "MindProfile.io",
+    plugins: [customSession(async ({ user, session }) => ({
+      user, session,
+      canViewInsights: isOwner(process.env.INSIGHTS_OWNER_EMAIL, user),
+    }))],
     baseURL: process.env.BETTER_AUTH_URL,
     secret: process.env.BETTER_AUTH_SECRET,
     database: prismaAdapter(prisma, { provider: "postgresql" }),

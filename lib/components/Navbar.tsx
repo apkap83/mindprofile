@@ -94,6 +94,13 @@ export default function Navbar({ hasSessionCookie, labels, locale }: { hasSessio
               </Link>
             );
           })}
+          {!isPending && data && "canViewInsights" in data && data.canViewInsights === true && (
+            <Link href="/insights" prefetch={false} onClick={() => setOpen(false)}
+              onNavigate={privateNavigation("/insights")}
+              aria-current={path === "/insights" ? "page" : undefined}>
+              {{ en: "Insights", el: "Στατιστικά", es: "Estadísticas" }[locale]}
+            </Link>
+          )}
           {showSignIn && (
             <Link
               onNavigate={privateNavigation(localPath(locale, "/login"))}
@@ -105,7 +112,7 @@ export default function Navbar({ hasSessionCookie, labels, locale }: { hasSessio
             </Link>
           )}
         </div>
-        <Language locale={locale} onOpen={() => setOpen(false)} />
+        {path !== "/insights" && <Language locale={locale} onOpen={() => setOpen(false)} />}
       </nav>
     </header>
   );
