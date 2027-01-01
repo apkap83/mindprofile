@@ -38,7 +38,7 @@ button:enabled { cursor:pointer }
   content:""; position:absolute; inset:0; z-index:-1;
   background:linear-gradient(90deg,#0c1119cc 30%,#0c111978 51%,transparent 67%),linear-gradient(0deg,var(--ink),transparent 25%);
 }
-.cover .wrap { padding-block:clamp(74px,8vw,140px) clamp(92px,10vw,170px) }
+.cover .wrap { padding-block:clamp(60px,6.5vw,112px) clamp(40px,4.5vw,76px) }
 .cover h1 em { color:#dec7fa }
 .kicker,.entry span { display:flex; align-items:center; gap:14px; color:var(--accent); text-transform:uppercase; font:500 12px/1.6 var(--font-geist-mono),monospace; letter-spacing:.14em }
 .kicker:before { content:""; width:32px; height:1px; background:currentColor }
@@ -51,6 +51,7 @@ h1,.shelf h2,.topics h3,.library :is(h2,h3),.reading h2,.essay h2,.reflect p:las
 .cover .action,.reading .action { margin-top:34px }
 .begin { display:flex; align-items:center; gap:9px; color:#d3d5df; font-size:14px; margin-top:20px }
 .shelf,.library,.reading,.essay { padding-block:clamp(58px,6vw,104px) }
+.cover + .shelf { padding-top:clamp(20px,2vw,34px) }
 .shelf h2,.library h2,.reading h2,.essay h2 { font-size:clamp(32px,3.25vw,50px); margin-block:18px 34px }
 .topics { display:grid; grid-template-columns:repeat(4,1fr); border-block:1px solid var(--rule) }
 .topics a { padding:30px 24px 36px; position:relative }
