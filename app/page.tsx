@@ -46,7 +46,7 @@ export default function Home() {
             {/* Start with a fresh document so public tracking scripts stay off the questionnaire. */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a className="action" href="/assessments/big-five/start">Take the Big Five test <ArrowRight size={19} /></a>
-            <Link href="/quiz">Browse quizzes <ArrowUpRight size={17} /></Link>
+            <Link className="action quiz-action" href="/quiz">Discover quizzes <ArrowRight size={19} /></Link>
           </div>
         </div>
       </section>
