@@ -35,6 +35,7 @@ export default function PrivacyPolicyPage() {
       <section id="cookies">
             <p className="leading-8">Stripe processes payments. We send a product identifier and a random checkout reference. We do not send your scores or answers to Stripe. We store the checkout reference, session ID, language, date and purchase status with your account until account deletion.</p>
         <h2>Cookies and your choices</h2>
+        <p>If you haven’t chosen a language, we use the country estimated from your IP address to choose the homepage language. In Switzerland, Belgium and Canada, we use your browser’s language preferences. We default to English.</p>
         <p>When you choose a language, a first-party cookie (mp_language) remembers your selection for one year. You can change it in the menu or clear the cookie in your browser.</p>
         <p>MindProfile.io stores your choices in this browser for 180 days. Use “Cookie settings” in the footer to change them or withdraw permission at any time. Clearing site data removes your choices.</p>
         <p>You can choose each optional service separately. Advertising is available only in some regions. Changing your choices affects future activity. You can also remove existing cookies in your browser.</p>

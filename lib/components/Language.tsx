@@ -26,7 +26,10 @@ export default function Language({ locale, onOpen }: { locale: Locale; onOpen: (
 
   function choose(next: Locale) {
     close();
-    if (next === locale) return;
+    if (next === locale) {
+      rememberLanguage(next);
+      return;
+    }
     const url = new URL(window.location.href);
     if (url.pathname.endsWith("/start") && !confirm({
       de: "Wenn Sie die Sprache wechseln, beginnt der Test von vorn. Fortfahren?",
