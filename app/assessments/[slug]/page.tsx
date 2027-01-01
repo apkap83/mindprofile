@@ -3,6 +3,7 @@ import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ScoreLab from "../ScoreLab";
 import { facets, source } from "../facets";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -39,9 +40,12 @@ export default async function FacetPage(props: Props) {
         <h2>{f.lens}</h2>
         <p>{f.scene}</p>
         <p>{f.scope}</p>
+        <ScoreLab slug={f.slug} pair={f.pair}/>
+        <h2>Try it in your own week</h2>
+        <p>{f.practice}</p>
         <p><Link href={"/guides/" + f.guide}>Read the guide →</Link></p>
         <h2>Reading your result</h2>
-        <p>You’ll see a total from 10 to 50 and a breakdown of all ten answers. Some statements point in the opposite direction and are scored in reverse. Each answer counts equally.</p>
+        <p>You’ll see a total from 10 to 50 and a breakdown of all ten answers. Some statements point in the opposite direction and are scored in reverse. Each answer counts equally. <Link href="/guides/reverse-scoring">How reverse scoring works →</Link></p>
         <p>We use the <a href={source(f.slug)}>published IPIP {f.code} scale</a> on its own. MindProfile.io wrote the examples and reflection prompts. This version has no independent validation or diagnostic use. <Link href="/science#facets">See the method and limitations.</Link></p>
       </section>
     </main>

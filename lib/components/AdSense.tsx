@@ -46,7 +46,7 @@ export default function PrivacyControls({ publisher, messages, privacyUrl, offer
   const t = (key: string) => messages[key] || key;
   const dialog = useRef<HTMLDialogElement>(null);
   const path = usePathname();
-  const [inventory, setInventory] = useState(false);
+  const [inventory, setInventory] = useState<string>();
   const [choices, setChoices] = useState(blocked);
   const [draft, setDraft] = useState(blocked);
   const [prompt, setPrompt] = useState(false);
@@ -63,7 +63,7 @@ export default function PrivacyControls({ publisher, messages, privacyUrl, offer
         saved = readConsent(window.localStorage);
       } catch { /* No access to browser storage. */ }
       const published = document.querySelector<HTMLElement>("[data-published-page]")?.dataset.publishedPage;
-      setInventory(adContent(path, published));
+      setInventory(adContent(path, published) ? path : undefined);
       setPrompt(!saved);
       const next = saved ? { google: saved.google, vercel: saved.vercel, ads: offerAds && saved.ads, counts: saved.counts } : blocked;
       if (!next.counts || !privatePage(path)) measurement.reset();
@@ -85,7 +85,7 @@ export default function PrivacyControls({ publisher, messages, privacyUrl, offer
   }, [offerAds, path]);
 
   const allowed = useMemo(() => privatePage(path) ? blocked : {
-    ...choices, ads: offerAds && choices.ads && inventory,
+    ...choices, ads: offerAds && choices.ads && inventory === path,
   }, [path, choices, offerAds, inventory]);
   useEffect(() => {
     const previous = active.current;

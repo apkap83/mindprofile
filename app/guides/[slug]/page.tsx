@@ -40,7 +40,7 @@ export default async function Guide(props: Props) {
   const minutes = Math.ceil(words / 210);
   const quiz = guide.quiz ? getQuiz(guide.quiz) : null;
   const method = methods.find(g => g.slug === guide.slug);
-  const facet = facets.find(f => f.guide === guide.slug);
+  const linkedFacets = facets.filter(f => f.guide === guide.slug);
   const related = quiz
     ? [...guides, ...methods].filter(g => g !== guide && getQuiz(g.quiz).topic === quiz.topic)
     : bigFiveGuides.filter(g => g !== guide);
@@ -78,9 +78,9 @@ export default async function Guide(props: Props) {
         <Link className="action" href="/assessments/big-five">Take the Big Five test →</Link>
       )}
       {method && <p><Link href="/assessments/big-five">Take the Big Five test →</Link></p>}
-      {facet && (
-        <p><Link href={"/assessments/" + facet.slug}>{facet.name} · 10 statements →</Link></p>
-      )}
+      {linkedFacets.map(facet => (
+        <p key={facet.slug}><Link href={"/assessments/" + facet.slug + "#compare"}>{facet.name} · Compare two fictional answers →</Link></p>
+      ))}
       <nav className="mt-12" aria-label="Related guides">
         <h2>More on this topic</h2>
         {related.map(g => <Link className="entry" key={g.slug} href={"/guides/" + g.slug}>{g.title} →</Link>)}

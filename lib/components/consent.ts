@@ -39,6 +39,5 @@ export function privatePage(path: string) {
 export function adContent(path: string, published: string | undefined) {
   if (published !== path || privatePage(path)) return false;
   const route = path.replace(/^\/(el|es)(?=\/|$)/, "") || "/";
-  return route === "/" || route === "/science" ||
-    /^\/(guides|quiz|assessments)(\/|$)/.test(route);
+  return route === "/science" || /^\/guides\/[a-z0-9-]+$/.test(route);
 }

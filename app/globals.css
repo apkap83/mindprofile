@@ -673,3 +673,19 @@ html:not([lang=en]) .trait-picker button { font-size:clamp(11px,1vw,14px) }
 .score-history .history-track { height:6px; border-radius:6px; background:#ffffff20 }
 .history-track > span { display:block; height:100%; background:currentColor; border-radius:inherit; position:relative }
 .history-track > span::after { content:""; position:absolute; right:-5px; top:-2px; width:10px; height:10px; border-radius:50%; background:currentColor }
+
+.score-lab { border-radius:16px; border:1px solid var(--rule); overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+.score-lab .lab-item { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 18px; align-items:center; padding-block:14px; border-top:1px solid var(--rule) }
+.score-lab .lab-item span:nth-child(2) { color:var(--muted); font-size:15px }
+.score-lab .lab-item b { color:#99e0cd; font-size:18px }
+.score-lab .score-track span { background:#99e0cd }
+.score-lab .lab-item + .lab-item .score-track span { background:var(--accent) }
+.score-lab input { grid-column:1/-1; cursor:pointer }
+.score-lab > label:not(.lab-item) { display:block; margin-top:10px }
+.score-lab output { display:flex; flex-wrap:wrap; gap:6px 24px; justify-content:space-between; padding:14px; background:#0b111c; border-radius:10px; font-size:clamp(16px,3vw,20px) }
+.score-lab .choices { margin-bottom:0 }
+.score-lab :focus-visible { outline:2px solid #ffda92; outline-offset:3px }
+@media(max-width:600px) {
+  .score-lab .lab-item { grid-template-columns:minmax(0,1fr) }
+  .score-lab .lab-item:has(input) { grid-template-columns:minmax(0,1fr) auto }
+}

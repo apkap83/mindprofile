@@ -82,3 +82,33 @@ export function Percentile() {
     </figure>
   );
 }
+
+const sampleRatings = [5, 1, 3, 2];
+
+export function ReverseLab() {
+  const [ratings, setRatings] = useState(sampleRatings);
+  const raw = ratings.reduce((sum, n) => sum + n, 0);
+  const corrected = ratings.reduce((sum, n, i) => sum + (i % 2 ? 6 - n : n), 0);
+  return <figure id="calculator" className="experiment score-lab">
+    <figcaption className="kicker">Check the four ratings</figcaption>
+    <p>Change any rating from 1 to 5. Only the second and fourth statements run in the opposite direction.</p>
+    {ratings.map((n, i) => <label key={i} className="lab-item">
+      <span>Statement {i+1}</span>
+      <span>{i % 2 ? "6 − " : ""}{n} = <b>{i % 2 ? 6-n : n}</b></span>
+      <input type="range" min="1" max="5" value={n} onChange={event => {
+        const value = Number(event.target.value);
+        setRatings(previous => previous.map((v, j) => i === j ? value : v));
+      }}/>
+    </label>)}
+    <output><span>Raw sum · {raw}</span><span>Scored sum · {corrected}</span></output>
+    <p aria-live="polite">{raw !== corrected
+      ? "Try setting the second rating to 1 and the fourth to 5. Predict the two totals before you move the sliders."
+      : ratings[1] === 3
+        ? "Both reversed ratings are 3. Now try 1 and 5. Will the totals still match?"
+        : "One correction adds exactly what the other removes. A spreadsheet can give the right total with two wrong entries. Check the individual points."}</p>
+    <div className="choices">
+      <button type="button" onClick={() => setRatings([ratings[0],1,ratings[2],5])}>Show cancelling errors</button>
+      <button type="button" onClick={() => setRatings(sampleRatings)}>Reset example</button>
+    </div>
+  </figure>;
+}

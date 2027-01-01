@@ -31,6 +31,7 @@ export default function Science() {
         <p>Suppose you rate both “Am always prepared” and “Leave my belongings around” as moderately accurate. Preparation points towards conscientiousness, so the first four stays four. The second runs the other way. Subtracting four from six gives two. Together the answers contribute six points.</p>
         <p>Two neutral answers also give six. The person who packs a suitcase days in advance and leaves clothes on the floor can end up with the same total as someone who does neither very often. Look for those contrasts before drawing conclusions.</p>
         <p>Each scale adds ten responses, with a possible sum of 10 to 50. We require every item and calculate no overall personality score. A 40 means an average of four after scoring. It gives no ranking against other people.</p>
+        <p><Link href="/guides/reverse-scoring#calculator">Try the scoring calculator →</Link></p>
         <details className="my-8 border-y border-white/20 py-5">
           <summary className="cursor-pointer text-purple-200">Inspect the scoring key by statement number</summary>
           {factors.map(([name], factor) => (

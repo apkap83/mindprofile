@@ -1,8 +1,9 @@
-import { Percentile, Dinner, PracticeWeek, ProjectClock } from "./ReadingRoom";
+import { ReverseLab, Percentile, Dinner, PracticeWeek, ProjectClock } from "./ReadingRoom";
 
 type Insert = { after: number; content: React.ReactNode };
 
 const inserts: Record<string, Insert> = {
+  "reverse-scoring": { after: 2, content: <ReverseLab /> },
   "personality-percentiles": { after: 1, content: <Percentile /> },
   "personality-and-context": { after: 0, content: <Dinner /> },
   "progress-without-a-streak": { after: 0, content: <PracticeWeek /> },
