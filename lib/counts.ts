@@ -1,6 +1,7 @@
+import { locales } from "./i18n/languages.mjs";
 const categories = ["quiz", "big-five", "short"] as const;
 const stages = ["start", "finish", "save"] as const;
-const locales = ["en", "el", "es"] as const;
+
 export type Category = typeof categories[number];
 const premiumStages = ["checkout", "paid-return"] as const;
 const offerStages = ["guest-view", "guest-click", "offer-view", "offer-click"] as const;

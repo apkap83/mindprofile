@@ -1,14 +1,14 @@
-export const languages = { en: "English", el: "Ελληνικά", es: "Español" };
+import { languages, locales } from "./languages.mjs";
+export { languages, localeOf, withoutLocale } from "./languages.mjs";
 export type Locale = keyof typeof languages;
-export function localeOf(value?: string | null): Locale {
-  return value === "el" || value === "es" ? value : "en";
-}
+
 export function localPath(locale: Locale, path: string) {
   return locale === "en" ? path : "/" + locale + (path === "/" ? "" : path);
 }
 export function alternates(path: string, locale: Locale = "en") {
+  const urls = Object.fromEntries(locales.map(code => [code, localPath(code, path)])) as Record<Locale, string>;
   return {
     canonical: localPath(locale, path),
-    languages: { en: path, el: localPath("el", path), es: localPath("es", path), "x-default": path },
+    languages: { ...urls, "x-default": path },
   };
 }

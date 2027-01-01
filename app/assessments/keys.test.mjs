@@ -1,3 +1,4 @@
+import { translations } from "../../lib/i18n/languages.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { keys, profile } from "./keys.ts";
@@ -25,7 +26,7 @@ for (const [slug, reversed] of Object.entries({
   });
 }
 
-for (const locale of ["el", "es"]) {
+for (const locale of translations) {
   test(locale + " preserves new scale scoring and translates every statement", async () => {
     const local = await import("../(translations)/" + locale + "/assessments/keys.ts");
     for (const slug of ["altruism", "orderliness"]) {

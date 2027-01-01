@@ -6,6 +6,13 @@ import ScaleForm from "@/lib/components/ScaleForm";
 
 
 const pageSize = 5;
+const validationNotice: Record<string, string> = {
+  el: " Η ελληνική έκδοση δεν έχει επικυρωθεί ανεξάρτητα στο MindProfile.io.",
+  es: " La versión en español no se ha validado de forma independiente en MindProfile.io.",
+  de: " Die deutsche Fassung wurde auf MindProfile.io nicht unabhängig validiert.",
+  fr: " La version française n’a pas fait l’objet d’une validation indépendante sur MindProfile.io.",
+  "pt-BR": " A versão em português do Brasil não passou por validação independente no MindProfile.io.",
+};
 
 const scale = {
   title: "How accurately does each statement describe you?",
@@ -45,9 +52,7 @@ export default function IpipForm({ items, title, render }: {
 
   return (
     <ScaleForm
-      scale={{ ...scale, instruction: scale.instruction + (locale === "el"
-        ? " Η ελληνική έκδοση δεν έχει επικυρωθεί ανεξάρτητα στο MindProfile.io."
-        : locale === "es" ? " La versión en español no se ha validado de forma independiente en MindProfile.io." : ""), title: title ?? scale.title, count: items.length }}
+      scale={{ ...scale, instruction: scale.instruction + (validationNotice[locale] ?? ""), title: title ?? scale.title, count: items.length }}
       currentStep={step}
       totalSteps={steps}
       startIndex={start}

@@ -1,6 +1,6 @@
 import { localeOf, type alternates } from "./locale";
 
-const locales = { en: "en_GB", el: "el_GR", es: "es_ES" };
+const locales = { en: "en_GB", el: "el_GR", es: "es_ES", de: "de_DE", "pt-BR": "pt_BR", fr: "fr_FR" };
 
 export function publicMetadata(page: {
   title: string;

@@ -5,6 +5,9 @@ import { localeOf } from "@/lib/i18n/locale";
 import { practice, premiumReport } from "@/lib/components/practice";
 import { premiumReport as greek } from "@/app/(translations)/el/_components/practice";
 import { premiumReport as spanish } from "@/app/(translations)/es/_components/practice";
+import { premiumReport as german } from "@/app/(translations)/de/_components/practice";
+import { premiumReport as portuguese } from "@/app/(translations)/pt-BR/_components/practice";
+import { premiumReport as french } from "@/app/(translations)/fr/_components/practice";
 import { checkoutParams } from "./payment";
 import { payments, reconcile } from "./service";
 
@@ -42,7 +45,7 @@ export async function POST(request: Request) {
       order = await purchases.findUnique({where});
     }
     if (order?.state === "paid") {
-      const language = { en: premiumReport, el: greek, es: spanish }[locale];
+      const language = { en: premiumReport, el: greek, es: spanish, de: german, "pt-BR": portuguese, fr: french }[locale];
       return reply("paid", { live, ...language(saved.scores) });
     }
     if (order?.state === "revoked") return reply("revoked");

@@ -1,3 +1,4 @@
+import { withoutLocale } from "../i18n/languages.mjs";
 export type Choices = { google: boolean; vercel: boolean; ads: boolean; counts: boolean };
 export const blocked: Choices = { google: false, vercel: false, ads: false, counts: false };
 export const key = "mindprofile:consent:v1";
@@ -38,6 +39,6 @@ export function privatePage(path: string) {
 // A route prefix alone cannot distinguish a real article from a 404.
 export function adContent(path: string, published: string | undefined) {
   if (published !== path || privatePage(path)) return false;
-  const route = path.replace(/^\/(el|es)(?=\/|$)/, "") || "/";
+  const route = withoutLocale(path);
   return route === "/science" || /^\/guides\/[a-z0-9-]+$/.test(route);
 }

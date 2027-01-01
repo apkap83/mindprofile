@@ -1,9 +1,14 @@
 import type { Locale } from "./locale";
 import el from "./el.json";
 import es from "./es.json";
+import de from "./de.json";
+import pt from "./pt-BR.json";
+import fr from "./fr.json";
+
+const dictionaries: Record<Locale, Record<string,string>> = { en: {}, el, es, de, "pt-BR": pt, fr };
 
 export function copy(locale: Locale, key: string) {
-  const messages: Record<string, string> = locale === "el" ? el : locale === "es" ? es : {};
+  const messages = dictionaries[locale];
   return messages[key] || key;
 }
 

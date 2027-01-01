@@ -51,7 +51,7 @@ def check(url, urls):
     page.feed(load(path))
     fields = {k: ORIGIN + "/" if v == ORIGIN else v for k, v in page.fields.items()}
     lang = path.split("/")[1]
-    lang = lang if lang in ("es", "el") else "en"
+    lang = lang if lang in ("es", "el", "de", "pt-BR", "fr") else "en"
     assert fields.get("lang") == lang, "wrong language"
     assert "noindex" not in fields.get("robots", ""), "noindex"
     for key in ("canonical", "og:url"):
@@ -62,7 +62,7 @@ def check(url, urls):
     assert any(item.get("@type") == "WebPage" and item.get("url") == canonical
                for item in page.schema), "missing WebPage schema"
     alternates = {a.attrib["hreflang"]: a.attrib["href"] for a in url.findall("{*}link")}
-    assert set(alternates) == {"en", "el", "es", "x-default"}, "alternate languages"
+    assert set(alternates) == {"en", "el", "es", "de", "pt-BR", "fr", "x-default"}, "alternate languages"
     assert alternates[lang] == canonical and alternates["x-default"] == alternates["en"]
     for locale, target in alternates.items():
         assert target in urls and fields.get(locale) == target, (locale, target, fields.get(locale))

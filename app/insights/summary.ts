@@ -6,7 +6,7 @@ export function isOwner(owner: string | undefined, user?: { email: string; email
 }
 
 export const periods = [1, 7, 28, 90];
-export const languages = { en: "English", el: "Greek", es: "Spanish" };
+export const languages = { en: "English", el: "Greek", es: "Spanish", de: "German", "pt-BR": "Brazilian Portuguese", fr: "French" };
 const dayMs = 86400000;
 export const iso = (date: Date) => date.toISOString().slice(0, 10);
 

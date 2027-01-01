@@ -1,3 +1,4 @@
+import { localeOf } from "../../../lib/i18n/languages.mjs";
 import type Stripe from "stripe";
 
 export const price = 999;
@@ -6,7 +7,7 @@ const product = "big-five-practice-v1";
 type Order = { attempt: string; live: boolean; sessionId: string | null; locale: string };
 
 export function checkoutParams(order: Order, origin: string): Stripe.Checkout.SessionCreateParams {
-  const language = order.locale === "el" || order.locale === "es" ? order.locale : "en";
+  const language = localeOf(order.locale);
   const profile = origin + (language === "en" ? "" : "/" + language) + "/profile";
   const metadata = { product, attempt: order.attempt };
   return {

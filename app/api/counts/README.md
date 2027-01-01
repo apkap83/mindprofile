@@ -8,7 +8,7 @@ sign in with that account, then open `/insights`. Missing configuration, an
 unverified email, and other accounts all receive a 404. Remove the variable
 and redeploy to disable access. Keep it out of source control.
 
-The English dashboard covers all three site languages. Today includes the current
+The English dashboard covers all six site languages. Today includes the current
 partial UTC day. The other windows compare complete days with the immediately
 preceding period. The paid account count uses current live paid orders grouped
 by the start of the checkout attempt. A later payment, refund or account deletion

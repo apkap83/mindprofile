@@ -17,7 +17,7 @@ export default function Navbar({ hasSessionCookie, labels, locale }: { hasSessio
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const navigation = useRef<HTMLElement>(null);
-  const menuLabel = { en: "Menu", el: "Μενού", es: "Menú" }[locale];
+  const menuLabel = { en: "Menu", el: "Μενού", es: "Menú", de: "Menü", fr: "Menu", "pt-BR": "Menu" }[locale];
 
   useEffect(() => {
     if (!open) return;
@@ -98,7 +98,7 @@ export default function Navbar({ hasSessionCookie, labels, locale }: { hasSessio
             <Link href="/insights" prefetch={false} onClick={() => setOpen(false)}
               onNavigate={privateNavigation("/insights")}
               aria-current={path === "/insights" ? "page" : undefined}>
-              {{ en: "Insights", el: "Στατιστικά", es: "Estadísticas" }[locale]}
+              {{ en: "Insights", el: "Στατιστικά", es: "Estadísticas", de: "Statistik", fr: "Statistiques", "pt-BR": "Estatísticas" }[locale]}
             </Link>
           )}
           {showSignIn && (

@@ -1,3 +1,4 @@
+import { locales } from "./languages.mjs";
 import { localeOf, localPath, type Locale } from "./locale";
 
 const origin = "https://mindprofile.io";
@@ -6,9 +7,9 @@ const organization = {
   name: "MindProfile.io", url: origin + "/",
 };
 const sections: Record<string, Record<Locale, string>> = {
-  guides: { en: "Guides", el: "Οδηγοί", es: "Guías" },
-  quiz: { en: "Quizzes", el: "Κουίζ", es: "Cuestionarios" },
-  assessments: { en: "Assessments", el: "Αξιολογήσεις", es: "Evaluaciones" },
+  guides: { en: "Guides", el: "Οδηγοί", es: "Guías", de: "Ratgeber", "pt-BR": "Guias", fr: "Guides" },
+  quiz: { en: "Quizzes", el: "Κουίζ", es: "Cuestionarios", de: "Quiz", "pt-BR": "Quizzes", fr: "Quiz" },
+  assessments: { en: "Assessments", el: "Αξιολογήσεις", es: "Evaluaciones", de: "Tests", "pt-BR": "Testes", fr: "Tests" },
 };
 
 type PageInfo = {
@@ -35,7 +36,7 @@ export default function SearchData({ page, citation }: { page: PageInfo; citatio
   const graph = [
     ...(home ? [organization, {
       "@type": "WebSite", "@id": origin + "/#website", name: "MindProfile.io",
-      url: origin + "/", inLanguage: ["en", "el", "es"], publisher: organization,
+      url: origin + "/", inLanguage: locales, publisher: organization,
     }] : [{
       "@type": "BreadcrumbList", "@id": url + "#breadcrumbs",
       itemListElement: trail.map((step, index) => ({

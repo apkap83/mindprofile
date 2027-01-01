@@ -14,6 +14,9 @@ export function providers() {
 }
 
 const emailCopy = {
+  de: { reset: "Setzen Sie Ihr MindProfile-Passwort zurück", verify: "Bestätigen Sie Ihre E-Mail-Adresse bei MindProfile", note: "Wenn Sie diese E-Mail nicht angefordert haben, können Sie sie ignorieren." },
+  "pt-BR": { reset: "Redefina sua senha do MindProfile", verify: "Confirme seu e-mail do MindProfile", note: "Se você não fez essa solicitação, ignore esta mensagem." },
+  fr: { reset: "Réinitialisez votre mot de passe MindProfile", verify: "Confirmez votre adresse e-mail MindProfile", note: "Si vous n’êtes pas à l’origine de cette demande, ignorez ce message." },
   en: { reset: "Reset your MindProfile password", verify: "Verify your MindProfile email", note: "If you didn't request this, you can ignore this message." },
   el: { reset: "Επαναφορά κωδικού στο MindProfile", verify: "Επιβεβαίωση email στο MindProfile", note: "Αν δεν ζητήσατε εσείς αυτή την ενέργεια, αγνοήστε το μήνυμα." },
   es: { reset: "Restablece tu contraseña de MindProfile", verify: "Verifica tu correo de MindProfile", note: "Si no solicitaste este mensaje, puedes ignorarlo." },

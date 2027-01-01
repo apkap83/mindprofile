@@ -1,3 +1,4 @@
+import { translations } from "../../../lib/i18n/languages.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { checkoutParams, paymentState } from "./payment.ts";
@@ -42,5 +43,17 @@ test("refunds and disputes revoke access", () => {
   for (const flag of ["refunded","disputed"]) {
     assert.equal(paymentState(order,{...paid,payment_intent:{...paid.payment_intent,
       latest_charge:{paid:true,[flag]:true}}}),"revoked");
+  }
+});
+
+test("checkout preserves each translated profile and the one-time euro price", () => {
+  for (const locale of translations) {
+    const checkout = checkoutParams({...order,locale}, "https://mindprofile.io");
+    assert.equal(checkout.locale,locale);
+    assert.equal(checkout.mode,"payment");
+    assert.equal(checkout.line_items[0].price_data.unit_amount,999);
+    for (const url of [checkout.success_url,checkout.cancel_url]) {
+      assert.equal(new URL(url).pathname,"/"+locale+"/profile");
+    }
   }
 });

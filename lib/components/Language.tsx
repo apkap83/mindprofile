@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { languages, localPath, type Locale } from "@/lib/i18n/locale";
+import { languages, localPath, withoutLocale, type Locale } from "@/lib/i18n/locale";
 
-const flags = { en: "🇬🇧", el: "🇬🇷", es: "🇪🇸" };
+const flags = { en: "🇬🇧", el: "🇬🇷", es: "🇪🇸", de: "🇩🇪", fr: "🇫🇷", "pt-BR": "🇧🇷" };
 
 export default function Language({ locale, onOpen }: { locale: Locale; onOpen: () => void }) {
-  const label = { en: "Language", el: "Γλώσσα", es: "Idioma" }[locale];
+  const label = { en: "Language", el: "Γλώσσα", es: "Idioma", de: "Sprache", fr: "Langue", "pt-BR": "Idioma" }[locale];
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -29,11 +29,14 @@ export default function Language({ locale, onOpen }: { locale: Locale; onOpen: (
     if (next === locale) return;
     const url = new URL(window.location.href);
     if (url.pathname.endsWith("/start") && !confirm({
+      de: "Wenn Sie die Sprache wechseln, beginnt der Test von vorn. Fortfahren?",
+      fr: "Changer de langue relancera le test depuis le début. Continuer ?",
+      "pt-BR": "Ao mudar de idioma, o teste vai recomeçar. Continuar?",
       en: "Changing language restarts this test. Continue?",
       el: "Η αλλαγή γλώσσας θα ξεκινήσει το τεστ από την αρχή. Συνέχεια;",
       es: "Cambiar el idioma reiniciará la prueba. ¿Continuar?",
     }[locale])) return;
-    url.pathname = localPath(next, url.pathname.replace(/^\/(el|es)(?=\/|$)/, "") || "/");
+    url.pathname = localPath(next, withoutLocale(url.pathname));
     rememberLanguage(next);
     window.location.assign(url.href);
   }
@@ -50,7 +53,7 @@ export default function Language({ locale, onOpen }: { locale: Locale; onOpen: (
         aria-label={label + ", " + languages[locale]}
         aria-expanded={open} onClick={() => { if (!open) onOpen(); setOpen(!open); }}>
         <span aria-hidden="true">{flags[locale]}</span>
-        {locale.toUpperCase()}
+        {locale.slice(0, 2).toUpperCase()}
         <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
           <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
