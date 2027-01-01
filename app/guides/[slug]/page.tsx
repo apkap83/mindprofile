@@ -40,7 +40,7 @@ export default async function Guide(props: Props) {
   const minutes = Math.ceil(words / 210);
   const quiz = guide.quiz ? getQuiz(guide.quiz) : null;
   const method = methods.find(g => g.slug === guide.slug);
-  const linkedFacets = facets.filter(f => f.guide === guide.slug);
+  const linkedFacets = facets.filter(f => f.guide === guide.slug || ("domainGuide" in f && f.domainGuide === guide.slug));
   const related = quiz
     ? [...guides, ...methods].filter(g => g !== guide && getQuiz(g.quiz).topic === quiz.topic)
     : bigFiveGuides.filter(g => g !== guide);
