@@ -121,3 +121,15 @@
   .chapters { display:block }
   .paper .plan h4:not(:first-child) { break-before:page }
 }
+
+.topics { display:flex; flex-wrap:wrap; gap:6px; margin-block:18px 12px }
+.topics button {
+  flex:1 1 auto; min-height:44px; padding:8px 12px; font-size:15px;
+  border:1px solid var(--rule); border-radius:12px; color:#e7dafa;
+}
+.topics button:hover { border-color:var(--accent) }
+.topics button[aria-pressed=true] { background:var(--accent); color:var(--ink); font-weight:600 }
+.snapshot { padding:clamp(16px,3vw,24px); background:#0c1320; border-radius:14px; border:1px solid var(--rule) }
+.box .snapshot .prompt { font:400 clamp(21px,3vw,26px)/1.32 var(--serif); color:var(--paper); margin-bottom:0 }
+.includes { margin-top:22px }
+.includes strong { font-size:18px }

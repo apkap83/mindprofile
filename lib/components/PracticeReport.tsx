@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Comparison, SampleReader } from "./ReportSample";
 import { measurePremium } from "@/lib/measurement";
 import { createPortal, flushSync } from "react-dom";
 import { factors } from "@/app/assessments/big-five/instrument";
@@ -9,7 +8,7 @@ import { factors } from "@/app/assessments/big-five/instrument";
 import styles from "./practice.module.css";
 
 import type { premiumReport as makeReport } from "./practice";
-import { preview } from "./preview";
+import { reportPreviews } from "./preview";
 
 type Report = NonNullable<ReturnType<typeof makeReport>>;
 type Props = { scores: number[]; owner?: string };
@@ -17,6 +16,29 @@ type Access = { state: string; live?: boolean; rows?: Report["rows"]; chapters?:
 
 export default function PracticeReport({ scores, owner }: Props) {
   return <AccessPanel key={JSON.stringify([owner, scores])} scores={scores} owner={owner} />;
+}
+
+function PersonalPreview({ scores }: { scores: number[] }) {
+  const topics = reportPreviews(scores);
+  const [index, select] = useState(0);
+  const current = topics[index];
+  return <>
+    <p>Explore a free preview based on two of your scores.</p>
+    <div className={styles.topics} role="group" aria-label="Preview topic">
+      {topics.map(({ label }, i) => <button type="button" key={label} aria-pressed={i === index}
+        onClick={() => select(i)}>{label}</button>)}
+    </div>
+    <div className={styles.snapshot} aria-live="polite" aria-atomic="true">
+      <div className={styles.pair}>{current.traits.map(i =>
+        <span key={i}>{factors[i][0]} · <b>{scores[i]}/50</b></span>)}</div>
+      <p>{current.reading}</p>
+      <p className={styles.prompt}>{current.prompt}</p>
+    </div>
+    <div className={styles.includes}>
+      <strong>Full report · €9.99 once</strong>
+      <p>Get a reading for each trait, three exercises that combine your scores and a printable 30-day plan.</p>
+    </div>
+  </>;
 }
 
 function AccessPanel({ scores, owner }: Props) {
@@ -79,21 +101,7 @@ function AccessPanel({ scores, owner }: Props) {
     <div id="practice" className={styles.box}>
       <p className="kicker">Big Five · Premium</p>
       <h3 className={styles.title}>Your Big Five in practice</h3>
-      {(offer || access.state === "guest") && <Comparison/>}
-      <div className={styles.preview}>
-        <div className={styles.scale}><strong>Preview</strong><span>{factors[0][0]} · {scores[0]}/50</span></div>
-        <div className={styles.track} aria-hidden="true"><i style={{left: (scores[0]-10)*2.5+"%"}} /></div>
-        <p>{preview(scores[0])}</p>
-        <p className={styles.prompt}>{scores[0] < 27
-          ? "When did waiting help you notice something important?"
-          : scores[0] > 33
-            ? "What changed the last time you let someone else speak first?"
-            : "Who makes it easier for you to join a conversation?"}</p>
-      </div>
-      {(offer || access.state === "guest") && <details className={styles.sample}>
-        <summary>Explore a fictional example</summary>
-        <SampleReader/>
-      </details>}
+      {(offer || access.state === "guest") && <PersonalPreview scores={scores}/>}
       <div role="status">
         {access.state === "checking" && <p className={styles.checking}>Checking access…</p>}
         {access.state === "guest" && <p>Your account keeps your report available for future retakes. You’ll review your scores before payment.</p>}
