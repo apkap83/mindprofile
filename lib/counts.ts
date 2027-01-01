@@ -3,8 +3,10 @@ const stages = ["start", "finish", "save"] as const;
 const locales = ["en", "el", "es"] as const;
 export type Category = typeof categories[number];
 const premiumStages = ["checkout", "paid-return"] as const;
+const offerStages = ["guest-view", "guest-click", "offer-view", "offer-click"] as const;
+export type OfferStage = typeof offerStages[number];
 export type PremiumStage = typeof premiumStages[number];
-export type Stage = typeof stages[number] | PremiumStage;
+export type Stage = typeof stages[number] | PremiumStage | OfferStage;
 type Count = { category: Category; stage: Stage; locale: typeof locales[number] };
 
 export function validCount(value: unknown): value is Count {
@@ -12,7 +14,7 @@ export function validCount(value: unknown): value is Count {
   const row = value as Count;
   if (!categories.includes(row.category) || !locales.includes(row.locale)) return false;
   return stages.some(stage => stage === row.stage) ||
-    (row.category === "big-five" && premiumStages.some(stage => stage === row.stage));
+    (row.category === "big-five" && [...premiumStages, ...offerStages].some(stage => stage === row.stage));
 }
 
 // One in-memory attempt per tab. Review and retry can remount a report.

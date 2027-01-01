@@ -1,7 +1,7 @@
-import { counter, type Category, type Stage, type PremiumStage } from "./counts";
+import { counter, type Category, type Stage, type OfferStage, type PremiumStage } from "./counts";
 import { readConsent } from "./components/consent";
 
-function allowed(premium = false) {
+function allowed(premium: boolean | "offer" = false) {
   try { return readConsent(window.localStorage, Date.now(), premium)?.counts === true; }
   catch { return false; }
 }
@@ -23,4 +23,10 @@ export const measurement = counter(allowed, send);
 
 export function measurePremium(stage: PremiumStage) {
   if (allowed(true)) send("big-five", stage);
+}
+
+export function measureOffer(stage: OfferStage) {
+  if (!allowed("offer")) return false;
+  send("big-five", stage);
+  return true;
 }

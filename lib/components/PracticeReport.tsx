@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { measurePremium } from "@/lib/measurement";
+import { measureOffer, measurePremium } from "@/lib/measurement";
 import { createPortal, flushSync } from "react-dom";
 import { factors } from "@/app/assessments/big-five/instrument";
 
@@ -39,6 +39,43 @@ function PersonalPreview({ scores }: { scores: number[] }) {
       <p>Get a reading for each trait, three exercises that combine your scores and a printable 30-day plan.</p>
     </div>
   </>;
+}
+
+function OfferAction({ buy }: { buy?: () => void }) {
+  const guest = !buy;
+  const container = useRef<HTMLDivElement>(null);
+  const seen = useRef(false);
+  function recordClick() {
+    if (!seen.current) seen.current = measureOffer(guest ? "guest-view" : "offer-view");
+    measureOffer(guest ? "guest-click" : "offer-click");
+  }
+  useEffect(() => {
+    const target = container.current;
+    if (!target || typeof IntersectionObserver === "undefined") return;
+    let visible = false;
+    function recordView() {
+      if (visible && !seen.current && document.visibilityState === "visible") {
+        seen.current = measureOffer(guest ? "guest-view" : "offer-view");
+      }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.5;
+      recordView();
+    }, { threshold: 0.5 });
+    observer.observe(target);
+    document.addEventListener("visibilitychange", recordView);
+    window.addEventListener("mp-consent", recordView);
+    return () => {
+      visible = false;
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", recordView);
+      window.removeEventListener("mp-consent", recordView);
+    };
+  }, [guest]);
+  return <div ref={container}>
+    {guest ? <a className={styles.primary + " text-center"} href="/login?intent=report" onClick={recordClick}>Continue to Big Five Premium →</a> :
+      <button type="button" className={styles.primary} onClick={() => { recordClick(); buy(); }}>Continue to Stripe · €9.99</button>}
+  </div>;
 }
 
 function AccessPanel({ scores, owner }: Props) {
@@ -112,16 +149,15 @@ function AccessPanel({ scores, owner }: Props) {
         {access.state === "unavailable" && <p>We could not verify access. Please try again.</p>}
         {offer && returned === "cancel" && <p>Checkout cancelled. Your saved results are still available.</p>}
       </div>
-      {access.state === "guest" && <a className={styles.primary + " text-center"} href="/login?intent=report">Continue to Big Five Premium →</a>}
+      {access.state === "guest" && <OfferAction/>}
       {access.state === "revoked" && <a className="profile-btn" href="/contact">Contact</a>}
       {["processing","unavailable"].includes(access.state) &&
         <button type="button" className="profile-btn" onClick={() => submit("check")}>Check again</button>}
       {offer && <>
         <p>One payment unlocks this report and future Big Five retakes on this account. No subscription.</p>
         <p><a className="underline" href="/terms-of-service" target="_blank" rel="noreferrer">Terms</a> · <a className="underline" href="/privacy-policy" target="_blank" rel="noreferrer">Privacy</a></p>
-        <button type="button" className={styles.primary} onClick={() => submit("buy")}>
-          {access.live ? "Continue to Stripe · €9.99" : "Test checkout · €9.99 · No real payment"}
-        </button>
+        {access.live ? <OfferAction buy={() => submit("buy")}/> :
+          <button type="button" className={styles.primary} onClick={() => submit("buy")}>Test checkout · €9.99 · No real payment</button>}
       </>}
     </div>
   );
