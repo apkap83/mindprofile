@@ -108,3 +108,16 @@
   .paper h4 { margin:12pt 0 6pt }
 }
 .box .preview .prompt { font:italic 20px/1.4 var(--serif); color:var(--accent) }
+.chapters { display:grid; gap:16px }
+.chapters > section { min-height:0; margin:0; break-inside:avoid }
+.pair { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; color:#98e3d8 }
+.week { break-inside:avoid }
+@media screen {
+  .chapters > section { padding:clamp(16px,3vw,26px); background:#101624; border:1px solid #d8c1f72b; border-radius:16px }
+  .chapters > section p:last-child { margin-bottom:0 }
+  .plan .week { padding-top:14px; border-top:1px solid var(--rule) }
+}
+@media print {
+  .chapters { display:block }
+  .paper .plan h4:not(:first-child) { break-before:page }
+}

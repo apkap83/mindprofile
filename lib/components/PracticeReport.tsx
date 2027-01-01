@@ -8,12 +8,12 @@ import { factors } from "@/app/assessments/big-five/instrument";
 
 import styles from "./practice.module.css";
 
-import type { practice as makeReport } from "./practice";
+import type { premiumReport as makeReport } from "./practice";
 import { preview } from "./preview";
 
-type Rows = NonNullable<ReturnType<typeof makeReport>>;
+type Report = NonNullable<ReturnType<typeof makeReport>>;
 type Props = { scores: number[]; owner?: string };
-type Access = { state: string; live?: boolean; rows?: Rows; url?: string };
+type Access = { state: string; live?: boolean; rows?: Report["rows"]; chapters?: Report["chapters"]; url?: string };
 
 export default function PracticeReport({ scores, owner }: Props) {
   return <AccessPanel key={JSON.stringify([owner, scores])} scores={scores} owner={owner} />;
@@ -72,7 +72,7 @@ function AccessPanel({ scores, owner }: Props) {
     setRequest({action});
   }
   if (access.state === "paid" && access.rows) {
-    return <FullReport rows={access.rows} show={returned === "success"} />;
+    return <FullReport chapters={access.chapters ?? []} rows={access.rows} show={returned === "success"} />;
   }
   const offer = access.state === "offer";
   return (
@@ -119,7 +119,7 @@ function AccessPanel({ scores, owner }: Props) {
   );
 }
 
-function FullReport({ rows, show }: { rows: Rows; show: boolean }) {
+function FullReport({ rows, chapters, show }: Report & { show: boolean }) {
 
   const id = useId();
   const opener = useRef<HTMLButtonElement>(null);
@@ -167,6 +167,18 @@ function FullReport({ rows, show }: { rows: Rows; show: boolean }) {
           </div>
         ))}
       </div>
+      {!!chapters.length && <>
+        <h4>How your traits work together</h4>
+        <p>Each example pairs two scores. The first suggests a possible strength and a blind spot. The second guides an exercise. Keep what fits your experience.</p>
+        <div className={styles.chapters}>
+          {chapters.map(({ traits, title, reading, exercise }) => <section key={title}>
+            <div className={styles.pair}>{traits.map(i => <span key={i}>{factors[i][0]} · {rows[i].total}/50</span>)}</div>
+            <h5>{title}</h5>
+            <p>{reading}</p>
+            <p className={styles.exercise}><strong>Try this</strong> · {exercise}</p>
+          </section>)}
+        </div>
+      </>}
       <h4>Five situations to explore</h4>
       {rows.map(({ heading, total, reflection, exercise }, i) => (
         <div className={styles.row} key={heading}>
@@ -196,6 +208,17 @@ function FullReport({ rows, show }: { rows: Rows; show: boolean }) {
         <p>{chosen.exercise}</p>
         <strong>Days 6–7 · Compare</strong>
         <p>Repeat the exercise in a different setting. What helped both times? What depended on the people involved? Choose one thing to keep and one to drop.</p>
+        {!!chapters.length && <>
+          <h4>Your next 23 days</h4>
+          <p>Start with the situation closest to your chosen focus. Try each exercise twice that week and note one thing that changed.</p>
+          {[...chapters].sort((a,b) => Number(b.traits.some(i => i === focus)) - Number(a.traits.some(i => i === focus))).map((chapter, i) =>
+            <div className={styles.week} key={chapter.title}>
+              <strong>{["Days 8–14", "Days 15–21", "Days 22–28"][i]} · {chapter.title}</strong>
+              <p>{chapter.exercise}</p>
+            </div>)}
+          <strong>Days 29–30 · Decide what to keep</strong>
+          <p>Return to your first week. Compare one moment from then with a similar moment now. Which change helped enough to repeat? Write down when you’ll try it again.</p>
+        </>}
         <div className={styles.notes}>
           <h5>Your notes</h5>
           <p>What happened? What would you change next time?</p>
@@ -215,7 +238,7 @@ function FullReport({ rows, show }: { rows: Rows; show: boolean }) {
       <p className="kicker">Big Five · Premium</p>
       {title}
       <strong className={styles.unlocked}>✓ Report unlocked</strong>
-      <p>Explore five everyday situations, choose a seven-day experiment and keep a printable copy.</p>
+      <p>Explore how your traits work together and print your personalized 30-day plan.</p>
       {!open && <div className={styles.preview}>
         <strong>Preview</strong> · {chosen.heading}
         <p>{chosen.reflection}</p>

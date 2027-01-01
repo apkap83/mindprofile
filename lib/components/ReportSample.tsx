@@ -35,7 +35,7 @@ export function SampleReader() {
 export function Comparison() {
   return <dl className={styles.compare}>
     <div><dt>Free results</dt><dd>Five scores, a chart and reflection questions.</dd></div>
-    <div><dt>Premium · €9.99 once</dt><dd>Five everyday situations, practical exercises and a printable seven-day plan.</dd></div>
+    <div><dt>Premium · €9.99 once</dt><dd>Five individual readings, three paired examples and a printable 30-day plan.</dd></div>
   </dl>;
 }
 

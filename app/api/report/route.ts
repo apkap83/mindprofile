@@ -2,9 +2,9 @@ import { randomUUID } from "node:crypto";
 import { auth } from "@/app/api/auth/service";
 import { prisma } from "@/lib/db";
 import { localeOf } from "@/lib/i18n/locale";
-import { practice } from "@/lib/components/practice";
-import { practice as greek } from "@/app/(translations)/el/_components/practice";
-import { practice as spanish } from "@/app/(translations)/es/_components/practice";
+import { practice, premiumReport } from "@/lib/components/practice";
+import { premiumReport as greek } from "@/app/(translations)/el/_components/practice";
+import { premiumReport as spanish } from "@/app/(translations)/es/_components/practice";
 import { checkoutParams } from "./payment";
 import { payments, reconcile } from "./service";
 
@@ -42,8 +42,8 @@ export async function POST(request: Request) {
       order = await purchases.findUnique({where});
     }
     if (order?.state === "paid") {
-      const language = { en: practice, el: greek, es: spanish }[locale];
-      return reply("paid", { live, rows: language(saved.scores) });
+      const language = { en: premiumReport, el: greek, es: spanish }[locale];
+      return reply("paid", { live, ...language(saved.scores) });
     }
     if (order?.state === "revoked") return reply("revoked");
     if (body.action === "check") return reply(checkout?.status === "complete" ? "processing" : "offer", { live });

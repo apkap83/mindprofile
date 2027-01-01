@@ -95,3 +95,59 @@ export function practice(scores: readonly number[]) {
     return {heading, total, reflection, exercise};
   });
 }
+
+// Both scores select independent parts of the same situation.
+const pairs = [
+  {
+    traits: [0, 1],
+    title: "When a friend changes your plans",
+    strength: [
+      "Taking time to reply may help you work out what you want. Silence can also sound like agreement.",
+      "You might speak up with a close friend but hesitate in a group chat. The group may miss a preference you would share privately.",
+      "A quick reply can get everyone moving. It may also set the plan before quieter friends have weighed in."
+    ],
+    experiment: [
+      "Before proposing an alternative, ask what changed for your friend. Did their answer change your suggestion?",
+      "Name one part of the plan you can change and one you want to keep. Which was easier to say?",
+      "Before agreeing to help, check your calendar. Offer a time that works for you too. Did you still feel good about it the next day?"
+    ]
+  },
+  {
+    traits: [4, 2],
+    title: "Choosing how to work on a new project",
+    strength: [
+      "A familiar template can save a morning of guesswork. It may carry over steps this project no longer needs.",
+      "You may like having a starting example and room to adapt it. An unclear brief can make it hard to decide when to stop exploring.",
+      "Seeing several ways to solve a problem can help a team escape a dead end. Each new idea can also delay the first draft."
+    ],
+    experiment: [
+      "Give yourself twenty minutes to make a rough version in any order. How much did you finish with just one deadline?",
+      "Try one work session with a checklist and one with only a goal. Which left you with less rework?",
+      "Schedule one short trial before writing a detailed plan. Which steps could you leave out after the trial?"
+    ]
+  },
+  {
+    traits: [3, 0],
+    title: "Handling a tense message",
+    strength: [
+      "You may pick up on a sharp tone quickly. That can alert you to friction, though a short reply can also come from someone in a hurry.",
+      "A blunt message might bother you more on a busy day. Checking your workload first can help you separate timing from tone.",
+      "Staying calm may help you read a difficult message carefully. You might still miss how urgent it feels to the sender."
+    ],
+    experiment: [
+      "Draft a reply privately. Replace one guess about the sender’s intent with a question. What did you learn from the answer?",
+      "Ask whether a call or a written reply would help more. Which made the next step clearer?",
+      "If you talk it through, let the other person finish before suggesting a fix. What did their last sentence add?"
+    ]
+  }
+] as const;
+
+export function premiumReport(scores: readonly number[]) {
+  const rows = practice(scores);
+  if (!rows) return null;
+  const band = (i: number) => scores[i] < 27 ? 0 : scores[i] > 33 ? 2 : 1;
+  const chapters = pairs.map(({traits, title, strength, experiment}) => ({
+    traits, title, reading: strength[band(traits[0])], exercise: experiment[band(traits[1])]
+  }));
+  return { rows, chapters };
+}
