@@ -34,6 +34,13 @@ export default function Assessments() {
       </aside>
       <h2 className="pt-12">One trait at a time</h2>
       <FacetCards showDomain/>
+      <aside className="feature my-12">
+        <div>
+          <h2>Cognitive challenges</h2>
+          <p>Try 15 free puzzles across five skills. Review every answer and see how you did in each activity.</p>
+        </div>
+        <Link className="action" href="/assessments/cognitive">Explore the puzzles →</Link>
+      </aside>
       <section className="test-choice">
         <h2>Which personality test should I take?</h2>
         <p>Choose the <Link href="/assessments/big-five">Big Five</Link> if you want to compare five traits in one chart. For a specific question, start with a short assessment.</p>

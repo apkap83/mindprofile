@@ -57,6 +57,13 @@ export default function Home() {
           <FacetCards/>
           <Link className="compare-tests" href="/assessments">Compare all assessments <ArrowRight size={18} /></Link>
         </section>
+        <aside className="feature my-12">
+          <div>
+            <h2>Cognitive challenges</h2>
+            <p>Try 15 free puzzles across five skills. Review every answer and see how you did in each activity.</p>
+          </div>
+          <Link className="action" href="/assessments/cognitive">Explore the puzzles →</Link>
+        </aside>
         <Daily />
         <section className="home-science" aria-labelledby="science-title">
           <div>

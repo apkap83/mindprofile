@@ -7,7 +7,7 @@ import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
-    "/", "/science", "/assessments", "/assessments/big-five", "/quiz", "/guides", "/editorial-policy", "/about", "/contact", "/privacy-policy", "/terms-of-service",
+    "/", "/science", "/assessments", "/assessments/big-five", "/assessments/cognitive", "/quiz", "/guides", "/editorial-policy", "/about", "/contact", "/privacy-policy", "/terms-of-service",
     ...facets.map(f => "/assessments/" + f.slug),
     ...quizzes.map(q => q.href),
     ...allGuides.map(g => "/guides/" + g.slug),
