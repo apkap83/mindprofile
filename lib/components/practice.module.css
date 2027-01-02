@@ -131,5 +131,6 @@
 .topics button[aria-pressed=true] { background:var(--accent); color:var(--ink); font-weight:600 }
 .snapshot { padding:clamp(16px,3vw,24px); background:#0c1320; border-radius:14px; border:1px solid var(--rule) }
 .box .snapshot .prompt { font:400 clamp(21px,3vw,26px)/1.32 var(--serif); color:var(--paper); margin-bottom:0 }
-.includes { margin-top:22px }
-.includes strong { font-size:18px }
+.snapshot .overview { margin:0 0 18px; color:#a6e5dc }
+.compare + .example { display:inline-flex; align-items:center; min-height:44px; margin:-10px 0 12px; color:var(--accent); text-decoration:underline; text-underline-offset:4px }
+.compare + .example:hover { color:var(--paper) }

@@ -144,3 +144,14 @@ export function puzzle(id: number): Puzzle {
     }
   }
 }
+
+// Keep shared rounds independent of the clock, saved progress and language.
+export function challengeKey(id: number) {
+  return "v1-" + (id + 1);
+}
+
+export function challengeId(key: unknown) {
+  if (typeof key !== "string" || !/^v1-[1-9]\d{0,3}$/.test(key)) return null;
+  const id = Number(key.slice(3)) - 1;
+  return id < total ? id : null;
+}

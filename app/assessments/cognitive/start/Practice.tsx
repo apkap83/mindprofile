@@ -1,8 +1,9 @@
 "use client";
 
+import Challenge from "./Challenge";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Lightbulb, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Flame, Lightbulb, X } from "lucide-react";
 import { measurePuzzle } from "@/lib/measurement";
 import { dailyId, deckOf, decks, offset, puzzle, sizes, total } from "../puzzles";
 import { nextPuzzle, today } from "../progress";
@@ -11,7 +12,7 @@ import styles from "../library.module.css";
 import lab from "../lab.module.css";
 
 const home="/assessments/cognitive";
-type Props = {mode:"daily"|"mix"|"deck";deck:number};
+type Props = {mode:"daily"|"mix"|"deck";deck:number;sharedId?:number;embedded?:boolean};
 
 function mix(done:number[],current?:number) {
   const seen=new Set(done);
@@ -29,14 +30,17 @@ function tile(value:string) {
 
 export default function Practice(props:Props) {
   const {day,done}=useProgress();
-  if (day<0) return <main className={lab.lab}><p>Puzzle library</p></main>;
-  return <Round key={props.mode==="daily"?day:props.mode+props.deck} {...props} initialDay={day} initialDone={done}/>;
+  if (day<0 && props.mode==="daily" && props.embedded) return <p role="status">Daily challenge</p>;
+  if (day<0 && !props.embedded && props.sharedId===undefined) return <main className={lab.lab}><p>Puzzle library</p></main>;
+  // Render the first example for search, then resume saved progress once on hydration.
+  const key = props.mode==="daily" ? day : props.mode + props.deck + (day<0 ? "-initial" : "");
+  return <Round key={key} {...props} initialDay={day} initialDone={done}/>;
 }
 
-function Round({mode,deck,initialDay,initialDone}: Props & {initialDay:number;initialDone:number[]}) {
+function Round({mode,deck,initialDay,initialDone,sharedId,embedded}: Props & {initialDay:number;initialDone:number[]}) {
   const daily=mode==="daily";
   const day=initialDay;
-  const [id,setId]=useState(()=>daily?dailyId(day):mode==="mix"?mix(initialDone):nextPuzzle(deck,initialDone));
+  const [id,setId]=useState(()=>sharedId ?? (daily?dailyId(day):mode==="mix"?mix(initialDone):nextPuzzle(deck,initialDone)));
   const [answer,setAnswer]=useState("");
   const [hint,setHint]=useState(false);
   const [saved,setSaved]=useState(true);
@@ -48,6 +52,7 @@ function Round({mode,deck,initialDay,initialDone}: Props & {initialDay:number;in
   const correct=answer===item.answer;
   const render=(text:string)=>item.tiles?tile(text):text;
   useEffect(()=>{
+    if (initialDay<0) return;
     function start() {
       if (started.current!==id && document.visibilityState==="visible") {
         if (measurePuzzle(daily?"daily-start":"practice-start")) started.current=id;
@@ -60,7 +65,7 @@ function Round({mode,deck,initialDay,initialDone}: Props & {initialDay:number;in
       document.removeEventListener("visibilitychange",start);
       window.removeEventListener("mp-consent",start);
     };
-  },[daily,id]);
+  },[daily,id,initialDay]);
 
   function submit(value:string) {
     if (answer) return;
@@ -76,9 +81,12 @@ function Round({mode,deck,initialDay,initialDone}: Props & {initialDay:number;in
     setId(next);
     requestAnimationFrame(()=>heading.current?.focus());
   }
-  return <main className={lab.lab+" "+styles.play}>
+  const Container = embedded ? "section" : "main";
+  const Heading = embedded ? "h2" : "h1";
+  return <Container className={embedded ? styles.embedded : lab.lab+" "+styles.play}>
     <div className={styles.bar}>
-      <a href={home}><ArrowLeft size={17}/> Puzzle library</a>
+      {embedded ? <span>{daily ? <><Flame size={18}/> {streak} · {"Day streak"}</> : <>{done.filter(n=>deckOf(n)===group).length} / {sizes[group]} · <Check size={16}/></>}</span> :
+        <a href={home}><ArrowLeft size={17}/> Puzzle library</a>}
       {daily ? <span>Daily challenge</span> : <select aria-label="Puzzle number" value={id} onChange={e=>advance(+e.target.value)}>
         {Array.from({length:sizes[group]},(_,i)=>{
           const n=offset(group)+i;
@@ -86,7 +94,8 @@ function Round({mode,deck,initialDay,initialDone}: Props & {initialDay:number;in
         })}
       </select>}
     </div>
-    <h1 ref={heading} tabIndex={-1}>{decks[group]}</h1>
+    {sharedId===id && <p className="kicker">Friend challenge</p>}
+    <Heading ref={heading} tabIndex={-1}>{decks[group]}</Heading>
     <div className={lab.panel}>
       {group!==0 && <p>{item.question}</p>}
       <div className={group===0?styles.words:styles.clue}>{render(item.clue)}</div>
@@ -109,11 +118,12 @@ function Round({mode,deck,initialDay,initialDone}: Props & {initialDay:number;in
         </>}
       </div>
     </div>
+    {answer && <Challenge key={id} id={id} correct={correct} streak={daily && saved && day===currentDay ? streak : 0}/>}
     <div className={styles.forward}>
       {daily ? answer && <Link className="action" href="/assessments/cognitive/start?mode=mix">Surprise me <ArrowRight size={18}/></Link> :
         <button className={answer?"action":styles.skip} onClick={()=>advance(mode==="mix"?mix(done,id):nextPuzzle(group,done,id))}>
           {answer?"Next puzzle":"Skip puzzle"} <ArrowRight size={18}/>
         </button>}
     </div>
-  </main>;
+  </Container>;
 }

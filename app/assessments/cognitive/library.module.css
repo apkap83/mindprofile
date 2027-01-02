@@ -53,3 +53,27 @@
   .answers button:has([role=img]) svg {display:block;margin:4px auto 0}
   .clue {font-size:clamp(15px,4.2vw,20px)}
 }
+.embedded h2 {margin:8px 0 18px;font-size:26px;scroll-margin-top:100px}
+.embedded .bar span,.share strong,.share button,.related a {display:flex;align-items:center;gap:8px}
+.embedded .bar span {color:#a6e5dc}
+.embedded .bar span svg {color:#ffde9a}
+.share {margin-top:18px;padding:20px 20px 4px;border:1px solid #b0e9dd40;border-radius:20px;background:linear-gradient(120deg,#102630,#181b30)}
+.share strong {color:#a6e5dc;font-size:19px}
+.share p,.play .note {font-size:14px;margin:6px 0 14px}
+.play .note {margin-top:24px;color:var(--muted)}
+.share div {display:flex;flex-wrap:wrap;gap:6px 10px}
+.share button,.share a {font-size:15px;min-height:44px}
+.share button {padding:8px 14px;border:1px solid #ceb5ef66;border-radius:10px;background:#1f2336}
+.share button:hover,.related a:hover {background:#302b48}
+.share a {padding:12px 8px;color:var(--accent)}
+.share a:hover {text-decoration:underline}
+.share span:not(:empty),.share input {display:block;margin-top:12px;color:#a6e5dc;width:100%}
+.related {display:grid;gap:10px}
+.related a {justify-content:space-between;border:1px solid var(--rule);padding:16px;border-radius:12px;color:var(--accent)}
+.related svg {flex:none}
+.card {max-width:380px;margin:18px auto 0}
+.card img {width:100%;height:auto;border-radius:16px;border:1px solid var(--rule)}
+.share .card a {display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;background:var(--accent);border-radius:10px;color:var(--ink);font-weight:600}
+.example {border-block:1px solid var(--rule);padding:16px 0;margin-top:24px}
+.example summary {cursor:pointer;color:var(--accent);font-weight:600}
+.example p {margin:14px 0 0}

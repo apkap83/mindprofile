@@ -33,10 +33,15 @@ export function SampleReader() {
 }
 
 export function Comparison() {
-  return <dl className={styles.compare}>
-    <div><dt>Free results</dt><dd>Five scores, a chart and reflection questions.</dd></div>
-    <div><dt>Premium · €9.99 once</dt><dd>Five individual readings, three paired examples and a printable 30-day plan.</dd></div>
-  </dl>;
+  return <>
+    <dl className={styles.compare}>
+      <div><dt>Free results</dt><dd>Five scores, a chart and reflection questions.</dd></div>
+      <div><dt>Premium · €9.99 once</dt><dd>Five individual readings, three paired examples and a printable 30-day plan.</dd></div>
+    </dl>
+    <a href="/assessments/big-five/sample" target="_blank" rel="noopener noreferrer" className={styles.example}>
+      View a complete sample report ↗
+    </a>
+  </>;
 }
 
 export default function ReportSample() {

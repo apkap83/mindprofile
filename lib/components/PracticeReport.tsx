@@ -8,6 +8,7 @@ import { factors } from "@/app/assessments/big-five/instrument";
 import styles from "./practice.module.css";
 
 import type { premiumReport as makeReport } from "./practice";
+import { Comparison } from "./ReportSample";
 import { reportPreviews } from "./preview";
 
 type Report = NonNullable<ReturnType<typeof makeReport>>;
@@ -29,15 +30,16 @@ function PersonalPreview({ scores }: { scores: number[] }) {
         onClick={() => select(i)}>{label}</button>)}
     </div>
     <div className={styles.snapshot} aria-live="polite" aria-atomic="true">
-      <div className={styles.pair}>{current.traits.map(i =>
-        <span key={i}>{factors[i][0]} · <b>{scores[i]}/50</b></span>)}</div>
+      <div className={styles.overview}>{current.traits.map(i =>
+        <div key={i}>
+          <span>{factors[i][0]}</span>
+          <span className={styles.bar} aria-hidden="true"><i style={{width:(scores[i]-10)*2.5+"%"}}/></span>
+          <b>{scores[i]}/50</b>
+        </div>)}</div>
       <p>{current.reading}</p>
       <p className={styles.prompt}>{current.prompt}</p>
     </div>
-    <div className={styles.includes}>
-      <strong>Full report · €9.99 once</strong>
-      <p>Get a reading for each trait, three exercises that combine your scores and a printable 30-day plan.</p>
-    </div>
+    <Comparison/>
   </>;
 }
 
@@ -73,7 +75,7 @@ function OfferAction({ buy }: { buy?: () => void }) {
     };
   }, [guest]);
   return <div ref={container}>
-    {guest ? <a className={styles.primary + " text-center"} href="/login?intent=report" onClick={recordClick}>Continue to Big Five Premium →</a> :
+    {guest ? <a className={styles.primary + " text-center"} href="/login?intent=report" onClick={recordClick}>Sign in to unlock Premium · €9.99 →</a> :
       <button type="button" className={styles.primary} onClick={() => { recordClick(); buy(); }}>Continue to Stripe · €9.99</button>}
   </div>;
 }
@@ -141,7 +143,7 @@ function AccessPanel({ scores, owner }: Props) {
       {(offer || access.state === "guest") && <PersonalPreview scores={scores}/>}
       <div role="status">
         {access.state === "checking" && <p className={styles.checking}>Checking access…</p>}
-        {access.state === "guest" && <p>Your account keeps your report available for future retakes. You’ll review your scores before payment.</p>}
+        {access.state === "guest" && <p>Sign in for free to save your scores. Review them before paying. One payment covers future retakes on this account. No subscription.</p>}
         {access.state === "disabled" && <p>Checkout is currently unavailable. Your standard results are free.</p>}
         {access.state === "processing" && <p>Waiting for payment confirmation. Check again before paying.</p>}
         {access.state === "missing" && <p>Open your latest saved Big Five result in your profile.</p>}
@@ -163,7 +165,7 @@ function AccessPanel({ scores, owner }: Props) {
   );
 }
 
-function FullReport({ rows, chapters, show }: Report & { show: boolean }) {
+export function FullReport({ rows, chapters, show, sample = false }: Report & { show: boolean; sample?: boolean }) {
 
   const id = useId();
   const opener = useRef<HTMLButtonElement>(null);
@@ -279,29 +281,30 @@ function FullReport({ rows, chapters, show }: Report & { show: boolean }) {
 
   return (
     <div id="practice" className={styles.box}>
-      <p className="kicker">Big Five · Premium</p>
+      {!sample && <p className="kicker">Big Five · Premium</p>}
       {title}
-      <strong className={styles.unlocked}>✓ Report unlocked</strong>
+      {sample ? <button className={styles.primary} type="button" onClick={print}>Print report or save PDF</button> :
+        <strong className={styles.unlocked}>✓ Report unlocked</strong>}
       <p>Explore how your traits work together and print your personalized 30-day plan.</p>
       {!open && <div className={styles.preview}>
         <strong>Preview</strong> · {chosen.heading}
         <p>{chosen.reflection}</p>
       </div>}
-      <button ref={opener} type="button" className={open ? "profile-btn" : styles.primary} aria-expanded={open}
+      {!sample && <button ref={opener} type="button" className={open ? "profile-btn" : styles.primary} aria-expanded={open}
         aria-controls={id} onClick={() => open ? closeReport() : setOpen(true)}>
         {open ? "Close report" : "Open full report"}
-      </button>
+      </button>}
       <div id={id} hidden={!open}>
         {open && <>
           {body}
           <div className="flex flex-wrap gap-4">
             <button type="button" className="profile-btn" onClick={print}>Print report or save PDF</button>
-            <button type="button" className="underline" onClick={closeReport}>Close report</button>
+            {!sample && <button type="button" className="underline" onClick={closeReport}>Close report</button>}
           </div>
         </>}
       </div>
       {printing && createPortal(<div className={styles.paper}>
-        <div className={styles.mast}>MindProfile.io · IPIP</div>{title}{body}
+        <div className={styles.mast}>MindProfile.io · IPIP {sample && <> · {"Sample Big Five report"}</>}</div>{title}{body}
       </div>, document.body)}
     </div>
   );

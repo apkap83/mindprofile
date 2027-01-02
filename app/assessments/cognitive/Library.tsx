@@ -3,6 +3,7 @@
 import { ArrowRight, CalendarDays, Check, Flame, Shuffle } from "lucide-react";
 import { decks, offset, sizes, total } from "./puzzles";
 import { useProgress } from "./useProgress";
+import { categories, categoryPath } from "@/app/puzzles/catalog";
 import styles from "./library.module.css";
 
 const symbols=["?","1  3  6","● + ▲","12∶45","[2│5]","◧ ◨","↗ ↓","□ kg","÷ 7","× ÷","△"];
@@ -16,7 +17,7 @@ export default function Library() {
         <p className="kicker"><CalendarDays size={18}/> Daily challenge</p>
         <h2>{finished ? "Today’s puzzle is complete" : "One puzzle a day"}</h2>
         <p>Answer the daily puzzle to keep your streak. A new one arrives at midnight UTC.</p>
-        <a className="action" href={play+"?mode=daily"}>{finished ? "Play again" : "Play today’s puzzle"} <ArrowRight size={18}/></a>
+        <a className="action" href={categoryPath("daily")}>{finished ? "Play again" : "Play today’s puzzle"} <ArrowRight size={18}/></a>
       </div>
       <div className={styles.streak}><Flame size={30}/><strong>{streak}</strong><span>Day streak</span></div>
     </div>
@@ -29,7 +30,7 @@ export default function Library() {
       {decks.map((label,i)=>{
         const base=offset(i);
         const count=done.filter(id=>id>=base && id<base+sizes[i]).length;
-        return <a key={i} href={play+"?deck="+i}>
+        return <a key={i} href={categoryPath(categories[i].slug)}>
           <span aria-hidden="true">{symbols[i]}</span>
           <strong>{label}</strong>
           <small>{count} / {sizes[i]} {count===sizes[i]?<Check size={16}/>:<ArrowRight size={16}/>}</small>
