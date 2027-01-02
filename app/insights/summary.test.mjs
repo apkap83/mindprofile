@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { filters, isOwner, totals, ratio, nextCheck } from "./summary.ts";
+import { puzzleActivity, filters, isOwner, totals, ratio, nextCheck } from "./summary.ts";
 
 test("insights require one configured verified owner", () => {
   const owner = { email: "me@example.org", emailVerified: true };
@@ -41,4 +41,13 @@ test("counts combine languages without mixing categories or clipping ratios", ()
   assert.equal(ratio(2,0),"—");
   assert.match(nextCheck(count), /Check live payments/);
   assert.match(nextCheck(totals([])), /consent/);
+});
+
+test("library views, play views and mode totals stay separate from Big Five",()=>{
+  const rows=["visit","visit","play-view","preview","start","practice-start","daily-start","daily-finish","finish"]
+    .map(stage=>({category:"cognitive",stage,total:1}));
+  rows.push({category:"big-five",stage:"start",total:8});
+  const data=puzzleActivity(rows);
+  assert.deepEqual([data.visits,data.screens,data.previews,data.starts,data.finishes],[2,1,1,3,2]);
+  assert.equal(totals(rows)("start"),8);
 });

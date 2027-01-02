@@ -61,3 +61,19 @@ export function nextCheck(count: ReturnType<typeof totals>) {
     return "Starts were recorded without completions. Try finishing the assessment on a phone and check the navigation between steps.";
   return "Compare the event ratios with the previous period. Check the underlying counts before acting on a change in a small sample.";
 }
+
+export const puzzleModes = [
+  ["Daily challenge", "daily-start", "daily-finish"],
+  ["Library practice", "practice-start", "practice-finish"],
+  ["Classic · 15 puzzles", "start", "finish"],
+] as const;
+
+export function puzzleActivity(rows: Row[]) {
+  const get = totals(rows, "cognitive");
+  return {
+    visits: get("visit"), screens: get("play-view"), previews: get("preview"),
+    starts: puzzleModes.reduce((n, [,start]) => n + get(start), 0),
+    finishes: puzzleModes.reduce((n, [,,finish]) => n + get(finish), 0),
+    get,
+  };
+}

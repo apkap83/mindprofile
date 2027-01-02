@@ -1,5 +1,6 @@
 "use client";
 
+import { measurePuzzle } from "@/lib/measurement";
 import { useRef, useState } from "react";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import { createSession, directions, results, rounds, type Trial } from "@/lib/cognitive";
@@ -41,6 +42,7 @@ export default function Session() {
   }
 
   function begin() {
+    measurePuzzle("start");
     setSession(createSession());
     setAnswers([]);
     setTimes([]);
@@ -49,6 +51,7 @@ export default function Session() {
 
   function next() {
     if (!picked) return;
+    if (index + 1 === total) measurePuzzle("finish");
     setAnswers([...answers,picked]);
     setPicked("");
     setRevealed(false);

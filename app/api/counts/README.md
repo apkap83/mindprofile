@@ -67,3 +67,10 @@ or the visitor activates it. Revisits can count again. No topic selection is rec
 The four button events require consent saved after the button disclosure was added.
 Older grants can still count Stripe redirects and returns. Compare views with clicks
 within each button type. Do not treat guest clicks and live offers as a matched journey.
+
+Cognitive events require a counts grant saved after the puzzle disclosure.
+visit and play-view count visible library and play page mounts separately.
+preview counts the first homepage puzzle attempt per mount. start and finish
+refer to the classic session. daily- and practice- starts count a puzzle
+opened for play, finishes count its first submitted answer, right or wrong.
+No puzzle ID, streak, score or answer is sent. The dashboard uses UTC days.

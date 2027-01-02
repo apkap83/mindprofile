@@ -1,3 +1,5 @@
+import Library from "./Library";
+import Visit from "./Visit";
 import { ArrowRight, Compass, Grid2x2, Hash, ScanEye, Shapes } from "lucide-react";
 import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
@@ -16,11 +18,15 @@ const icons = [Compass, Hash, Shapes, Grid2x2, ScanEye];
 export default function Cognitive() {
   return <main className={styles.lab}>
     <SearchData page={metadata}/>
+    <Visit stage="visit"/>
+    <p className="kicker">MindProfile.io</p>
+    <h1>{title}</h1>
+    <p className="intro">{description}</p>
+    <Library/>
     <div className={styles.intro}>
       <div>
-        <p className="kicker">MindProfile.io</p>
-        <h1>{title}</h1>
-        <p className="intro">{description}</p>
+        <h2>Classic session</h2>
+        <p>Try 15 free puzzles across five skills. Review every answer and see how you did in each activity.</p>
         {/* Keep the session isolated from public analytics scripts. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a className="action" href="/assessments/cognitive/start">Start the challenges <ArrowRight size={19}/></a>

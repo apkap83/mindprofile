@@ -1,7 +1,7 @@
-import { counter, type Category, type Stage, type OfferStage, type PremiumStage } from "./counts";
+import { counter, type Category, type Stage, type OfferStage, type PuzzleStage, type PremiumStage } from "./counts";
 import { readConsent } from "./components/consent";
 
-function allowed(premium: boolean | "offer" = false) {
+function allowed(premium: boolean | "offer" | "puzzle" = false) {
   try { return readConsent(window.localStorage, Date.now(), premium)?.counts === true; }
   catch { return false; }
 }
@@ -28,5 +28,11 @@ export function measurePremium(stage: PremiumStage) {
 export function measureOffer(stage: OfferStage) {
   if (!allowed("offer")) return false;
   send("big-five", stage);
+  return true;
+}
+
+export function measurePuzzle(stage: PuzzleStage) {
+  if (!allowed("puzzle")) return false;
+  send("cognitive", stage);
   return true;
 }

@@ -37,7 +37,7 @@ export default function Assessments() {
       <aside className="feature my-12">
         <div>
           <h2>Cognitive challenges</h2>
-          <p>Try 15 free puzzles across five skills. Review every answer and see how you did in each activity.</p>
+          <p>Explore 1,040 free puzzles, from riddles to mirror grids. Try the daily challenge or practise at your own pace.</p>
         </div>
         <Link className="action" href="/assessments/cognitive">Explore the puzzles →</Link>
       </aside>

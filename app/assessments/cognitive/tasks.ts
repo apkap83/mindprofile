@@ -8,4 +8,4 @@ export const tasks = [
 
 export const title = "Cognitive challenges";
 export const limits = "These results describe this practice session only. They do not measure IQ or rank you against other people.";
-export const description = "Try 15 free puzzles across five skills. Review every answer and see how you did in each activity.";
+export const description = "Explore 1,040 free puzzles, from riddles to mirror grids. Try the daily challenge or practise at your own pace.";

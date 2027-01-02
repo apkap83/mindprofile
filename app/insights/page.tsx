@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { auth } from "@/app/api/auth/service";
 import { prisma } from "@/lib/db";
-import { comparisons, filters, iso, isOwner, languages, nextCheck, periods, ratio, totals } from "./summary";
+import { comparisons, filters, iso, isOwner, languages, nextCheck, periods, puzzleActivity, puzzleModes, ratio, totals } from "./summary";
 import styles from "./page.module.css";
 
 export const metadata = { title: "Private insights", robots: { index: false, follow: false } };
@@ -32,6 +32,8 @@ export default async function Insights({ searchParams }: Props) {
   const count = totals(current);
   const before = totals(rows.filter(r => r.day < start));
   const daily = dates.map(date => ({ date, get: totals(current.filter(row => iso(row.day) === date)) }));
+  const puzzles = puzzleActivity(current);
+  const prior = puzzleActivity(rows.filter(r => r.day < start));
   const peak = Math.max(1, ...daily.map(d => d.get("start")));
   const metrics = [
     ["First answers", count("start"), "Big Five starts"],
@@ -42,7 +44,7 @@ export default async function Insights({ searchParams }: Props) {
   return <main className={`wrap ${styles.dashboard}`}>
     <header>
       <div>
-        <p className="kicker">Private · Big Five</p>
+        <p className="kicker">Private · MindProfile</p>
         <h1>Conversion insights</h1>
         <p>{dates[0]}{compare && " – " + dates.at(-1)} UTC · {compare ? "Complete days" : "Today so far"}</p>
       </div>
@@ -78,6 +80,32 @@ export default async function Insights({ searchParams }: Props) {
       </section>)}
     </div>
     <p className={styles.note}>A dash means there was no denominator. Button views require the latest consent. A paid return counts a confirmed buyer who came back from Stripe. Guest clicks alone cannot establish successful sign-ins.</p>
+    <h2>Cognitive challenges</h2>
+    <p>Opt-in events only. Visits count visible page openings, including repeat visits. A completion means submitting an answer or finishing all 15 classic puzzles, regardless of score.</p>
+    <div className={styles.metrics}>
+      {([["Library visits","visits"],["Play page views","screens"],["Starts","starts"],["Completions","finishes"]] as const).map(([label,key]) =>
+        <div key={key}>{label}<strong>{fmt(puzzles[key])}</strong>
+          {compare && <small>Previous {days} days · {fmt(prior[key])}</small>}</div>)}
+    </div>
+    <p className={styles.note}>Homepage puzzle attempts · {fmt(puzzles.previews)}. Each new practice puzzle counts as a start. Direct links can bypass the library. Only consent saved since puzzle tracking was introduced covers these events.</p>
+    <div className={styles.scroll} tabIndex={0} role="region" aria-label="Puzzle modes">
+      <table><thead><tr><th>Mode</th><th>Starts</th><th>Completions</th><th>Completion</th></tr></thead>
+        <tbody>{puzzleModes.map(([label,a,b]) => <tr key={a}><th>{label}</th>
+          <td>{fmt(puzzles.get(a))}</td><td>{fmt(puzzles.get(b))}</td><td>{ratio(puzzles.get(b),puzzles.get(a))}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <details>
+      <summary>Daily puzzle activity · UTC</summary>
+      <div className={styles.scroll} tabIndex={0} role="region" aria-label="Daily puzzle events">
+        <table><thead><tr><th>Date</th><th>Preview attempts</th><th>Library visits</th><th>Play views</th><th>Starts</th><th>Completions</th></tr></thead>
+          <tbody>{[...dates].reverse().map(date => {
+            const day = puzzleActivity(current.filter(row => iso(row.day) === date));
+            return <tr key={date}><th>{date}</th>{[day.previews, day.visits, day.screens, day.starts, day.finishes].map((n,i) => <td key={i}>{fmt(n)}</td>)}</tr>;
+          })}</tbody>
+        </table>
+      </div>
+    </details>
     <h2>Test activity</h2>
     <div className={styles.scroll} tabIndex={0} role="region" aria-label="Activity by test type">
       <table><thead><tr><th>Test</th><th>Starts</th><th>Results</th><th>Completion</th><th>Saves</th></tr></thead>

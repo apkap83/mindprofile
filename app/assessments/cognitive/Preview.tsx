@@ -1,5 +1,6 @@
 "use client";
 
+import { measurePuzzle } from "@/lib/measurement";
 import { useState } from "react";
 import { ArrowUp, Check, X } from "lucide-react";
 import Link from "next/link";
@@ -31,7 +32,7 @@ export default function CognitivePreview() {
         <div className={styles.options} role="group" aria-labelledby="arrow-question">
           {choices.map((label,i) => (
             <button type="button" key={label} aria-label={label} aria-pressed={i === picked}
-              aria-disabled={solved} onClick={() => { if (!solved) setPicked(i); }}>
+              aria-disabled={solved} onClick={() => { if (picked === undefined) measurePuzzle("preview"); if (!solved) setPicked(i); }}>
               <ArrowUp style={{transform: `rotate(${90*i}deg)`}}/>
               {picked === i && (solved ? <Check size={15}/> : <X size={15}/>)}
             </button>

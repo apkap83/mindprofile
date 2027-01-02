@@ -1,0 +1,55 @@
+.library {margin:30px 0 52px}
+.banner,.bar,.streak,.decks small,.bar a,.feedback button,.skip,.feedback strong {display:flex;align-items:center;gap:10px}
+.banner,.bar,.decks small {justify-content:space-between}
+.banner {padding:clamp(22px,4vw,40px);gap:30px;border-radius:24px;border:1px solid #d6bef94a;background:radial-gradient(ellipse at 87% 90%,#61407161,transparent 58%),linear-gradient(115deg,#161e30,#221e36)}
+.banner h2,.bar h2 {margin:12px 0}
+.banner p {max-width:45ch}
+.banner .streak {flex:none;flex-direction:column;justify-content:center;text-align:center;width:158px;aspect-ratio:1;border:1px solid #ffde9947;background:#120e205e;border-radius:50%;color:#ffdc94;gap:2px;box-shadow:0 0 0 7px #ffd78c08}
+.streak strong {font:48px/1.1 var(--serif)}
+.streak span {font-size:14px}
+.bar {flex-wrap:wrap;margin:25px 0 4px}
+.bar a,.feedback button,.skip {color:var(--accent);min-height:44px;font-weight:600}
+.bar a:hover,.feedback button:hover,.skip:hover {text-decoration:underline}
+.decks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.decks a {display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:16px;background:linear-gradient(145deg,#191f2f,#131926);border:1px solid var(--rule)}
+.decks a:hover,.answers button[aria-disabled=false]:hover {border-color:var(--accent);background:#26233c}
+.decks span {font:22px/1.4 ui-monospace,monospace;color:#ffde9a}
+.decks a:nth-child(3n+2) span {color:#b7a3ff}
+.decks a:nth-child(3n) span {color:#88dfd2}
+.decks strong {font-size:18px}
+.decks small {color:var(--muted);margin-top:auto}
+.decks progress {height:4px}
+.library>p {font-size:14px}
+.play {max-width:700px}
+.play h1 {font-size:clamp(30px,5vw,48px)}
+.bar select {padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:#171c29}
+.clue,.words {color:#ffde9a;margin:24px auto 32px;text-wrap:balance}
+.words {font:clamp(24px,4vw,34px)/1.35 var(--serif);max-width:32ch}
+.clue,.math {font:clamp(17px,3.8vw,28px)/1.65 ui-monospace,monospace;white-space:pre-wrap}
+.answers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.answers button {border:1px solid #cfbcf854;background:#0d121f;border-radius:14px;min-height:64px;padding:14px 10px;font-size:clamp(17px,3vw,21px)}
+.answers svg {display:inline;margin-left:6px;vertical-align:middle}
+.answers button[aria-disabled=true] {cursor:default}
+.answers button[data-result=right] {color:#95ebcf;background:#123333;border-color:#95ebcf}
+.answers button[data-result=wrong] {color:#ffa89e;background:#341f2b;border-color:#ffa89e}
+.feedback {margin-top:20px}
+.feedback button {margin:auto}
+.feedback strong {justify-content:center;color:#95ebcf;margin-bottom:10px}
+.wordsSolution {max-width:38ch;margin:auto;line-height:1.55}
+.math {font-size:clamp(15px,3vw,20px)}
+.forward {display:flex;justify-content:flex-end}
+.skip {margin-top:10px}
+@media(max-width:700px) {
+  .decks {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .decks a {padding:14px}
+  .decks strong {font-size:16px}
+  .banner {display:block}
+  .banner .streak {width:auto;aspect-ratio:auto;flex-direction:row;justify-content:start;gap:8px;background:none;border:0;box-shadow:none;margin-top:22px}
+  .streak strong {font-size:24px}
+  .streak svg {width:20px}
+  .banner :global(.action),.forward :global(.action) {width:100%}
+  .answers {gap:8px}
+  .answers button {padding:12px 5px}
+  .answers button:has([role=img]) svg {display:block;margin:4px auto 0}
+  .clue {font-size:clamp(15px,4.2vw,20px)}
+}
