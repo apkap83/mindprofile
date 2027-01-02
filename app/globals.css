@@ -42,6 +42,8 @@ button:enabled { cursor:pointer }
 .cover .wrap { padding-block:clamp(60px,6.5vw,112px) clamp(40px,4.5vw,76px) }
 .cover h1 em { color:#dec7fa }
 .kicker,.entry span { display:flex; align-items:center; gap:14px; color:var(--accent); text-transform:uppercase; font:500 12px/1.6 var(--font-geist-mono),monospace; letter-spacing:.14em }
+/* Geist Mono lacks Greek glyphs. Keep Greek capitals and digits in the same face. */
+.kicker:lang(el),.entry span:lang(el) { font-family:Arial,sans-serif; font-variant-numeric:tabular-nums }
 .kicker:before { content:""; width:32px; height:1px; background:currentColor }
 h1,.shelf h2,.topics h3,.library :is(h2,h3),.reading h2,.essay h2,.reflect p:last-child { font-family:var(--serif); font-weight:400; line-height:1.07; letter-spacing:-.035em; text-wrap:balance }
 .cover h1 { margin:28px 0; font-size:clamp(62px,6.65vw,104px); line-height:1.01 }
@@ -640,13 +642,6 @@ html:not([lang=en]) .trait-picker button { font-size:clamp(11px,1vw,14px) }
   .scale-form .scale-key { position:static }
 }
 
-.test-choice { margin-top:clamp(48px,7vw,88px); max-width:860px }
-.test-choice p { max-width:65ch; color:var(--muted); line-height:1.75 }
-.test-choice dl { margin-block:24px; border-bottom:1px solid var(--rule) }
-.test-choice dl > div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; padding-block:18px; border-top:1px solid var(--rule) }
-.test-choice a { color:var(--accent); text-decoration:underline; text-underline-offset:4px; overflow-wrap:anywhere }
-.test-choice a:hover { color:var(--paper) }
-
 .short-grid a:nth-child(4) { background:linear-gradient(125deg,#2c2133,#151b28) }
 .short-grid a:nth-child(4) .trait-art { color:#f9b9cf }
 .short-grid a:nth-child(5) { background:linear-gradient(125deg,#1c2942,#111b29) }
@@ -711,4 +706,38 @@ html:not([lang=en]) .trait-picker button { font-size:clamp(11px,1vw,14px) }
 @media(max-width:600px) {
   .score-lab .lab-item { grid-template-columns:minmax(0,1fr) }
   .score-lab .lab-item:has(input) { grid-template-columns:minmax(0,1fr) auto }
+}
+
+.test-choice { margin-top:clamp(48px,7vw,88px) }
+.choice-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
+.choice-grid a {
+  --tone:var(--accent);
+  display:flex; flex-direction:column; gap:22px; padding:clamp(20px,2vw,30px);
+  border:1px solid var(--rule); border-radius:20px; overflow-wrap:anywhere;
+  background:radial-gradient(ellipse at top left,color-mix(in srgb,var(--tone) 10%,transparent),transparent 80%),#121926;
+}
+.choice-grid a:nth-child(2) { --tone:#a9caff }
+.choice-grid a:nth-child(3) { --tone:#98e3db }
+.choice-grid a:nth-child(4) { --tone:#ffce96 }
+.choice-grid a:nth-child(5) { --tone:#ffb6cd }
+.choice-grid a:nth-child(6) { --tone:#b7dfaa }
+.choice-head,.choice-link,.choice-head small { display:flex; align-items:center; gap:8px }
+.choice-head,.choice-link { justify-content:space-between; color:var(--tone) }
+.choice-head span { display:grid; place-items:center; width:46px; height:46px; border-radius:50%; border:1px solid color-mix(in srgb,currentColor 35%,transparent); background:#0c111969 }
+.choice-head small { color:var(--muted); font-size:14px }
+.library .choice-grid h3 { font-size:clamp(23px,2vw,30px); line-height:1.2; margin:0 }
+.choice-link { margin-top:auto; padding-top:16px; border-top:1px solid var(--rule); font-weight:550 }
+.choice-link svg { flex:none }
+.choice-grid a:is(:hover,:focus-visible) { border-color:var(--tone) }
+.choice-guide { display:inline-block; margin-top:26px; color:var(--accent); text-underline-offset:4px }
+.choice-guide:hover { text-decoration:underline }
+@media(prefers-reduced-motion:no-preference) {
+  .choice-grid a,.choice-link svg { transition:transform .18s ease,border-color .18s ease }
+  .choice-grid a:is(:hover,:focus-visible) { transform:translateY(-3px) }
+  .choice-grid a:is(:hover,:focus-visible) .choice-link svg { transform:translate(3px,-3px) }
+}
+@media(max-width:980px) { .choice-grid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:640px) {
+  .choice-grid { grid-template-columns:1fr; gap:12px }
+  .choice-grid a { gap:16px }
 }

@@ -1,24 +1,15 @@
-import { facets } from "./facets";
 import { publicMetadata } from "@/lib/i18n/publicMetadata";
 import SearchData from "@/lib/i18n/SearchData";
 import { alternates } from "@/lib/i18n/locale";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import FacetCards from "./FacetCards";
+import FacetCards, { TestChoice } from "./FacetCards";
 
 export const metadata = publicMetadata({
   title: "IPIP Personality Tests and Short Scales | MindProfile.io",
   description: "Compare the Big Five with short tests of assertiveness, self-efficacy, adventurousness, altruism and orderliness.",
   alternates: alternates("/assessments"),
 });
-
-const questions = {
-  altruism: "When do I offer help without being asked?",
-  orderliness: "How much structure do I like in daily tasks?",
-  assertiveness: "How readily do I speak up when a group needs direction?",
-  "self-efficacy": "How confident do I feel about handling difficult tasks?",
-  adventurousness: "How often do I choose unfamiliar experiences?",
-};
 
 export default function Assessments() {
   return (
@@ -41,19 +32,7 @@ export default function Assessments() {
         </div>
         <Link className="action" href="/assessments/cognitive">Explore the puzzles →</Link>
       </aside>
-      <section className="test-choice">
-        <h2>Which personality test should I take?</h2>
-        <p>Choose the <Link href="/assessments/big-five">Big Five</Link> if you want to compare five traits in one chart. For a specific question, start with a short assessment.</p>
-        <dl>
-          {facets.map(facet => (
-            <div key={facet.slug}>
-              <dt>{questions[facet.slug]}</dt>
-              <dd><Link href={"/assessments/" + facet.slug}>{facet.name} →</Link></dd>
-            </div>
-          ))}
-        </dl>
-        <p><Link href="/guides/big-five-scores">How to read your Big Five scores →</Link></p>
-      </section>
+      <TestChoice/>
       <p className="note mt-8">These self-reports are for reflection. The short scales use their own statements and cannot be calculated from your Big Five report. <Link className="underline" href="/science#facets">Read about the evidence and limits.</Link></p>
     </main>
   );

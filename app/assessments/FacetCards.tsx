@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { facets } from "./facets";
+import { headers } from "next/headers";
+import { ArrowUpRight, Clock3, Compass, HeartHandshake, ListChecks, MessagesSquare, Orbit, Target } from "lucide-react";
+import { facets, type Facet } from "./facets";
 
 function TraitArt({ slug }: { slug: typeof facets[number]["slug"] }) {
   return (
@@ -35,14 +36,19 @@ function TraitArt({ slug }: { slug: typeof facets[number]["slug"] }) {
   );
 }
 
-export default function FacetCards({ showDomain = false }: { showDomain?: boolean }) {
+function cardTitle(facet: Facet, greek: boolean) {
+  return greek && facet.slug === "self-efficacy" ? "Πίστη στις δυνατότητές σου" : facet.name;
+}
+
+export default async function FacetCards({ showDomain = false }: { showDomain?: boolean }) {
+  const greek = (await headers()).get("x-mp-locale") === "el";
   return (
     <div className="short-grid">
       {facets.map(facet => (
         <Link key={facet.slug} href={"/assessments/" + facet.slug}>
           <TraitArt slug={facet.slug}/>
           <ArrowUpRight aria-hidden="true" size={20}/>
-          <h3>{facet.name}</h3>
+          <h3>{cardTitle(facet, greek)}</h3>
           <p>{facet.intro}</p>
           <div className="test-meta">
             <span>10 statements</span>
@@ -53,4 +59,40 @@ export default function FacetCards({ showDomain = false }: { showDomain?: boolea
       ))}
     </div>
   );
+}
+
+const prompts = {
+  assertiveness: [MessagesSquare, "How readily do I speak up when a group needs direction?"],
+  "self-efficacy": [Target, "How confident do I feel about handling difficult tasks?"],
+  adventurousness: [Compass, "How often do I choose unfamiliar experiences?"],
+  altruism: [HeartHandshake, "When do I offer help without being asked?"],
+  orderliness: [ListChecks, "How much structure do I like in daily tasks?"],
+} as const;
+
+export async function TestChoice() {
+  const greek = (await headers()).get("x-mp-locale") === "el";
+  const choices = [
+    { slug: "big-five", name: "Big Five", Icon: Orbit, question: "Which five traits shape my personality?", time: "~10 min" },
+    ...facets.map(facet => {
+      const [Icon, question] = prompts[facet.slug];
+      return { slug: facet.slug, name: cardTitle(facet, greek), Icon, question, time: "~2 min" };
+    }),
+  ];
+
+  return <section className="test-choice" aria-labelledby="test-choice-heading">
+    <h2 id="test-choice-heading">Which personality test should I take?</h2>
+    <div className="choice-grid">
+      {choices.map(({ slug, name, Icon, question, time }) => (
+        <Link key={slug} href={"/assessments/" + slug}>
+          <div className="choice-head">
+            <span><Icon size={24} strokeWidth={1.6} aria-hidden="true"/></span>
+            <small><Clock3 size={14} aria-hidden="true"/>{time}</small>
+          </div>
+          <h3>{question}</h3>
+          <div className="choice-link">{name}<ArrowUpRight size={19} aria-hidden="true"/></div>
+        </Link>
+      ))}
+    </div>
+    <Link className="choice-guide" href="/guides/big-five-scores">How to read your Big Five scores →</Link>
+  </section>;
 }

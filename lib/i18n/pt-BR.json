@@ -2882,5 +2882,7 @@
   "Each block is the sum of the two below it.": "Cada bloco é a soma dos dois abaixo.",
   "Puzzle progress and daily streaks stay in this browser. With permission, we count visits to the puzzle library and play screen, preview attempts, starts and completions by mode.": "O progresso e a sequência ficam neste navegador. Com permissão contamos visitas à coleção e à tela do jogo, tentativas na prévia, inícios e conclusões por modo.",
   "Count puzzle visits and plays, test starts, completions, saves, Premium button views and clicks, Stripe redirects and paid returns without answers or scores.": "Contar testes iniciados e concluídos, resultados salvos, visualizações e cliques nos botões Premium, redirecionamentos para a Stripe e retornos após pagamento, sem respostas nem pontuações. Inclui visitas e partidas de desafios.",
-  "Optional counts cover puzzle visits and plays, tests, saves, Premium button views and clicks, Stripe redirects and returns after payment.": "A contagem opcional inclui testes, resultados salvos, visualizações e cliques nos botões Premium, redirecionamentos para a Stripe e retornos após o pagamento. Inclui visitas e partidas de desafios."
+  "Optional counts cover puzzle visits and plays, tests, saves, Premium button views and clicks, Stripe redirects and returns after payment.": "A contagem opcional inclui testes, resultados salvos, visualizações e cliques nos botões Premium, redirecionamentos para a Stripe e retornos após o pagamento. Inclui visitas e partidas de desafios.",
+  "Which five traits shape my personality?": "Quais são os cinco traços que moldam minha personalidade?",
+  "~10 min": "~10 min"
 }
