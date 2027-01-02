@@ -8,7 +8,9 @@ import { guides } from "./guides/data";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { topics, getQuiz } from "@/lib/components/catalog";
+import { total } from "./assessments/cognitive/puzzles";
+import { locales } from "@/lib/i18n/languages.mjs";
+import { topics, quizzes, getQuiz } from "@/lib/components/catalog";
 
 export const metadata = publicMetadata({
   title: "Free Personality Tests and Quizzes | MindProfile.io",
@@ -42,12 +44,19 @@ export default function Home() {
         <div className="wrap">
           <p className="kicker">Personality &amp; self-reflection</p>
           <h1>How well do you<br /><em>know yourself?</em></h1>
-          <p className="intro">Discover how you make decisions, handle pressure and connect with others.</p>
+          <p className="intro">Explore your personality with the Big Five or try a fresh logic puzzle every day.</p>
           <div className="home-actions">
             {/* Start with a fresh document so public tracking scripts stay off the questionnaire. */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a className="action" href="/assessments/big-five/start">Take the Big Five test <ArrowRight size={19} /></a>
-            <Link className="action quiz-action" href="/quiz">Discover quizzes <ArrowRight size={19} /></Link>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a className="action quiz-action" href="/puzzles/daily">Play today’s puzzle <ArrowRight size={19} /></a>
+          </div>
+          <p className="home-free"><Check size={16}/> Free · Instant results · No sign-up</p>
+          <div className="home-stats">
+            <Link href="/assessments/cognitive"><b>{total}</b> Puzzles</Link>
+            <Link href="/quiz"><b>{quizzes.length}</b> Quizzes</Link>
+            <span><b>{locales.length}</b> Languages</span>
           </div>
         </div>
       </section>

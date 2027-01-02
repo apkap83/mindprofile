@@ -13,6 +13,7 @@ export function copy(locale: Locale, key: string) {
 }
 
 const cookieKeys = [
+  "Optional counts include page sections, referral type, country, screen size, return visits, puzzle plays and sharing actions. We store the last visit date locally.",
   "Cookie settings",
   "Close",
   "Your privacy choices",

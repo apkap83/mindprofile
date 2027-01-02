@@ -4,9 +4,9 @@ import Challenge from "./Challenge";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Flame, Lightbulb, Share2, X } from "lucide-react";
-import { measurePuzzle } from "@/lib/measurement";
+import { measurePuzzle, measureTraffic } from "@/lib/measurement";
 import { dailyId, deckOf, decks, offset, puzzle, sizes, total } from "../puzzles";
-import { nextPuzzle, today } from "../progress";
+import { nextPuzzle, points, today } from "../progress";
 import { record, useProgress } from "../useProgress";
 import styles from "../library.module.css";
 import lab from "../lab.module.css";
@@ -45,7 +45,9 @@ function Round({mode,deck,initialDay,initialDone,sharedId,embedded}: Props & {in
   const [sharing,setSharing]=useState(false);
   const [hint,setHint]=useState(false);
   const [saved,setSaved]=useState(true);
-  const {done,streak,day:currentDay}=useProgress();
+  const progress=useProgress();
+  const {done,streak,day:currentDay}=progress;
+  const [gain,setGain]=useState(0);
   const heading=useRef<HTMLHeadingElement>(null);
   const started=useRef<number>(-1);
   const group=deckOf(id);
@@ -56,7 +58,11 @@ function Round({mode,deck,initialDay,initialDone,sharedId,embedded}: Props & {in
     if (initialDay<0) return;
     function start() {
       if (started.current!==id && document.visibilityState==="visible") {
-        if (measurePuzzle(daily?"daily-start":"practice-start")) started.current=id;
+        if (measurePuzzle(daily?"daily-start":"practice-start")) {
+          started.current=id;
+          measureTraffic(`deck-${group}`);
+          if (sharedId===id) measureTraffic("invite-view");
+        }
       }
     }
     start();
@@ -66,14 +72,15 @@ function Round({mode,deck,initialDay,initialDone,sharedId,embedded}: Props & {in
       document.removeEventListener("visibilitychange",start);
       window.removeEventListener("mp-consent",start);
     };
-  },[daily,id,initialDay]);
+  },[daily,id,initialDay,group,sharedId]);
 
   function submit(value:string) {
     if (answer) return;
     const counted=started.current===id;
     started.current=id;
     setAnswer(value);
-    setSaved(record(id,daily && day===today()?day:undefined));
+    setGain((done.includes(id)?0:10)+(value===item.answer && !progress.solved.includes(id)?5:0));
+    setSaved(record(id,value===item.answer,daily && day===today()?day:undefined));
     if (counted) measurePuzzle(daily?"daily-finish":"practice-finish");
   }
   function advance(next:number) {
@@ -116,6 +123,7 @@ function Round({mode,deck,initialDay,initialDone,sharedId,embedded}: Props & {in
           {group!==0 && <p>{item.hint}</p>}
           <div className={group===0?styles.wordsSolution:styles.math}>{item.solution}</div>
           {daily && day===currentDay && <p>{"Day streak"} · {streak}</p>}
+          {gain>0 && <p className={styles.reward}>+{gain} XP · {points(progress)} XP</p>}
           {!saved && <p>Progress is temporary because browser storage is unavailable.</p>}
         </>}
       </div>
@@ -126,7 +134,7 @@ function Round({mode,deck,initialDay,initialDone,sharedId,embedded}: Props & {in
           {answer?"Next puzzle":"Skip puzzle"} <ArrowRight size={18}/>
         </button>}
       {answer && <button type="button" className={styles.invite} aria-expanded={sharing}
-        aria-label="Challenge a friend" title="Challenge a friend" onClick={()=>setSharing(!sharing)}>
+        aria-label="Challenge a friend" title="Challenge a friend" onClick={()=>{ if (!sharing) measureTraffic("invite-open"); setSharing(!sharing); }}>
         {sharing ? <X size={19}/> : <Share2 size={18}/>}
       </button>}
     </div>

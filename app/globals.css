@@ -759,3 +759,14 @@ html:not([lang=en]) .trait-picker button { font-size:clamp(11px,1vw,14px) }
   .choice-grid { grid-template-columns:1fr; gap:12px }
   .choice-grid a { gap:16px }
 }
+
+.home-free,.home-stats,.home-stats>* {display:flex;align-items:center;gap:8px}
+.home-free {margin:16px 0 0;color:var(--muted);font-size:14px}
+.home-free svg {color:#99e3d6;flex:none}
+.home-stats {margin-top:24px;flex-wrap:wrap;gap:10px 24px;color:var(--muted);font-size:15px}
+.home-stats b {font-size:20px;color:#e3cffc;font-variant-numeric:tabular-nums}
+.home-stats a:hover {color:white;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:540px){
+  .home-stats {justify-content:space-between;gap:10px;font-size:14px}
+  .home-stats>* {flex-direction:column;gap:2px}
+}

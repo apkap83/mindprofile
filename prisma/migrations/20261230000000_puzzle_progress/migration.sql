@@ -1,0 +1,5 @@
+CREATE TABLE "PuzzleProgress" (
+  "userId" TEXT PRIMARY KEY REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+  "data" JSONB NOT NULL
+);
+ALTER TABLE "ReportPurchase" ADD COLUMN "refundedCents" INTEGER;

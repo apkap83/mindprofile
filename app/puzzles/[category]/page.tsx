@@ -60,7 +60,7 @@ export default async function Category(props: Props) {
     <h1>{title}</h1>
     <p>{intro}</p>
     <Practice deck={deck} mode={daily ? "daily" : "deck"} embedded/>
-    <p className={styles.note}>Progress and streaks stay in this browser. Clearing site data resets them.</p>
+    <p className={styles.note}>Progress stays in this browser unless you sync it in the puzzle library.</p>
     {!daily && <details className={styles.example}>
       <summary>Worked example</summary>
       <p>{examples[deck]}</p>

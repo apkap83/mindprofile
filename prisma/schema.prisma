@@ -38,6 +38,7 @@ model User {
   accounts      Account[]
   results       SavedResult[]
   purchases     ReportPurchase[]
+  puzzleProgress PuzzleProgress?
 }
 
 model Session {
@@ -124,9 +125,16 @@ model ReportPurchase {
   live      Boolean
   attempt   String   @unique
   sessionId String?  @unique
+  refundedCents Int?
   state     String   @default("pending")
   locale    String
   createdAt DateTime @default(now())
 
   @@id([userId, live])
+}
+
+model PuzzleProgress {
+  userId String @id
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  data Json
 }

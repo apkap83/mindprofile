@@ -1,7 +1,8 @@
-import { counter, type Category, type Stage, type OfferStage, type PuzzleStage, type PremiumStage } from "./counts";
+import { pageGroup, sourceGroup } from "./traffic";
+import { counter, type TrafficStage, type Category, type Stage, type OfferStage, type PuzzleStage, type PremiumStage } from "./counts";
 import { readConsent } from "./components/consent";
 
-function allowed(premium: boolean | "offer" | "puzzle" = false) {
+function allowed(premium: boolean | "offer" | "traffic" | "puzzle" = false) {
   try { return readConsent(window.localStorage, Date.now(), premium)?.counts === true; }
   catch { return false; }
 }
@@ -35,4 +36,32 @@ export function measurePuzzle(stage: PuzzleStage) {
   if (!allowed("puzzle")) return false;
   send("cognitive", stage);
   return true;
+}
+
+export function measureTraffic(stage:TrafficStage) {
+  if (allowed("traffic")) send("traffic",stage);
+}
+
+let firstPath:string|undefined;
+let navigated=false;
+const visitKey="mindprofile:visit-day";
+export function measurePage(path:string) {
+  firstPath ??= path;
+  if (path!==firstPath) navigated=true;
+  if (!allowed("traffic")) {
+    try { localStorage.removeItem(visitKey); } catch {}
+    return false;
+  }
+  const page=pageGroup(path);
+  if (!page) return false;
+  try {
+    const source=navigated ? "internal" : sourceGroup(document.referrer,location.origin);
+    const screen=innerWidth<700 ? "small" : innerWidth<1100 ? "medium" : "large";
+    const day=new Date().toISOString().slice(0,10);
+    const prior=localStorage.getItem(visitKey);
+    const visit=prior===day ? "repeat" : prior ? "return" : "first";
+    localStorage.setItem(visitKey,day);
+    send("traffic",`${page}:${source}:${screen}:${visit}`);
+    return true;
+  } catch { return false; }
 }

@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { auth } from "@/app/api/auth/service";
 import { prisma } from "@/lib/db";
 import { comparisons, filters, iso, isOwner, languages, nextCheck, periods, puzzleActivity, puzzleModes, ratio, totals } from "./summary";
+import { price } from "@/app/api/report/payment";
+import Audience from "./Audience";
 import styles from "./page.module.css";
 
 export const metadata = { title: "Private insights", robots: { index: false, follow: false } };
@@ -19,15 +21,21 @@ export default async function Insights({ searchParams }: Props) {
 
   const { days, locale, start, end, previous, dates } = filters(await searchParams);
   const compare = days > 1;
-  const [rows, paid] = await Promise.all([
+  const [rows, orders] = await Promise.all([
     prisma.conversionCount.findMany({
       where: { locale, day: { gte: compare ? previous : start, lt: end } },
-      select: { day: true, stage: true, category: true, total: true },
+      select: { day: true, locale:true, stage: true, category: true, total: true },
     }),
-    prisma.reportPurchase.count({
-      where: { live: true, state: "paid", locale, createdAt: { gte: start, lt: end } },
+    prisma.reportPurchase.groupBy({
+      by:["state"], _count:{_all:true,refundedCents:true}, _sum:{refundedCents:true},
+      where: { live: true, state: {in:["paid","revoked"]}, locale, createdAt: { gte: start, lt: end } },
     }),
   ]);
+  const paid=orders.find(o=>o.state==="paid")?._count._all ?? 0;
+  const revoked=orders.find(o=>o.state==="revoked")?._count._all ?? 0;
+  const refunds=orders.reduce((sum,o)=>sum+(o._sum.refundedCents ?? 0),0);
+  const known=orders.reduce((sum,o)=>sum+o._count.refundedCents,0);
+  const money=(cents:number)=>"€"+(cents/100).toFixed(2);
   const current = rows.filter(r => r.day >= start);
   const count = totals(current);
   const before = totals(rows.filter(r => r.day < start));
@@ -45,7 +53,7 @@ export default async function Insights({ searchParams }: Props) {
     <header>
       <div>
         <p className="kicker">Private · MindProfile</p>
-        <h1>Conversion insights</h1>
+        <h1>Traffic & conversion insights</h1>
         <p>{dates[0]}{compare && " – " + dates.at(-1)} UTC · {compare ? "Complete days" : "Today so far"}</p>
       </div>
       <form method="get">
@@ -64,7 +72,8 @@ export default async function Insights({ searchParams }: Props) {
         {label}<strong>{fmt(value)}</strong><small>{note}</small>
       </div>)}
     </div>
-    <p className={styles.note}>Paid accounts include all currently paid live orders started in this period, regardless of analytics consent. Refunds and account deletions can change this count. Use Stripe for payment dates and revenue.</p>
+    <p className={styles.note}>Live orders by checkout start date, across all consent choices. Gross order value at {money(price)} each <b>{money((paid+revoked)*price)}</b> · Revoked after refund or dispute <b>{revoked}</b> · Recorded refunds <b>{known ? money(refunds) : "—"}</b> ({known} of {paid+revoked} orders covered). Account deletion removes orders. Use Stripe for cash flow, disputes and fees.</p>
+    <Audience rows={current} previous={compare?rows.filter(r=>r.day<start):undefined}/>
     <aside><b>What to check</b><p>{nextCheck(count)}</p></aside>
     <h2>From first answer to checkout</h2>
     <p>These are opt-in events. Retakes and repeat visits count again. Each row compares two totals independently. Visitors can skip steps or return later, so ratios can exceed 100%.</p>
@@ -128,6 +137,6 @@ export default async function Insights({ searchParams }: Props) {
         </table>
       </div>
     </details>
-    <p className={styles.note}>For homepage traffic, check Vercel Analytics separately. Anonymous counts can be missing or duplicated and cannot be matched to accounts.</p>
+    <p className={styles.note}>Anonymous counts can be missing or duplicated and cannot be matched to accounts.</p>
   </main>;
 }

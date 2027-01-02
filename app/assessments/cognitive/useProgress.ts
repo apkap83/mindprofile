@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { complete, parseProgress, today } from "./progress";
+import { complete, mergeProgress, parseProgress, today } from "./progress";
 
 const key="mindprofile:puzzles:v1";
 const changed="mp-puzzles";
@@ -25,11 +25,17 @@ function subscribe(update:()=>void) {
 export function useProgress() {
   const raw=useSyncExternalStore(subscribe,read,()=>"");
   const day=useSyncExternalStore(subscribe,today,()=>-1);
-  const state=parseProgress(raw);
-  return {...state,day, streak:day===state.last || day===state.last+1 ? state.streak : 0};
+  const state=parseProgress(raw,day);
+  return {...state,day, snapshot:state, streak:day===state.last || day===state.last+1 ? state.streak : 0};
 }
-export function record(id:number,day?:number) {
-  const raw=JSON.stringify(complete(parseProgress(read()),id,day));
+export function record(id:number,correct:boolean,day?:number) {
+  return store(complete(parseProgress(read()),id,day,correct));
+}
+export function mergeSaved(raw:string) {
+  return store(mergeProgress(parseProgress(read()),parseProgress(raw)));
+}
+function store(progress:ReturnType<typeof parseProgress>) {
+  const raw=JSON.stringify(progress);
   try { localStorage.setItem(key,raw); fallback=undefined; }
   catch { fallback=raw; }
   window.dispatchEvent(new Event(changed));

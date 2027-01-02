@@ -1,4 +1,4 @@
-import { validCount } from "@/lib/counts";
+import { validCount, trafficDimensions } from "@/lib/counts";
 import { prisma } from "@/lib/db";
 
 export async function POST(request: Request) {
@@ -14,9 +14,12 @@ export async function POST(request: Request) {
   const row = await request.json().catch(() => null);
   if (!validCount(row)) return new Response(null, { status: 400 });
   const { category, stage, locale } = row;
+  const dimensions=category==="traffic" && stage.includes(":")
+    ? trafficDimensions(stage,headers.get("x-vercel-ip-country")) : [stage];
   await prisma.$executeRaw`
     INSERT INTO "ConversionCount" ("day", "locale", "category", "stage", "total")
-    VALUES ((CURRENT_TIMESTAMP AT TIME ZONE 'UTC')::date, ${locale}, ${category}, ${stage}, 1)
+    SELECT (CURRENT_TIMESTAMP AT TIME ZONE 'UTC')::date, ${locale}, ${category}, value, 1
+    FROM jsonb_array_elements_text(${JSON.stringify(dimensions)}::jsonb) ORDER BY value
     ON CONFLICT ("day", "locale", "category", "stage")
     DO UPDATE SET "total" = "ConversionCount"."total" + 1
   `;

@@ -23,5 +23,15 @@ export async function reconcile(stripe: Stripe, order: ReportPurchase) {
       data: { state },
     });
   }
+  const intent=session.payment_intent;
+  const charge=intent && typeof intent!=="string" && intent.latest_charge;
+  if ((state==="paid" || state==="revoked") && charge && typeof charge!=="string") {
+    // Stripe reports the cumulative amount, including partial refunds. Ignore stale deliveries.
+    const refundedCents=charge.amount_refunded;
+    await prisma.reportPurchase.updateMany({
+      where:{attempt:order.attempt,OR:[{refundedCents:null},{refundedCents:{lt:refundedCents}}]},
+      data:{refundedCents},
+    });
+  }
   return session;
 }

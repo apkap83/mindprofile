@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { measurement } from "@/lib/measurement";
+import { measurePage, measurement } from "@/lib/measurement";
 import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
@@ -55,6 +55,10 @@ export default function PrivacyControls({ publisher, messages, privacyUrl, offer
   const active = useRef(blocked);
 
   useEffect(() => {
+    let counted=false;
+    function visible() {
+      if (!counted && document.visibilityState==="visible") counted=measurePage(path);
+    }
     let timer: number;
     function sync() {
       clearTimeout(timer);
@@ -68,16 +72,20 @@ export default function PrivacyControls({ publisher, messages, privacyUrl, offer
       const next = saved ? { google: saved.google, vercel: saved.vercel, ads: offerAds && saved.ads, counts: saved.counts } : blocked;
       if (!next.counts || !privatePage(path)) measurement.reset();
       setChoices(next);
+      if (!next.counts) { try { localStorage.removeItem("mindprofile:visit-day"); } catch {} }
+      visible();
       if (saved && Number.isFinite(saved.expires)) {
         timer = window.setTimeout(sync, Math.max(1, Math.min(2147483647, saved.expires - Date.now())));
       }
     }
     sync();
+    document.addEventListener("visibilitychange", visible);
     window.addEventListener("storage", sync);
     window.addEventListener("pageshow", sync);
     window.addEventListener("mp-consent", sync);
     return () => {
       clearTimeout(timer);
+      document.removeEventListener("visibilitychange", visible);
       window.removeEventListener("storage", sync);
       window.removeEventListener("pageshow", sync);
       window.removeEventListener("mp-consent", sync);
@@ -137,6 +145,7 @@ export default function PrivacyControls({ publisher, messages, privacyUrl, offer
               ? "We use essential cookies to run this site. With your permission, we also use analytics and advertising."
               : "We use essential cookies to run this site. With your permission, we also measure how people use it.")}{" "}
               {t("Optional counts cover puzzle visits and plays, tests, saves, Premium button views and clicks, Stripe redirects and returns after payment.")}{" "}
+              {t("Optional counts include page sections, referral type, country, screen size, return visits, puzzle plays and sharing actions. We store the last visit date locally.")}{" "}
               <a href={privacyUrl}>{t("Learn more")}</a>
             </p>
           </div>
@@ -160,7 +169,7 @@ export default function PrivacyControls({ publisher, messages, privacyUrl, offer
         </p>
         {services.map(([id, name, detail]) => (
           <label className="cookie-line" key={id}>
-            <span><strong>{name}</strong><small>{t(detail)}</small></span>
+            <span><strong>{name}</strong><small>{t(detail)} {id==="counts" && t("Optional counts include page sections, referral type, country, screen size, return visits, puzzle plays and sharing actions. We store the last visit date locally.")}</small></span>
             <input type="checkbox" checked={draft[id]}
               onChange={event => setDraft({ ...draft, [id]: event.target.checked })} />
           </label>
