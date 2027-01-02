@@ -1,5 +1,5 @@
 import { NextResponse, userAgent, type NextRequest } from "next/server.js";
-import { localeOf, locales } from "./lib/i18n/languages.mjs";
+import { localeOf, locales, withoutLocale } from "./lib/i18n/languages.mjs";
 
 type Locale = typeof locales[number];
 
@@ -42,7 +42,19 @@ function homepageLanguage(request: NextRequest): Locale {
 }
 
 export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { hostname, pathname, search } = request.nextUrl;
+  // Start OAuth on the same origin that receives the callback and session cookie.
+  if ((request.method === "GET" || request.method === "HEAD") &&
+      (hostname.endsWith(".vercel.app") || hostname === "www.mindprofile.io") &&
+      withoutLocale(pathname) === "/login" &&
+      process.env.BETTER_AUTH_URL?.replace(/\/$/, "") === "https://mindprofile.io") {
+    const url = new URL("https://mindprofile.io");
+    url.pathname = pathname;
+    url.search = search;
+    const response = NextResponse.redirect(url, 307);
+    response.headers.set("Cache-Control", "private, no-store");
+    return response;
+  }
   // Only choose a language on entry. Keep internal links and explicit URLs stable.
   if (pathname === "/" && request.method === "GET" &&
       request.headers.get("sec-fetch-site") !== "same-origin" &&

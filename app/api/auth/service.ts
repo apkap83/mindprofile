@@ -65,7 +65,11 @@ function createAuth() {
       sendVerificationEmail: async ({user, url}, request) => send(user.email, "verify", url, request),
     },
     socialProviders: enabled.google ? {
-      google: { clientId: process.env.GOOGLE_CLIENT_ID!, clientSecret: process.env.GOOGLE_CLIENT_SECRET! },
+      google: {
+        clientId: process.env.GOOGLE_CLIENT_ID!,
+        clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+        prompt: "select_account",
+      },
     } : {},
   });
 }

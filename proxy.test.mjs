@@ -58,3 +58,29 @@ test("direct links, internal navigation, crawlers and posts bypass detection", (
   assert.equal(visit("DE", { "user-agent": "Googlebot" }).get("location"), null);
   assert.equal(visit("DE", {}, "/", "POST").get("location"), null);
 });
+
+test("login starts on the configured MindProfile origin before OAuth", t => {
+  const previous = process.env.BETTER_AUTH_URL;
+  t.after(() => {
+    if (previous === undefined) delete process.env.BETTER_AUTH_URL;
+    else process.env.BETTER_AUTH_URL = previous;
+  });
+  const deployment = "https://mindprofile-example.vercel.app";
+  const request = (path, method = "GET", host = deployment) =>
+    proxy(new NextRequest(host + path, { method }));
+
+  process.env.BETTER_AUTH_URL = site + "/";
+  for (const path of ["/login", "/el/login?intent=report&mode=register", "/pt-BR/login?intent=import"]) {
+    const response = request(path);
+    assert.equal(response.status, 307);
+    assert.equal(response.headers.get("location"), site + path);
+    assert.equal(response.headers.get("cache-control"), "private, no-store");
+  }
+  assert.equal(request("/login", "HEAD", "https://www.mindprofile.io").headers.get("location"), site + "/login");
+  assert.equal(request("/login", "POST").headers.get("location"), null);
+  assert.equal(request("/el/profile").headers.get("location"), null);
+  assert.equal(request("/login", "GET", site).headers.get("location"), null);
+  assert.equal(request("/login", "GET", "http://localhost:3000").headers.get("location"), null);
+  process.env.BETTER_AUTH_URL = deployment;
+  assert.equal(request("/el/login").headers.get("location"), null);
+});
