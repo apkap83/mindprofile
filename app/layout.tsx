@@ -58,7 +58,7 @@ export default async function RootLayout({
     >
       <body>
         <a className="skip" href="#content">{t("Skip to content")}</a>
-        <Navbar locale={locale} labels={["Assessments","Cognitive","Quizzes","Guides","Science","About","Contact","Profile","Sign in","Main"].map(t)} hasSessionCookie={Boolean(getSessionCookie(request))} />
+        <Navbar locale={locale} labels={["Assessments","Puzzles","Quizzes","Guides","Science","About","Contact","Profile","Sign in","Main"].map(t)} hasSessionCookie={Boolean(getSessionCookie(request))} />
         <SharingProvider enabled={sharingEnabled()}>
           <div id="content">{children}</div>
         </SharingProvider>

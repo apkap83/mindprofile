@@ -17,7 +17,10 @@ export default function Navbar({ hasSessionCookie, labels, locale }: { hasSessio
   const showSignIn = isPending ? !hasSessionCookie : !data;
   const path = usePathname();
   const links = routes.map(route => localPath(locale, route));
-  const active = links.findLast(href => path === href || path.startsWith(href + "/"));
+  const section = path.startsWith(localPath(locale, "/puzzles/"))
+    ? localPath(locale, "/assessments/cognitive")
+    : path;
+  const active = links.findLast(href => section === href || section.startsWith(href + "/"));
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const navigation = useRef<HTMLElement>(null);

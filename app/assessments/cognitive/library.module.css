@@ -37,7 +37,9 @@
 .feedback strong {justify-content:center;color:#95ebcf;margin-bottom:10px}
 .wordsSolution {max-width:38ch;margin:auto;line-height:1.55}
 .math {font-size:clamp(15px,3vw,20px)}
-.forward {display:flex;justify-content:flex-end}
+.forward {display:flex;justify-content:flex-end;align-items:center;gap:12px}
+.invite {display:grid;place-items:center;flex:none;width:44px;height:44px;margin-top:20px;border:1px solid var(--rule);border-radius:12px;color:var(--muted)}
+.invite:hover,.invite[aria-expanded=true] {border-color:var(--accent);color:var(--accent);background:#d8c1f714}
 .skip {margin-top:10px}
 @media(max-width:700px) {
   .decks {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -47,7 +49,8 @@
   .banner .streak {width:auto;aspect-ratio:auto;flex-direction:row;justify-content:start;gap:8px;background:none;border:0;box-shadow:none;margin-top:22px}
   .streak strong {font-size:24px}
   .streak svg {width:20px}
-  .banner :global(.action),.forward :global(.action) {width:100%}
+  .banner :global(.action) {width:100%}
+  .forward :global(.action) {flex:1;min-width:0}
   .answers {gap:8px}
   .answers button {padding:12px 5px}
   .answers button:has([role=img]) svg {display:block;margin:4px auto 0}

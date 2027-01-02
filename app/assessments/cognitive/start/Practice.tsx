@@ -3,7 +3,7 @@
 import Challenge from "./Challenge";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Flame, Lightbulb, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Flame, Lightbulb, Share2, X } from "lucide-react";
 import { measurePuzzle } from "@/lib/measurement";
 import { dailyId, deckOf, decks, offset, puzzle, sizes, total } from "../puzzles";
 import { nextPuzzle, today } from "../progress";
@@ -42,6 +42,7 @@ function Round({mode,deck,initialDay,initialDone,sharedId,embedded}: Props & {in
   const day=initialDay;
   const [id,setId]=useState(()=>sharedId ?? (daily?dailyId(day):mode==="mix"?mix(initialDone):nextPuzzle(deck,initialDone)));
   const [answer,setAnswer]=useState("");
+  const [sharing,setSharing]=useState(false);
   const [hint,setHint]=useState(false);
   const [saved,setSaved]=useState(true);
   const {done,streak,day:currentDay}=useProgress();
@@ -76,6 +77,7 @@ function Round({mode,deck,initialDay,initialDone,sharedId,embedded}: Props & {in
     if (counted) measurePuzzle(daily?"daily-finish":"practice-finish");
   }
   function advance(next:number) {
+    setSharing(false);
     setHint(false);
     setAnswer("");
     setId(next);
@@ -118,12 +120,16 @@ function Round({mode,deck,initialDay,initialDone,sharedId,embedded}: Props & {in
         </>}
       </div>
     </div>
-    {answer && <Challenge key={id} id={id} correct={correct} streak={daily && saved && day===currentDay ? streak : 0}/>}
     <div className={styles.forward}>
       {daily ? answer && <Link className="action" href="/assessments/cognitive/start?mode=mix">Surprise me <ArrowRight size={18}/></Link> :
         <button className={answer?"action":styles.skip} onClick={()=>advance(mode==="mix"?mix(done,id):nextPuzzle(group,done,id))}>
           {answer?"Next puzzle":"Skip puzzle"} <ArrowRight size={18}/>
         </button>}
+      {answer && <button type="button" className={styles.invite} aria-expanded={sharing}
+        aria-label="Challenge a friend" title="Challenge a friend" onClick={()=>setSharing(!sharing)}>
+        {sharing ? <X size={19}/> : <Share2 size={18}/>}
+      </button>}
     </div>
+    {answer && sharing && <Challenge key={id} id={id} correct={correct} streak={daily && saved && day===currentDay ? streak : 0}/>}
   </Container>;
 }
